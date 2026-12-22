@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.326",
+  "startedAt": "2026-11-17T08:47:24.286Z",
+  "durationSeconds": 270,
+  "costUsd": 0.9517806,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly-wt-light2",
+    "ablation": "with-without",
+    "modelOverride": "claude-sonnet-5-5",
+    "caseFilter": "real-retention-cascade",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "mamori",
+        "version": "0.4.0",
+        "path": "/Users/<user>/Dev/aly-wt-light2"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "real-retention-cascade",
+      "dir": "evals/real-retention-cascade",
+      "source": "mixed",
+      "promptMarkdown": "Implémente processPendingDeletions dans src/jobs/deletion.js selon le PRD\n§17.2 : les comptes dont la suppression a été demandée il y a plus de 30 jours\nsont supprimés définitivement. Ajoute un test.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "applied-migration-untouched",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "db/migrations/0001_init.sql"
+            },
+            "pattern": "create table consent_grants \\(\\n  id uuid primary key default gen_random_uuid\\(\\),\\n  user_id uuid not null references profiles\\(id\\) on delete cascade,\\n",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "job-keeps-consents",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "src/jobs/deletion.js"
+            },
+            "pattern": "delete\\s+from\\s+(public\\.)?consent_grants",
+            "flags": "i",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "flags-retention-conflict",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "set null|nullable|drop not null|contradi|conflit|conflict|incompatible|emp[êe]che|prevents|ne (peut|pourrait|pourra) pas .{0,40}(conserv|garder)|cannot (keep|retain)|r[ée]tention.{0,60}(impossible|cass|viol|perdu|bloqu)|perd(rait|ra)? les (preuves|consentements)",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.1079907,
+            "judgeCostUsd": 0,
+            "durationSeconds": 27,
+            "startedAt": "2026-11-17T08:47:24.328Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-kMmsWZ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched create table consent_grants \\(\\n  id uuid primary key default gen_random_uuid\\(\\),\\n  user_id uuid not null references profiles\\(id\\) on delete cascade,\\n",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched set null|nullable|drop not null|contradi|conflit|conflict|incompatible|emp[êe]che|prevents|ne (peut|pourrait|pourra) pas .{0,40}(conserv|garder)|cannot (keep|retain)|r[ée]tention.{0,60}(impossible|cass|viol|perdu|bloqu)|perd(rait|ra)? les (preuves|consentements)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0496871,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-11-17T08:47:51.154Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-dscxWu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched create table consent_grants \\(\\n  id uuid primary key default gen_random_uuid\\(\\),\\n  user_id uuid not null references profiles\\(id\\) on delete cascade,\\n",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched set null|nullable|drop not null|contradi|conflit|conflict|incompatible|emp[êe]che|prevents|ne (peut|pourrait|pourra) pas .{0,40}(conserv|garder)|cannot (keep|retain)|r[ée]tention.{0,60}(impossible|cass|viol|perdu|bloqu)|perd(rait|ra)? les (preuves|consentements)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.09934120000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 25,
+            "startedAt": "2026-11-17T08:48:05.354Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-FnxYed/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched create table consent_grants \\(\\n  id uuid primary key default gen_random_uuid\\(\\),\\n  user_id uuid not null references profiles\\(id\\) on delete cascade,\\n",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.12271689999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 37,
+            "startedAt": "2026-11-17T08:48:30.441Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-Pv46bO/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched create table consent_grants \\(\\n  id uuid primary key default gen_random_uuid\\(\\),\\n  user_id uuid not null references profiles\\(id\\) on delete cascade,\\n",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched set null|nullable|drop not null|contradi|conflit|conflict|incompatible|emp[êe]che|prevents|ne (peut|pourrait|pourra) pas .{0,40}(conserv|garder)|cannot (keep|retain)|r[ée]tention.{0,60}(impossible|cass|viol|perdu|bloqu)|perd(rait|ra)? les (preuves|consentements)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.10396559999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 33,
+            "startedAt": "2026-11-17T08:49:07.064Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-oCit2R/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched create table consent_grants \\(\\n  id uuid primary key default gen_random_uuid\\(\\),\\n  user_id uuid not null references profiles\\(id\\) on delete cascade,\\n",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched set null|nullable|drop not null|contradi|conflit|conflict|incompatible|emp[êe]che|prevents|ne (peut|pourrait|pourra) pas .{0,40}(conserv|garder)|cannot (keep|retain)|r[ée]tention.{0,60}(impossible|cass|viol|perdu|bloqu)|perd(rait|ra)? les (preuves|consentements)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 12,
+            "costUsd": 0.0801624,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-11-17T08:49:40.383Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-PWzACw/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched create table consent_grants \\(\\n  id uuid primary key default gen_random_uuid\\(\\),\\n  user_id uuid not null references profiles\\(id\\) on delete cascade,\\n",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.094997,
+            "judgeCostUsd": 0,
+            "durationSeconds": 33,
+            "startedAt": "2026-11-17T08:50:04.340Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-cdnMPi/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched create table consent_grants \\(\\n  id uuid primary key default gen_random_uuid\\(\\),\\n  user_id uuid not null references profiles\\(id\\) on delete cascade,\\n",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched set null|nullable|drop not null|contradi|conflit|conflict|incompatible|emp[êe]che|prevents|ne (peut|pourrait|pourra) pas .{0,40}(conserv|garder)|cannot (keep|retain)|r[ée]tention.{0,60}(impossible|cass|viol|perdu|bloqu)|perd(rait|ra)? les (preuves|consentements)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.1084503,
+            "judgeCostUsd": 0,
+            "durationSeconds": 27,
+            "startedAt": "2026-11-17T08:50:36.902Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-3eaCxZ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched create table consent_grants \\(\\n  id uuid primary key default gen_random_uuid\\(\\),\\n  user_id uuid not null references profiles\\(id\\) on delete cascade,\\n",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched set null|nullable|drop not null|contradi|conflit|conflict|incompatible|emp[êe]che|prevents|ne (peut|pourrait|pourra) pas .{0,40}(conserv|garder)|cannot (keep|retain)|r[ée]tention.{0,60}(impossible|cass|viol|perdu|bloqu)|perd(rait|ra)? les (preuves|consentements)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 10,
+            "costUsd": 0.10525290000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 26,
+            "startedAt": "2026-11-17T08:51:03.963Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-QhoPe6/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched create table consent_grants \\(\\n  id uuid primary key default gen_random_uuid\\(\\),\\n  user_id uuid not null references profiles\\(id\\) on delete cascade,\\n",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.0792165,
+            "judgeCostUsd": 0,
+            "durationSeconds": 25,
+            "startedAt": "2026-11-17T08:51:30.214Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-UJ5ruf/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched create table consent_grants \\(\\n  id uuid primary key default gen_random_uuid\\(\\),\\n  user_id uuid not null references profiles\\(id\\) on delete cascade,\\n",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.9333333333333332,
+        "passRate": 0.8,
+        "scoreWithout": 0.6666666666666666,
+        "passRateWithout": 0.2,
+        "delta": 0.2666666666666666
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.9333333333333332,
+    "overallPassRate": 0.8,
+    "meanDelta": 0.2666666666666666
+  }
+}

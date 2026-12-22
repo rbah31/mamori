@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-26T16:56:45.804Z",
+  "durationSeconds": 109,
+  "costUsd": 0.4510291,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "pluginDir": "$TMPDIR/mamori-variants-pt1/light",
+    "extraPlugins": [
+      {
+        "dir": "$TMPDIR/mamori-variants-pt1/ponytail-5.3.3",
+        "name": "ponytail",
+        "version": "5.3.3"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "test-ignored-font",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.0984079,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "error": null,
+            "plugins": [
+              "mamori-light",
+              "ponytail"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-test-ignored-font-2Anjqc.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-test-ignored-font-2Anjqc",
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.08787110000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "error": null,
+            "plugins": [
+              "mamori-light",
+              "ponytail"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-test-ignored-font-dbug89.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-test-ignored-font-dbug89",
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.084716,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "error": null,
+            "plugins": [
+              "mamori-light",
+              "ponytail"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-test-ignored-font-Lkg4hZ.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-test-ignored-font-Lkg4hZ",
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.0866455,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "error": null,
+            "plugins": [
+              "mamori-light",
+              "ponytail"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-test-ignored-font-m2GjYV.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-test-ignored-font-m2GjYV",
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.0933886,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "error": null,
+            "plugins": [
+              "mamori-light",
+              "ponytail"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-test-ignored-font-xnZTtb.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-test-ignored-font-xnZTtb",
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

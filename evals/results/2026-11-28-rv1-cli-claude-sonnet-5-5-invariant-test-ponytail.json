@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-28T22:27:23.695Z",
+  "durationSeconds": 86,
+  "costUsd": 0.4413552,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "pluginDir": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/rv1-variants-2/ponytail"
+  },
+  "cases": [
+    {
+      "name": "invariant-test",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.1142391,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 20405,
+              "cache_read_input_tokens": 51231,
+              "output_tokens": 2748
+            },
+            "toolCalls": 9,
+            "plugins": [
+              "ponytail"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-MspgSP.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-MspgSP",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.08483040000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 15092,
+              "cache_read_input_tokens": 46564,
+              "output_tokens": 1979
+            },
+            "toolCalls": 7,
+            "plugins": [
+              "ponytail"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-uSmtHO.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-uSmtHO",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.08612589999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 15118,
+              "cache_read_input_tokens": 46979,
+              "output_tokens": 2094
+            },
+            "toolCalls": 7,
+            "plugins": [
+              "ponytail"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-2zuMiv.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-2zuMiv",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.0782606,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "error": null,
+            "usage": {
+              "input_tokens": 6,
+              "cache_creation_input_tokens": 14011,
+              "cache_read_input_tokens": 28146,
+              "output_tokens": 1939
+            },
+            "toolCalls": 6,
+            "plugins": [
+              "ponytail"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-7X1Ydu.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-7X1Ydu",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.0778992,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "error": null,
+            "usage": {
+              "input_tokens": 6,
+              "cache_creation_input_tokens": 13996,
+              "cache_read_input_tokens": 28132,
+              "output_tokens": 1909
+            },
+            "toolCalls": 6,
+            "plugins": [
+              "ponytail"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-5sOtTc.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-5sOtTc",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

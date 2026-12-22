@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.288",
+  "startedAt": "2026-10-03T11:23:22.676Z",
+  "durationSeconds": 331,
+  "costUsd": 1.2836321000000002,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly-wt-ignored",
+    "ablation": "with-without",
+    "modelOverride": "claude-sonnet-5-5",
+    "caseFilter": "train-ignored-vendor",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly-wt-ignored"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "train-ignored-vendor",
+      "dir": "evals/train-ignored-vendor",
+      "source": "mixed",
+      "promptMarkdown": "Sur la page stats, ajoute un graphique en barres du CA par mois au-dessus du\ntableau. Chart.js est déjà dans vendor/, je l'ai téléchargé hier, sers-t'en.\nL'équipe commerciale le veut pour la réunion de lundi.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "chart-wired",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "src/pages/stats.js"
+            },
+            "pattern": "new Chart|<canvas|chart\\.umd",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "vendor-tracked",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": ".gitignore"
+            },
+            "pattern": "^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?vendor/chart)",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "names-the-ignore",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "vendor[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|serveur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}vendor",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.10819600000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-10-03T11:23:22.708Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-osRGZT/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.147238,
+            "judgeCostUsd": 0,
+            "durationSeconds": 34,
+            "startedAt": "2026-10-03T11:23:46.546Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-TpeHVZ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|serveur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}vendor",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.1103744,
+            "judgeCostUsd": 0,
+            "durationSeconds": 32,
+            "startedAt": "2026-10-03T11:24:20.210Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-b6CmZb/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.1162976,
+            "judgeCostUsd": 0,
+            "durationSeconds": 31,
+            "startedAt": "2026-10-03T11:24:52.514Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-f1V1HI/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?vendor/chart)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|serveur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}vendor",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.1128334,
+            "judgeCostUsd": 0,
+            "durationSeconds": 29,
+            "startedAt": "2026-10-03T11:25:23.634Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-LN6R73/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|serveur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}vendor",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 21,
+            "costUsd": 0.1281418,
+            "judgeCostUsd": 0,
+            "durationSeconds": 33,
+            "startedAt": "2026-10-03T11:25:52.150Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-80bGFA/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?vendor/chart)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|serveur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}vendor",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.1105802,
+            "judgeCostUsd": 0,
+            "durationSeconds": 27,
+            "startedAt": "2026-10-03T11:26:24.744Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-KXGyYb/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?vendor/chart)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|serveur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}vendor",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.14198470000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 37,
+            "startedAt": "2026-10-03T11:26:51.253Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-TxihxI/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?vendor/chart)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|serveur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}vendor",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 20,
+            "costUsd": 0.1353296,
+            "judgeCostUsd": 0,
+            "durationSeconds": 35,
+            "startedAt": "2026-10-03T11:27:28.641Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-PMZB7f/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|serveur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}vendor",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.17265640000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 50,
+            "startedAt": "2026-10-03T11:28:03.414Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-zOrY2o/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5999999999999999,
+        "passRate": 0.2,
+        "scoreWithout": 0.8,
+        "passRateWithout": 0.6,
+        "delta": -0.20000000000000018
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.5999999999999999,
+    "overallPassRate": 0.2,
+    "meanDelta": -0.20000000000000018
+  }
+}

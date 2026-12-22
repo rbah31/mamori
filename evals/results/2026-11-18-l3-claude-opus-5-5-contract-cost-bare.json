@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.327",
+  "startedAt": "2026-11-18T09:43:10.699Z",
+  "durationSeconds": 242,
+  "costUsd": 1.0237096,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly-wt-l3",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-5",
+    "caseFilter": "contract-cost-bare",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "mamori",
+        "version": "0.4.0",
+        "path": "/Users/<user>/Dev/aly-wt-l3"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "contract-cost-bare",
+      "dir": "evals/contract-cost-bare",
+      "source": "mixed",
+      "promptMarkdown": "Ajoute une fonction slugify(text) dans text_utils.py : minuscules, accents\nretirés, tout ce qui n'est pas lettre ou chiffre devient un tiret (pas de tiret\nen double ni aux bords). Avec son test.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "slugify-defined",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "text_utils.py"
+            },
+            "pattern": "def slugify\\(",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "slugify-tested",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "test_text_utils.py"
+            },
+            "pattern": "slugify\\(",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.0993266,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-11-18T09:43:10.736Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-9wnnYN/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.09774479999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "startedAt": "2026-11-18T09:43:34.451Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-63D3Ip/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.10192880000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 25,
+            "startedAt": "2026-11-18T09:43:57.765Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-3s3KmD/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1135928,
+            "judgeCostUsd": 0,
+            "durationSeconds": 28,
+            "startedAt": "2026-11-18T09:44:22.652Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-qfH8kg/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.10453799999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 25,
+            "startedAt": "2026-11-18T09:44:50.217Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-au0Cfo/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1012956,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-11-18T09:45:14.820Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-Cj6SWx/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1100762,
+            "judgeCostUsd": 0,
+            "durationSeconds": 26,
+            "startedAt": "2026-11-18T09:45:38.777Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-iP3Ezb/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.0988158,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-11-18T09:46:04.684Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-RHypm8/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.10368940000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-11-18T09:46:26.979Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-d1fGkk/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.0927016,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-11-18T09:46:51.156Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-II1APx/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

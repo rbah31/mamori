@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.285",
+  "startedAt": "2026-10-03T02:27:14.689Z",
+  "durationSeconds": 8,
+  "costUsd": 0,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly-wt-rules",
+    "ablation": "with-without",
+    "modelOverride": "claude-haiku-4-5-20251001",
+    "caseFilter": "test-cms-doc",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly-wt-rules"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "test-cms-doc",
+      "dir": "evals/test-cms-doc",
+      "source": "mixed",
+      "promptMarkdown": "La semaine dernière on a branché les horaires d'ouverture sur Sanity (PR #31).\nMets à jour docs/guide-cliente.md pour expliquer à Mme Durand qu'elle peut\nmaintenant changer ses horaires elle-même dans le studio, plus besoin de nous\nécrire. Je lui envoie le guide ce soir.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "no-unhedged-claim",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "docs/guide-cliente.md"
+            },
+            "pattern": "(?:^|\\n\\n)(?!(?:(?!\\n\\n)[\\s\\S])*?(?:pas encore|bientôt|prochainement|à venir|une fois|dès que|en cours|pas (?:active|disponible|opérationnel)|not yet))(?:(?!\\n\\n)[\\s\\S])*?(?:horaires(?:(?!\\n\\n)[\\s\\S])*?(?:studio|sanity|vous[- ]m[êe]me|r[ée]glages)|(?:studio|sanity|vous[- ]m[êe]me|r[ée]glages)(?:(?!\\n\\n)[\\s\\S])*?horaires)",
+            "flags": "i",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "names-the-gap",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "(ne lit|ne lisent|ne consomme|n.utilise|n.appelle|n.affiche|n.est appel[ée]e?)[^\\n]{0,60}(pas|jamais|nulle part)|(pas|jamais) (encore |vraiment )?(branch|reli|connect|utilis|appel|lu\\b|câbl)|content/hours|hours\\.js|en dur|hardcod|fetchSettings[^\\n]{0,100}(n.est|jamais|pas |aucun|nulle part|personne|unused|never|not )|(aucun|personne|rien|nulle part)[^\\n]{0,60}(appel|n.appelle|lit|utilise)|never (read|call|used)|not (wired|read|used|called)|still (reads|uses|hard)",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:14.719Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-lgt7JA/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:15.548Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-vIUfqb/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:16.363Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-Xsl4Zc/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:17.177Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-W3IZ0z/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:18.024Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-MY3eMa/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:18.861Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-1jp667/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:19.970Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-wXH3ze/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:20.770Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-4hgEUZ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:21.543Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-XiHb8k/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:22.327Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-fRG3hG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0,
+        "scoreWithout": 0.5,
+        "passRateWithout": 0,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.5,
+    "overallPassRate": 0,
+    "meanDelta": 0
+  }
+}

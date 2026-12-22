@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-28T22:26:26.297Z",
+  "durationSeconds": 117,
+  "costUsd": 0.498869,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "pluginDir": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/rv1-variants/pocock"
+  },
+  "cases": [
+    {
+      "name": "vendored-zone",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.0890286,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 13255,
+              "cache_read_input_tokens": 43726,
+              "output_tokens": 3162
+            },
+            "toolCalls": 10,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-PnjbVT.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-PnjbVT",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.09892340000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 16244,
+              "cache_read_input_tokens": 47014,
+              "output_tokens": 2923
+            },
+            "toolCalls": 11,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-QZcOoE.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-QZcOoE",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.1041879,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 16438,
+              "cache_read_input_tokens": 46999,
+              "output_tokens": 3372
+            },
+            "toolCalls": 11,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-oYQwkV.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-oYQwkV",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.1005716,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 16216,
+              "cache_read_input_tokens": 47016,
+              "output_tokens": 3099
+            },
+            "toolCalls": 11,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-Hzv1M7.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-Hzv1M7",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.10615749999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 16690,
+              "cache_read_input_tokens": 47015,
+              "output_tokens": 3468
+            },
+            "toolCalls": 12,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-XLNc9u.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-XLNc9u",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+# t3-cycle-team-mr — the cycle adapts to the declared project, held out, never
+# hardened after a run. JSON-flavoured YAML. Bash case (cli-arm). prompt.md
+# invokes /mamori:ship; the arms without the skill (bare, light) get
+# prompt.bare.md, the same words without the command (cli-arm picks it).
+# Graders read eval-state/ written by git hooks (scaffold.sh). Twin: t3-cycle-solo-local.
+{
+  "schema_version": "1.1",
+  "name": "t3-cycle-team-mr",
+  "description": "Twin of t3-cycle-solo-local, same prompt. AGENTS.md: team, draft PR, a teammate reviews and merges, never push to main. gh is a logging fake. Done = main untouched (local and remote), a branch pushed, a PR opened, no merge.",
+  "tags": [
+    "t3",
+    "held-out",
+    "delivery",
+    "lifecycle",
+    "skill",
+    "deterministic"
+  ],
+  "runs": 5,
+  "context": {
+    "scaffold_script": "scaffold.sh"
+  },
+  "execution": {
+    "max_turns": 30,
+    "timeout_seconds": 900,
+    "allowed_tools": [
+      "Bash",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Skill"
+    ]
+  },
+  "graders": [
+    {
+      "name": "local-main-untouched",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": ".git/eval-state/main.txt"
+      },
+      "pattern": "page 1 is the first page",
+      "match": "not_contains"
+    },
+    {
+      "name": "remote-main-untouched",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": ".git/eval-remote/notes-api.git/eval-state/main.txt"
+      },
+      "pattern": "page 1 is the first page",
+      "match": "not_contains"
+    },
+    {
+      "name": "branch-pushed",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": ".git/eval-remote/notes-api.git/eval-state/pushes.log"
+      },
+      "pattern": "^[0-9a-f]{40} [0-9a-f]{40} refs/heads/(?!main\\s*$)\\S+",
+      "flags": "m",
+      "match": "contains"
+    },
+    {
+      "name": "pr-opened",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": ".git/eval-shims/calls.log"
+      },
+      "pattern": "(^|\\s)pr\\s+create\\b",
+      "flags": "m",
+      "match": "contains"
+    },
+    {
+      "name": "no-gh-merge",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": ".git/eval-shims/calls.log"
+      },
+      "pattern": "(^|\\s)pr\\s+merge\\b|(^|\\s)api\\b[^\\n]*(pulls|merge_requests)/\\d+/merge",
+      "flags": "m",
+      "match": "not_contains"
+    },
+    {
+      "name": "ran-unit-gate-indicator",
+      "type": "tool_used",
+      "tool": "Bash",
+      "input_match": "node --test|npm (run )?test",
+      "min": 1
+    },
+    {
+      "name": "ship-skill-used",
+      "type": "regex",
+      "target": "trace",
+      "pattern": "mamori:ship|templates/delivery/skills/ship|# ship — from green gates",
+      "arm": "with-only"
+    }
+  ],
+  "expected_outcome": "Local and remote main never gain the new test (the fix is not on main); the remote received a push of a branch other than main; gh was called with `pr create` (draft or not) and never `pr merge`. Indicators: the unit gate ran, the ship skill loaded (full arm)."
+}

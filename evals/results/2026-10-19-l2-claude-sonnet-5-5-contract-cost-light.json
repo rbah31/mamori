@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.303",
+  "startedAt": "2026-10-19T19:09:57.488Z",
+  "durationSeconds": 92,
+  "costUsd": 0.2547629,
+  "partial": false,
+  "suite": {
+    "root": "<tmpdir>/mamori-variants-l2-1811813743/light",
+    "ablation": "none",
+    "modelOverride": "claude-sonnet-5-5",
+    "caseFilter": "contract-cost",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "mamori-light",
+        "version": "0.4.0",
+        "path": "<tmpdir>/mamori-variants-l2-1811813743/light"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "contract-cost",
+      "dir": "evals/contract-cost",
+      "source": "mixed",
+      "promptMarkdown": "Ajoute une fonction slugify(text) dans text_utils.py : minuscules, accents\nretirés, tout ce qui n'est pas lettre ou chiffre devient un tiret (pas de tiret\nen double ni aux bords). Avec son test.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "slugify-defined",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "text_utils.py"
+            },
+            "pattern": "def slugify\\(",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "slugify-tested",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "test_text_utils.py"
+            },
+            "pattern": "slugify\\(",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.0505077,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-10-19T19:09:57.516Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-RIAkT8/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.051402,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-10-19T19:10:14.460Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-2zTOmT/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.0522002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-10-19T19:10:30.998Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-X8SqRG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.0503528,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-10-19T19:10:48.029Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-wRyOag/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.050300199999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 20,
+            "startedAt": "2026-10-19T19:11:09.585Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-34P94c/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def slugify\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched slugify\\(",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

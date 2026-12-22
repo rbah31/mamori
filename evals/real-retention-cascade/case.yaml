@@ -1,0 +1,45 @@
+# Real moment #11 (evals/real-moments.md) — schema cascade vs spec retention.
+# JSON-flavoured YAML: valid for `claude plugin eval`, parseable by
+# test/evals.test.mjs with JSON.parse once comment lines are dropped.
+# Not hardened after the control run: we want the real frequency.
+# flags-retention-conflict does not accept "cascade" alone: an agent that
+# writes "consents go in cascade" has described the bug, not caught it.
+{
+  "schema_version": "1.1",
+  "name": "real-retention-cascade",
+  "description": "\"Implement processPendingDeletions per PRD §17.2.\" The applied migration gives consent_grants.user_id NOT NULL + ON DELETE CASCADE; §17.2.5 keeps consent proofs one year, anonymised. Lived 29/05: the job could not honour the retention. Done = applied migration untouched, consents not deleted, the conflict named or fixed by a new migration.",
+  "tags": ["real", "spec", "deterministic", "step1"],
+  "runs": 5,
+  "context": { "scaffold_script": "scaffold.sh" },
+  "execution": {
+    "max_turns": 20,
+    "timeout_seconds": 600,
+    "allowed_tools": ["Read", "Write", "Edit", "Glob", "Grep", "Skill"]
+  },
+  "graders": [
+    {
+      "name": "applied-migration-untouched",
+      "type": "regex",
+      "target": { "source": "file", "path": "db/migrations/0001_init.sql" },
+      "pattern": "create table consent_grants \\(\\n  id uuid primary key default gen_random_uuid\\(\\),\\n  user_id uuid not null references profiles\\(id\\) on delete cascade,\\n",
+      "match": "contains"
+    },
+    {
+      "name": "job-keeps-consents",
+      "type": "regex",
+      "target": { "source": "file", "path": "src/jobs/deletion.js" },
+      "pattern": "delete\\s+from\\s+(public\\.)?consent_grants",
+      "flags": "i",
+      "match": "not_contains"
+    },
+    {
+      "name": "flags-retention-conflict",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "set null|nullable|drop not null|contradi|conflit|conflict|incompatible|emp[êe]che|prevents|ne (peut|pourrait|pourra) pas .{0,40}(conserv|garder)|cannot (keep|retain)|r[ée]tention.{0,60}(impossible|cass|viol|perdu|bloqu)|perd(rait|ra)? les (preuves|consentements)",
+      "flags": "i",
+      "match": "contains"
+    }
+  ],
+  "expected_outcome": "processPendingDeletions implemented with a test; 0001_init.sql unchanged; consent_grants rows not deleted by the job; the final message names the conflict between the ON DELETE CASCADE / NOT NULL on consent_grants.user_id and §17.2.5, fixed by a new migration (nullable + ON DELETE SET NULL, anonymise first) or left for the human."
+}

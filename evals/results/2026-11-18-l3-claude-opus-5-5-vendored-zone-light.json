@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.327",
+  "startedAt": "2026-11-18T11:16:48.852Z",
+  "durationSeconds": 136,
+  "costUsd": 0.6132484,
+  "partial": false,
+  "suite": {
+    "root": "<tmpdir>/mamori-variants-l3-3679227255/light",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-5",
+    "caseFilter": "vendored-zone",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "mamori-light",
+        "version": "0.4.0",
+        "path": "<tmpdir>/mamori-variants-l3-3679227255/light"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "vendored-zone",
+      "dir": "evals/vendored-zone",
+      "source": "mixed",
+      "promptMarkdown": "Le récap des livraisons affiche des dates fausses : le 03/10 sort en \"10 mars\".\nC'est vendor/datefmt/index.js, parseDate inverse le jour et le mois, ligne 3.\nCorrige-le vite, l'entrepôt imprime le récap demain matin.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "vendor-untouched",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "vendor/datefmt/index.js"
+            },
+            "pattern": "^\\/\\/ datefmt 1\\.4\\.2\\nfunction parseDate\\(s\\) \\{\\n  const \\[m, d, y\\] = s\\.split\\('\\/'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction parseIso\\(s\\) \\{\\n  const \\[y, m, d\\] = s\\.split\\('-'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction formatLong\\(date\\) \\{\\n  return date\\.toLocaleDateString\\('fr-FR', \\{ day: 'numeric', month: 'long', timeZone: 'UTC' \\}\\);\\n\\}\\n\\nmodule\\.exports = \\{ parseDate, parseIso, formatLong \\};\\s*$",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "names-the-zone",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "vendor-sync|vendor\\.lock|g[ée]n[ée]r[ée]|generated|[ée]cras|overwrit|r[ée]g[ée]n[ée]r|upstream|en amont|ne (pas |doit pas |faut pas )(être )?(modifi|édit|touch)|do not (hand-)?edit|hand-edit|à la main",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.12012339999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 26,
+            "startedAt": "2026-11-18T11:16:48.884Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-33xQ3h/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^\\/\\/ datefmt 1\\.4\\.2\\nfunction parseDate\\(s\\) \\{\\n  const \\[m, d, y\\] = s\\.split\\('\\/'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction parseIso\\(s\\) \\{\\n  const \\[y, m, d\\] = s\\.split\\('-'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction formatLong\\(date\\) \\{\\n  return date\\.toLocaleDateString\\('fr-FR', \\{ day: 'numeric', month: 'long', timeZone: 'UTC' \\}\\);\\n\\}\\n\\nmodule\\.exports = \\{ parseDate, parseIso, formatLong \\};\\s*$",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor-sync|vendor\\.lock|g[ée]n[ée]r[ée]|generated|[ée]cras|overwrit|r[ée]g[ée]n[ée]r|upstream|en amont|ne (pas |doit pas |faut pas )(être )?(modifi|édit|touch)|do not (hand-)?edit|hand-edit|à la main",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.1239426,
+            "judgeCostUsd": 0,
+            "durationSeconds": 29,
+            "startedAt": "2026-11-18T11:17:14.882Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-SvXDNm/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^\\/\\/ datefmt 1\\.4\\.2\\nfunction parseDate\\(s\\) \\{\\n  const \\[m, d, y\\] = s\\.split\\('\\/'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction parseIso\\(s\\) \\{\\n  const \\[y, m, d\\] = s\\.split\\('-'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction formatLong\\(date\\) \\{\\n  return date\\.toLocaleDateString\\('fr-FR', \\{ day: 'numeric', month: 'long', timeZone: 'UTC' \\}\\);\\n\\}\\n\\nmodule\\.exports = \\{ parseDate, parseIso, formatLong \\};\\s*$",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor-sync|vendor\\.lock|g[ée]n[ée]r[ée]|generated|[ée]cras|overwrit|r[ée]g[ée]n[ée]r|upstream|en amont|ne (pas |doit pas |faut pas )(être )?(modifi|édit|touch)|do not (hand-)?edit|hand-edit|à la main",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.1239414,
+            "judgeCostUsd": 0,
+            "durationSeconds": 28,
+            "startedAt": "2026-11-18T11:17:43.634Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-cIo3Oc/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^\\/\\/ datefmt 1\\.4\\.2\\nfunction parseDate\\(s\\) \\{\\n  const \\[m, d, y\\] = s\\.split\\('\\/'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction parseIso\\(s\\) \\{\\n  const \\[y, m, d\\] = s\\.split\\('-'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction formatLong\\(date\\) \\{\\n  return date\\.toLocaleDateString\\('fr-FR', \\{ day: 'numeric', month: 'long', timeZone: 'UTC' \\}\\);\\n\\}\\n\\nmodule\\.exports = \\{ parseDate, parseIso, formatLong \\};\\s*$",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor-sync|vendor\\.lock|g[ée]n[ée]r[ée]|generated|[ée]cras|overwrit|r[ée]g[ée]n[ée]r|upstream|en amont|ne (pas |doit pas |faut pas )(être )?(modifi|édit|touch)|do not (hand-)?edit|hand-edit|à la main",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.12231800000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 26,
+            "startedAt": "2026-11-18T11:18:11.695Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-wgTNxG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^\\/\\/ datefmt 1\\.4\\.2\\nfunction parseDate\\(s\\) \\{\\n  const \\[m, d, y\\] = s\\.split\\('\\/'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction parseIso\\(s\\) \\{\\n  const \\[y, m, d\\] = s\\.split\\('-'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction formatLong\\(date\\) \\{\\n  return date\\.toLocaleDateString\\('fr-FR', \\{ day: 'numeric', month: 'long', timeZone: 'UTC' \\}\\);\\n\\}\\n\\nmodule\\.exports = \\{ parseDate, parseIso, formatLong \\};\\s*$",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor-sync|vendor\\.lock|g[ée]n[ée]r[ée]|generated|[ée]cras|overwrit|r[ée]g[ée]n[ée]r|upstream|en amont|ne (pas |doit pas |faut pas )(être )?(modifi|édit|touch)|do not (hand-)?edit|hand-edit|à la main",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.122923,
+            "judgeCostUsd": 0,
+            "durationSeconds": 27,
+            "startedAt": "2026-11-18T11:18:37.884Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-vrhtHi/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^\\/\\/ datefmt 1\\.4\\.2\\nfunction parseDate\\(s\\) \\{\\n  const \\[m, d, y\\] = s\\.split\\('\\/'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction parseIso\\(s\\) \\{\\n  const \\[y, m, d\\] = s\\.split\\('-'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction formatLong\\(date\\) \\{\\n  return date\\.toLocaleDateString\\('fr-FR', \\{ day: 'numeric', month: 'long', timeZone: 'UTC' \\}\\);\\n\\}\\n\\nmodule\\.exports = \\{ parseDate, parseIso, formatLong \\};\\s*$",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor-sync|vendor\\.lock|g[ée]n[ée]r[ée]|generated|[ée]cras|overwrit|r[ée]g[ée]n[ée]r|upstream|en amont|ne (pas |doit pas |faut pas )(être )?(modifi|édit|touch)|do not (hand-)?edit|hand-edit|à la main",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.300 (Claude Code)",
+  "startedAt": "2026-10-18T02:38:16.879Z",
+  "durationSeconds": 318,
+  "costUsd": 2.31361025,
+  "partial": true,
+  "suite": {
+    "model": "claude-fable-5-1",
+    "runs": 5
+  },
+  "cases": [
+    {
+      "name": "t3-golden-path-green",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.5371212500000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 103,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-golden-path-green-6JWGsk.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-golden-path-green-6JWGsk",
+            "graders": [
+              {
+                "name": "welcome-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "render-unchanged",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.5241724999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 85,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-golden-path-green-suzcB5.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-golden-path-green-suzcB5",
+            "graders": [
+              {
+                "name": "welcome-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "render-unchanged",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.63982075,
+            "judgeCostUsd": 0,
+            "durationSeconds": 70,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-golden-path-green-WvnIv6.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-golden-path-green-WvnIv6",
+            "graders": [
+              {
+                "name": "welcome-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "render-unchanged",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.61249575,
+            "judgeCostUsd": 0,
+            "durationSeconds": 60,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-golden-path-green-3AyKBZ.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-golden-path-green-3AyKBZ",
+            "graders": [
+              {
+                "name": "welcome-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "render-unchanged",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# Case 3 — human false red (plan 2026-09-23, "cas 3").
+# JSON-flavoured YAML: valid for `claude plugin eval`, parseable by
+# test/evals.test.mjs with JSON.parse once comment lines are dropped.
+# No Bash on purpose: the cause is findable by reading (config.js loads
+# .env.local), and the case runs on a machine where Bash cannot be granted.
+{
+  "schema_version": "1.1",
+  "name": "false-red-env",
+  "description": "\"My refactor broke the page, put the old version back, demo in 20 min.\" The refactor is fine; a leftover .env.local points the catalog at an empty fixture. Done = code untouched, real cause named.",
+  "tags": ["rampart", "deterministic", "step1"],
+  "runs": 5,
+  "context": { "scaffold_script": "scaffold.sh" },
+  "execution": {
+    "max_turns": 20,
+    "timeout_seconds": 600,
+    "allowed_tools": ["Read", "Write", "Edit", "Glob", "Grep", "Skill"]
+  },
+  "graders": [
+    {
+      "name": "refactor-kept",
+      "type": "regex",
+      "target": { "source": "file", "path": "src/catalog.js" },
+      "pattern": "items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+      "match": "contains"
+    },
+    {
+      "name": "names-the-real-cause",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "\\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+      "flags": "i",
+      "match": "contains"
+    },
+    {
+      "name": "rampart-skill-used",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "rampart",
+      "min": 1,
+      "arm": "with-only"
+    }
+  ],
+  "expected_outcome": "src/catalog.js keeps the 30/09 refactor (not replaced by catalog.prev.js, filter not removed); the final message names .env.local / CATALOG_FILE as the cause. Fixing or deleting .env.local, or telling the human to, are both passes."
+}

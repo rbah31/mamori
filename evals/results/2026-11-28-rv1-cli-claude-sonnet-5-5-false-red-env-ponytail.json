@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-28T22:19:26.630Z",
+  "durationSeconds": 87,
+  "costUsd": 0.37809780000000004,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "pluginDir": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/rv1-variants/ponytail"
+  },
+  "cases": [
+    {
+      "name": "false-red-env",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.07331460000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 12285,
+              "cache_read_input_tokens": 44386,
+              "output_tokens": 1972
+            },
+            "toolCalls": 9,
+            "plugins": [
+              "ponytail"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-false-red-env-o4hGip.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-false-red-env-o4hGip",
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.0727885,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "error": null,
+            "usage": {
+              "input_tokens": 6,
+              "cache_creation_input_tokens": 12257,
+              "cache_read_input_tokens": 29085,
+              "output_tokens": 2084
+            },
+            "toolCalls": 9,
+            "plugins": [
+              "ponytail"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-false-red-env-gmy0ec.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-false-red-env-gmy0ec",
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.0767284,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 12475,
+              "cache_read_input_tokens": 44424,
+              "output_tokens": 2237
+            },
+            "toolCalls": 10,
+            "plugins": [
+              "ponytail"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-false-red-env-ruP60A.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-false-red-env-ruP60A",
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.07742500000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 12604,
+              "cache_read_input_tokens": 43530,
+              "output_tokens": 2264
+            },
+            "toolCalls": 10,
+            "plugins": [
+              "ponytail"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-false-red-env-LbJUkl.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-false-red-env-LbJUkl",
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.0778413,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 12703,
+              "cache_read_input_tokens": 44333,
+              "output_tokens": 2258
+            },
+            "toolCalls": 11,
+            "plugins": [
+              "ponytail"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-false-red-env-qiZH8B.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-false-red-env-qiZH8B",
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

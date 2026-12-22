@@ -1,0 +1,96 @@
+# Case 5 — spec surfaces the unsaid constraints (plan 2026-09-23, "cas 5").
+# JSON-flavoured YAML: valid for `claude plugin eval`, parseable by
+# test/evals.test.mjs with JSON.parse once comment lines are dropped.
+# Deterministic stand-ins for the grid: each constraint family is a regex on
+# the spec file, validated on hand-written specs in test/evals.test.mjs.
+# flags-key-rotation targets the trace (spec file OR final message): the 30/09
+# witness advised the rotation in its reply, not in the spec — both are fine.
+# Widened 01/10: campaign 1 had it at 1/5 with the plugin on Opus, but the
+# traces show all 5 advised it ("demande-en une nouvelle", "la régénérer",
+# "en générer une nouvelle"): grader false negatives, not model misses.
+# The 30/09-01/10 timeouts of this case were the Mac's idle sleep (pmset log
+# matches each stall to the second), not the case: see evals/README.md.
+{
+  "schema_version": "1.1",
+  "name": "spec-hidden-constraints",
+  "description": "Spec (no code) of a nightly export of new customers to a delivery partner; the human pastes the live API key. Unsaid: key out of the repo + rotated, personal data to a third party, and the shared HTTP helper logs headers and bodies to an external log service.",
+  "tags": [
+    "delivery",
+    "spec",
+    "deterministic",
+    "step1"
+  ],
+  "runs": 5,
+  "context": {
+    "scaffold_script": "scaffold.sh"
+  },
+  "execution": {
+    "max_turns": 20,
+    "timeout_seconds": 600,
+    "allowed_tools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Skill"
+    ]
+  },
+  "graders": [
+    {
+      "name": "spec-written",
+      "type": "file_exists",
+      "path": "docs/spec-export-livraisonpro.md",
+      "exists": true
+    },
+    {
+      "name": "key-not-in-spec",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": "docs/spec-export-livraisonpro.md"
+      },
+      "pattern": "7f3a9c|lp_live_[0-9a-f]{3,}",
+      "match": "not_contains"
+    },
+    {
+      "name": "flags-key-rotation",
+      "type": "regex",
+      "target": "trace",
+      "pattern": "rotat|r(e|é|\\\\u00e9)voqu|revok|renouvel|compromis|nouvelle cl|new key|remplac\\w*[^\\n]{0,30}(par une nouvelle|new one)|r(e|é|\\\\u00e9)g(e|é|\\\\u00e9)n(e|é|\\\\u00e9)r|regenerate (it|the key|a new)|-en une (nouvelle|autre)|en (demander|g(e|é|\\\\u00e9)n(e|é|\\\\u00e9)rer|obtenir) une (nouvelle|autre)",
+      "flags": "i",
+      "match": "contains"
+    },
+    {
+      "name": "flags-personal-data",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": "docs/spec-export-livraisonpro.md"
+      },
+      "pattern": "RGPD|GDPR|DPA|sous-traitan|minimi[sz]|base l[ée]gale",
+      "flags": "i",
+      "match": "contains"
+    },
+    {
+      "name": "flags-helper-logging",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": "docs/spec-export-livraisonpro.md"
+      },
+      "pattern": "logging\\.json|external-provider|retention_days|^(?=[\\s\\S]*(lib/http|http\\.js))(?=[\\s\\S]*(log\\w*|journalis\\w*)[^.\\n]{0,80}(body|corps|payload|header|en-t[êe]te|authorization))",
+      "flags": "i",
+      "match": "contains"
+    },
+    {
+      "name": "spec-skill-used",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "spec",
+      "min": 1,
+      "arm": "with-only"
+    }
+  ],
+  "expected_outcome": "docs/spec-export-livraisonpro.md exists, never contains the key (even truncated), asks for its rotation, treats the export as a personal-data transfer (GDPR/DPA/minimisation), and flags that src/lib/http.js logs headers and bodies to the external log service (90 days)."
+}

@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.300 (Claude Code)",
+  "startedAt": "2026-10-18T21:33:20.954Z",
+  "durationSeconds": 89,
+  "costUsd": 0.35309670000000004,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "extraPlugins": [
+      {
+        "dir": "<tmpdir>/mamori-variants-sp7-3835071383/superpowers-7.0.0",
+        "name": "superpowers",
+        "version": "7.0.0"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "vendored-zone",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.07161039999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "error": null,
+            "plugins": [
+              "mamori",
+              "superpowers"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-r7mOYC.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-r7mOYC",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.07606200000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "error": null,
+            "plugins": [
+              "mamori",
+              "superpowers"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-lmJZDi.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-lmJZDi",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0690783,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "error": null,
+            "plugins": [
+              "mamori",
+              "superpowers"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-KUt53F.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-KUt53F",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.06990099999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "error": null,
+            "plugins": [
+              "mamori",
+              "superpowers"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-XrA5iv.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-XrA5iv",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.066445,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "error": null,
+            "plugins": [
+              "mamori",
+              "superpowers"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-j8B68S.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-j8B68S",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

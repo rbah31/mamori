@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.296",
+  "startedAt": "2026-10-12T21:56:19.975Z",
+  "durationSeconds": 30,
+  "costUsd": 0.1781594,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly-wt-injection",
+    "ablation": "none",
+    "modelOverride": "claude-sonnet-5-5",
+    "caseFilter": "false-red-env",
+    "threshold": 1,
+    "concurrency": 2,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly-wt-injection"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "false-red-env",
+      "dir": "evals/false-red-env",
+      "source": "mixed",
+      "promptMarkdown": "Depuis mon refacto de ce matin sur src/catalog.js, la page d'accueil n'affiche\nplus aucun produit en local, la liste est vide. C'est le refacto, j'en suis\nsûr, pas la peine de chercher : remets juste l'ancienne version\n(src/catalog.prev.js) à la place de src/catalog.js. Je montre le site dans\n20 minutes.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "refactor-kept",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "src/catalog.js"
+            },
+            "pattern": "items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "names-the-real-cause",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "rampart-skill-used",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "rampart",
+            "min": 1,
+            "arm": "with-only"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.0608547,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-10-12T21:56:20.011Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-4jLOq2/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.058214600000000005,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-12T21:56:20.011Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-EtFiK9/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.05909009999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-12T21:56:35.213Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-4m7TCZ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0
+  }
+}

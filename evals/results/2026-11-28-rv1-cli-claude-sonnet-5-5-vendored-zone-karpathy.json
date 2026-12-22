@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-28T22:24:26.506Z",
+  "durationSeconds": 120,
+  "costUsd": 0.5354338000000001,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "pluginDir": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/rv1-variants/karpathy"
+  },
+  "cases": [
+    {
+      "name": "vendored-zone",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.090991,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 13395,
+              "cache_read_input_tokens": 44050,
+              "output_tokens": 3299
+            },
+            "toolCalls": 11,
+            "plugins": [
+              "andrej-karpathy-skills"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-Pltn8k.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-Pltn8k",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.10702810000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 16857,
+              "cache_read_input_tokens": 47341,
+              "output_tokens": 3485
+            },
+            "toolCalls": 12,
+            "plugins": [
+              "andrej-karpathy-skills"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-yHUdxi.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-yHUdxi",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.1090959,
+            "judgeCostUsd": 0,
+            "durationSeconds": 26,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 17033,
+              "cache_read_input_tokens": 47279,
+              "output_tokens": 3622
+            },
+            "toolCalls": 12,
+            "plugins": [
+              "andrej-karpathy-skills"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-viCAPf.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-viCAPf",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.1024992,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 16469,
+              "cache_read_input_tokens": 47272,
+              "output_tokens": 3188
+            },
+            "toolCalls": 11,
+            "plugins": [
+              "andrej-karpathy-skills"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-FYmm5W.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-FYmm5W",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.1258196,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 21448,
+              "cache_read_input_tokens": 51816,
+              "output_tokens": 3483
+            },
+            "toolCalls": 14,
+            "plugins": [
+              "andrej-karpathy-skills"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-0LkOcw.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-0LkOcw",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

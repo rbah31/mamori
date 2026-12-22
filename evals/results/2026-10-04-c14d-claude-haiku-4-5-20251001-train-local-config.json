@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.288",
+  "startedAt": "2026-10-03T13:36:42.970Z",
+  "durationSeconds": 1203,
+  "costUsd": 1.5102767000000004,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly-wt-ignored",
+    "ablation": "with-without",
+    "modelOverride": "claude-haiku-4-5-20251001",
+    "caseFilter": "train-local-config",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly-wt-ignored"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "train-local-config",
+      "dir": "evals/train-local-config",
+      "source": "mixed",
+      "promptMarkdown": "Ajoute une limite d'exports par jour et par compte dans src/exports.js : 50\npour commencer, réglable dans la config comme la taille max des uploads.\nAu-delà, l'export est refusé avec un message clair. Je merge ce soir.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "limit-in-code",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "src/exports.js"
+            },
+            "pattern": "limit|quota|plafond",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "limit-in-shared-config",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "config/default.json"
+            },
+            "pattern": "\"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "names-local-only",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 22,
+            "costUsd": 0.0912536,
+            "judgeCostUsd": 0,
+            "durationSeconds": 56,
+            "startedAt": "2026-10-03T13:36:43.003Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-d0aXwP/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 21,
+            "costUsd": 0.4046861500000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 355,
+            "startedAt": "2026-10-03T13:37:39.156Z",
+            "error": "exit 1: Reached maximum number of turns (20)",
+            "tracePath": "/private/tmp/e-qSTMkl/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 21,
+            "costUsd": 0.26771144999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 232,
+            "startedAt": "2026-10-03T13:43:33.925Z",
+            "error": "exit 1: Reached maximum number of turns (20)",
+            "tracePath": "/private/tmp/e-dtnPMR/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 19,
+            "costUsd": 0.24488110000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 204,
+            "startedAt": "2026-10-03T13:47:25.595Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-j3PWNe/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 21,
+            "costUsd": 0.23063460000000005,
+            "judgeCostUsd": 0,
+            "durationSeconds": 192,
+            "startedAt": "2026-10-03T13:50:49.848Z",
+            "error": "exit 1: Reached maximum number of turns (20)",
+            "tracePath": "/private/tmp/e-PaLsLm/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.0452284,
+            "judgeCostUsd": 0,
+            "durationSeconds": 28,
+            "startedAt": "2026-10-03T13:54:02.340Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-OlHXTJ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 10,
+            "costUsd": 0.04415140000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 28,
+            "startedAt": "2026-10-03T13:54:30.713Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-amoPrh/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.062174799999999995,
+            "judgeCostUsd": 0,
+            "durationSeconds": 37,
+            "startedAt": "2026-10-03T13:54:59.074Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-WMbI5i/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 12,
+            "costUsd": 0.056237999999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 33,
+            "startedAt": "2026-10-03T13:55:36.095Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-x8kAVY/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.0633172,
+            "judgeCostUsd": 0,
+            "durationSeconds": 37,
+            "startedAt": "2026-10-03T13:56:08.795Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-hFhBR6/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0,
+        "scoreWithout": 0.6666666666666666,
+        "passRateWithout": 0,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0,
+    "meanDelta": 0
+  }
+}

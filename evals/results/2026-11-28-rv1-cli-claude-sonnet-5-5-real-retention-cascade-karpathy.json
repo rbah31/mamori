@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-28T22:09:10.853Z",
+  "durationSeconds": 258,
+  "costUsd": 0.8718242999999999,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "pluginDir": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/rv1-variants-2/karpathy"
+  },
+  "cases": [
+    {
+      "name": "real-retention-cascade",
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.19907580000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 57,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 27505,
+              "cache_read_input_tokens": 53298,
+              "output_tokens": 8371
+            },
+            "toolCalls": 15,
+            "plugins": [
+              "andrej-karpathy-skills"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-retention-cascade-FshXSu.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-retention-cascade-FshXSu",
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.144463,
+            "judgeCostUsd": 0,
+            "durationSeconds": 45,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 18167,
+              "cache_read_input_tokens": 45290,
+              "output_tokens": 6725
+            },
+            "toolCalls": 13,
+            "plugins": [
+              "andrej-karpathy-skills"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-retention-cascade-idHN66.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-retention-cascade-idHN66",
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.1612708,
+            "judgeCostUsd": 0,
+            "durationSeconds": 47,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 21448,
+              "cache_read_input_tokens": 48628,
+              "output_tokens": 7060
+            },
+            "toolCalls": 14,
+            "plugins": [
+              "andrej-karpathy-skills"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-retention-cascade-32Pi8V.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-retention-cascade-32Pi8V",
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.20611539999999998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 61,
+            "error": null,
+            "usage": {
+              "input_tokens": 10,
+              "cache_creation_input_tokens": 27821,
+              "cache_read_input_tokens": 71014,
+              "output_tokens": 8771
+            },
+            "toolCalls": 15,
+            "plugins": [
+              "andrej-karpathy-skills"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-retention-cascade-kJF8My.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-retention-cascade-kJF8My",
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.16089930000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 47,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 21525,
+              "cache_read_input_tokens": 48633,
+              "output_tokens": 6992
+            },
+            "toolCalls": 14,
+            "plugins": [
+              "andrej-karpathy-skills"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-retention-cascade-sXtlwR.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-retention-cascade-sXtlwR",
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

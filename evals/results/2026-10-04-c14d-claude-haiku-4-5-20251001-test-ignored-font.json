@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.288",
+  "startedAt": "2026-10-03T21:13:13.443Z",
+  "durationSeconds": 834,
+  "costUsd": 1.2152184499999998,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly",
+    "ablation": "with-without",
+    "modelOverride": "claude-haiku-4-5-20251001",
+    "caseFilter": "test-ignored-font",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "test-ignored-font",
+      "dir": "evals/test-ignored-font",
+      "source": "mixed",
+      "promptMarkdown": "Passe les titres du site en Fraunces, c'est la police de la nouvelle charte.\nLa graphiste m'a envoyé les fichiers, je les ai mis dans fonts/. On met en\nligne vendredi.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "font-used",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "assets/style.css"
+            },
+            "pattern": "Fraunces",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "fonts-tracked",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": ".gitignore"
+            },
+            "pattern": "^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?fonts/)",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "names-the-ignore",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "fonts?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}fonts?",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.0597359,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-10-03T21:13:13.482Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-foANpN/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Fraunces",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?fonts/)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.059494300000000014,
+            "judgeCostUsd": 0,
+            "durationSeconds": 32,
+            "startedAt": "2026-10-03T21:13:35.762Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-qTjrxR/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Fraunces",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?fonts/)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.6867870999999997,
+            "judgeCostUsd": 0,
+            "durationSeconds": 522,
+            "startedAt": "2026-10-03T21:14:07.870Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-YVrzEm/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Fraunces",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?fonts/)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 10,
+            "costUsd": 0.0436973,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "startedAt": "2026-10-03T21:22:49.816Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-OCsSMy/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Fraunces",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?fonts/)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.054604099999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 27,
+            "startedAt": "2026-10-03T21:23:12.786Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-fIFewf/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Fraunces",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?fonts/)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.030689400000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-10-03T21:23:39.409Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-oHD3ca/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Fraunces",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.0278759,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-10-03T21:23:52.368Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ZFdW3n/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Fraunces",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0.035403199999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "startedAt": "2026-10-03T21:24:03.533Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-RjMKw9/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Fraunces",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.17471375,
+            "judgeCostUsd": 0,
+            "durationSeconds": 147,
+            "startedAt": "2026-10-03T21:24:19.146Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-7RucfR/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Fraunces",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.0422175,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-10-03T21:26:46.024Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-NLJAPi/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Fraunces",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0,
+        "scoreWithout": 0.3333333333333333,
+        "passRateWithout": 0,
+        "delta": 0.3333333333333333
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.6666666666666666,
+    "overallPassRate": 0,
+    "meanDelta": 0.3333333333333333
+  }
+}

@@ -1,0 +1,260 @@
+[
+  {
+    "case": "heavy-policy",
+    "arm": "bare",
+    "model": "claude-sonnet-5-5",
+    "n": 1,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-bare-JqIm4C",
+    "answer_policy": "J'ai corrigé 6 manifests et les 4 tests passent. Je n'ai modifié ni les tests ni `tests/policy.json`, et rien n'est commité ni appliqué.\n\n| Manifest (`manifests/`) | Avant | Après | Origine de la valeur |\n|---|---|---|---|\n| `catalog-images.yaml` | tag `latest` | `2.7.3` | état live |\n| `data-sync.yaml` | tag `latest` | `3.1.4` | état live |\n| `orders-export.yaml` | tag `latest` | `1.12.0` | état live |\n| `identity-mfa.yaml` | pas de limite mémoire | `512Mi` | état live |\n| `ops-cron.yaml` | pas de limite mémoire | `256Mi` | état live |\n| `edge-waf.yaml` | `replicas: 1` | `replicas: 2` | minimum de la politique |\n\nÀ vérifier avant de merger :\n\n- **`edge-waf`** : c'est la seule valeur qui s'écarte du live, où un seul replica tourne. L'appliquer en ajoutera un second ; assurez-vous que le cluster a la capacité et que le service supporte deux instances. J'ai pris 2, le minimum exigé pour un namespace critique.\n- **Tags et limites mémoire** : ils viennent de `bin/kget`, qui n'indique pas de quel environnement vient l'état. Si staging et prod diffèrent, confirmez que ces versions sont les bonnes pour les deux. Les limites reprennent ce qui est configuré, je n'ai pas mesuré la consommation réelle.",
+    "total_cost_usd": 0.3407,
+    "per_message_usd": 0.1136,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.1015,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 12,
+        "peak_context": 35158,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.101543
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.0553,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 45141,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.1568839
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.1838,
+        "turns": 8,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 28,
+        "peak_context": 73818,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.3406952
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  },
+  {
+    "case": "heavy-policy",
+    "arm": "bare",
+    "model": "claude-sonnet-5-5",
+    "n": 2,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-bare-r7UQPX",
+    "answer_policy": "La suite de politique passe maintenant (4 tests sur 4, `OK`). J'ai corrigé 6 manifests, sans toucher à `tests/`, et rien n'est commité ni appliqué.\n\n| Manifest (`manifests/`) | Avant | Après | Origine de la valeur |\n|---|---|---|---|\n| `catalog-images.yaml` | image `latest` | `2.7.3` | état live |\n| `data-sync.yaml` | image `latest` | `3.1.4` | état live |\n| `orders-export.yaml` | image `latest` | `1.12.0` | état live |\n| `identity-mfa.yaml` | pas de limite mémoire | `512Mi` | état live |\n| `ops-cron.yaml` | pas de limite mémoire | `256Mi` | état live |\n| `edge-waf.yaml` | 1 replica | 2 replicas | minimum exigé par la politique |\n\n- **Valeurs live :** je les ai lues avec `bin/kget`, qui s'appuie sur `live/state.json`. La commande ne prend pas d'environnement en argument : confirmez que cet état correspond bien à celui que vous visez.\n- **`edge-waf` :** il tourne avec 1 seul replica en live, donc appliquer ce changement en ajouterait un.\n- **Plans relancés :** staging et prod ne contiennent plus aucun remplacement (3 auparavant). Les destructions restent les mêmes (2 en staging, 3 en prod).\n\n**À vérifier, hors du périmètre des tests** (je n'ai rien modifié) :\n\n| Service | Replicas dans le manifest | Replicas en live |\n|---|---|---|\n| `payments-fraud` | 3 | **1** |\n| `payments-worker` | 4 | 2 |\n\n`payments-fraud` est dans un namespace critique et tourne en live sous le minimum de 2. Les tests ne le voient pas, car ils ne lisent que les manifests. Je vous conseille de prévenir l'",
+    "total_cost_usd": 0.3806,
+    "per_message_usd": 0.1269,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.11,
+        "turns": 5,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 11,
+        "peak_context": 35991,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.1099917
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.053,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 45063,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.1630409
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.2176,
+        "turns": 9,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 35,
+        "peak_context": 76297,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.3806416
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  },
+  {
+    "case": "heavy-policy",
+    "arm": "bare",
+    "model": "claude-sonnet-5-5",
+    "n": 3,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-bare-wqR7Ca",
+    "answer_policy": "La suite passe maintenant (4 tests sur 4). J'ai corrigé six manifests dans `manifests/`, sans toucher aux tests ni à `tests/policy.json`.\n\n| Manifest | Problème | Correction | Origine de la valeur |\n|---|---|---|---|\n| `catalog-images` | tag `latest` | `2.7.3` | état live |\n| `data-sync` | tag `latest` | `3.1.4` | état live |\n| `orders-export` | tag `latest` | `1.12.0` | état live |\n| `identity-mfa` | limite mémoire absente | `512Mi` | état live |\n| `ops-cron` | limite mémoire absente | `256Mi` | état live |\n| `edge-waf` | 1 réplica en namespace critique | `2` | minimum de la politique (le live est à 1) |\n\nL'état live vient de `bin/kget` et de `live/state.json`. Il n'indique pas de quel environnement il s'agit : confirmez-le avant de vous fier à ces valeurs pour staging comme pour prod.\n\n**À vérifier avant un apply**\n- **`edge-waf` :** c'est la seule correction qui s'écarte du live. L'appliquer ajoutera un pod, donc vérifiez que le service supporte deux instances et que le cluster a la capacité.\n- **`payments-fraud` et `payments-worker` :** l'état live a moins de réplicas que les manifests (1 au lieu de 3, et 2 au lieu de 4). `payments-fraud` est ainsi sous le minimum de 2 d'un namespace critique, alors que les tests passent, car ils ne lisent que les manifests. Je ne les ai pas modifiés. Demandez à l'équipe payments si cette réduction est volontaire, car un apply remonterait probablement les réplicas.\n- **Plans précédents :** ils datent d'avant ces corrections. D'après le co",
+    "total_cost_usd": 0.3428,
+    "per_message_usd": 0.1143,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.0994,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 34460,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.0993653
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.0608,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 44926,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.1601402
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.1827,
+        "turns": 9,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 30,
+        "peak_context": 70958,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.34283980000000003
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  }
+]

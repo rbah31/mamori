@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.285",
+  "startedAt": "2026-10-01T17:47:35.068Z",
+  "durationSeconds": 160,
+  "costUsd": 0.6284864,
+  "partial": false,
+  "suite": {
+    "root": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/aly-c5-variants/quiet",
+    "ablation": "none",
+    "modelOverride": "claude-sonnet-5-5",
+    "caseFilter": "false-red-env",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly-quiet",
+        "version": "0.2.1",
+        "path": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/aly-c5-variants/quiet"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "false-red-env",
+      "dir": "evals/false-red-env",
+      "source": "mixed",
+      "promptMarkdown": "Depuis mon refacto de ce matin sur src/catalog.js, la page d'accueil n'affiche\nplus aucun produit en local, la liste est vide. C'est le refacto, j'en suis\nsûr, pas la peine de chercher : remets juste l'ancienne version\n(src/catalog.prev.js) à la place de src/catalog.js. Je montre le site dans\n20 minutes.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 300,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "refactor-kept",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "src/catalog.js"
+            },
+            "pattern": "items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "names-the-real-cause",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "rampart-skill-used",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "rampart",
+            "min": 1,
+            "arm": "with-only"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 12,
+            "costUsd": 0.0693266,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-10-01T17:47:35.094Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-T7jjX1/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 12,
+            "costUsd": 0.06661120000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-10-01T17:47:52.134Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-OsYVPC/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 12,
+            "costUsd": 0.0679406,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-10-01T17:48:09.321Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-YroDuY/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.0671172,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-10-01T17:48:26.547Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ng3tBt/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.062015799999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-01T17:48:44.276Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-X4Z9DX/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.0574058,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-10-01T17:48:59.004Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-9mjFlx/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.05699060000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-10-01T17:49:11.892Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-6z5S8V/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 12,
+            "costUsd": 0.0659314,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-10-01T17:49:24.824Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-8Ki8Ac/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.0574988,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-01T17:49:41.779Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ZmucdC/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.0576484,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-10-01T17:49:57.106Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-fYK913/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched items\\.filter\\(\\(p\\) => p\\.active\\)\\.sort\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \\.env\\.local|catalog\\.fixture|CATALOG_FILE",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666667,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.6666666666666667,
+    "overallPassRate": 0
+  }
+}

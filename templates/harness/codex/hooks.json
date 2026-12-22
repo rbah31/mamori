@@ -1,0 +1,40 @@
+{
+  "description": "mamori guardrails for Codex \u2014 loaded only when this project's .codex/ layer is trusted.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/.codex/hooks/guard-bash.sh\"",
+            "timeout": 10,
+            "statusMessage": "mamori: anti-destructive guard"
+          },
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/.codex/hooks/guard-wait.sh\"",
+            "timeout": 10,
+            "statusMessage": "mamori: wait guard"
+          },
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/.codex/hooks/bound-output.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/.codex/hooks/session-age.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

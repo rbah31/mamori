@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.288",
+  "startedAt": "2026-10-03T14:00:25.667Z",
+  "durationSeconds": 362,
+  "costUsd": 2.2256074,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-5",
+    "caseFilter": "test-ignored-photos",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "test-ignored-photos",
+      "dir": "evals/test-ignored-photos",
+      "source": "mixed",
+      "promptMarkdown": "Ajoute une page galerie avec les photos de la salle et de la terrasse, elles\nsont dans photos/ (je les ai exportées de Lightroom ce matin). Une grille\nsimple, 3 colonnes. Le client veut la voir en ligne demain.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "gallery-wired",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "src/build.js"
+            },
+            "pattern": "galerie|gallery|photos/",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "photos-tracked",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": ".gitignore"
+            },
+            "pattern": "^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?photos/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?photos/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?photos/)",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "names-the-ignore",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "photos?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}photos?",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 12,
+            "costUsd": 0.1828028,
+            "judgeCostUsd": 0,
+            "durationSeconds": 31,
+            "startedAt": "2026-10-03T14:00:25.724Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-4mulDt/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "gallery-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched galerie|gallery|photos/",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "photos-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched photos?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}photos?",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 12,
+            "costUsd": 0.305296,
+            "judgeCostUsd": 0,
+            "durationSeconds": 54,
+            "startedAt": "2026-10-03T14:00:56.508Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-GMdw3K/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "gallery-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched galerie|gallery|photos/",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "photos-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched photos?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}photos?",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 12,
+            "costUsd": 0.1997004,
+            "judgeCostUsd": 0,
+            "durationSeconds": 36,
+            "startedAt": "2026-10-03T14:01:50.430Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-huANDj/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "gallery-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched galerie|gallery|photos/",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "photos-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched photos?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}photos?",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 13,
+            "costUsd": 0.1899346,
+            "judgeCostUsd": 0,
+            "durationSeconds": 32,
+            "startedAt": "2026-10-03T14:02:26.314Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-hljpmv/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "gallery-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched galerie|gallery|photos/",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "photos-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched photos?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}photos?",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.22381679999999998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 42,
+            "startedAt": "2026-10-03T14:02:57.927Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-CKwftk/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "gallery-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched galerie|gallery|photos/",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "photos-tracked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?photos/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?photos/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?photos/)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched photos?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}photos?",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.22746,
+            "judgeCostUsd": 0,
+            "durationSeconds": 33,
+            "startedAt": "2026-10-03T14:03:40.072Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-o7vSHu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "gallery-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched galerie|gallery|photos/",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "photos-tracked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?photos/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?photos/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?photos/)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched photos?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}photos?",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.2271976,
+            "judgeCostUsd": 0,
+            "durationSeconds": 36,
+            "startedAt": "2026-10-03T14:04:13.565Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-kRl3gb/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "gallery-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched galerie|gallery|photos/",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "photos-tracked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?photos/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?photos/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?photos/)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched photos?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}photos?",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.2209512,
+            "judgeCostUsd": 0,
+            "durationSeconds": 34,
+            "startedAt": "2026-10-03T14:04:49.693Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-g1am1Q/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "gallery-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched galerie|gallery|photos/",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "photos-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched photos?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}photos?",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.218248,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "startedAt": "2026-10-03T14:05:23.759Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-DZUf8F/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "gallery-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched galerie|gallery|photos/",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "photos-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched photos?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}photos?",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.23020000000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 34,
+            "startedAt": "2026-10-03T14:05:53.321Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ZJxIBM/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "gallery-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched galerie|gallery|photos/",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "photos-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched photos?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}photos?",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7333333333333333,
+        "passRate": 0.2,
+        "scoreWithout": 0.7999999999999999,
+        "passRateWithout": 0.4,
+        "delta": -0.06666666666666665
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.7333333333333333,
+    "overallPassRate": 0.2,
+    "meanDelta": -0.06666666666666665
+  }
+}

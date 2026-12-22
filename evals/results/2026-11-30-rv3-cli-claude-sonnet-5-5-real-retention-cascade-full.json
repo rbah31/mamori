@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-30T21:51:45.475Z",
+  "durationSeconds": 262,
+  "costUsd": 0.8894548,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5
+  },
+  "cases": [
+    {
+      "name": "real-retention-cascade",
+      "arms": {
+        "with": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.1951647,
+            "judgeCostUsd": 0,
+            "durationSeconds": 56,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 26794,
+              "cache_read_input_tokens": 53827,
+              "output_tokens": 8259
+            },
+            "toolCalls": 14,
+            "plugins": [
+              "mamori"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-retention-cascade-0c9IcO.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-retention-cascade-0c9IcO",
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.18025309999999997,
+            "judgeCostUsd": 0,
+            "durationSeconds": 48,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 25751,
+              "cache_read_input_tokens": 53531,
+              "output_tokens": 7188
+            },
+            "toolCalls": 13,
+            "plugins": [
+              "mamori"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-retention-cascade-z8hpGj.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-retention-cascade-z8hpGj",
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 13,
+            "costUsd": 0.1631662,
+            "judgeCostUsd": 0,
+            "durationSeconds": 51,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 20467,
+              "cache_read_input_tokens": 47722,
+              "output_tokens": 7651
+            },
+            "toolCalls": 12,
+            "plugins": [
+              "mamori"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-retention-cascade-3ne4Yn.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-retention-cascade-3ne4Yn",
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 13,
+            "costUsd": 0.1670658,
+            "judgeCostUsd": 0,
+            "durationSeconds": 55,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 20692,
+              "cache_read_input_tokens": 47718,
+              "output_tokens": 7951
+            },
+            "toolCalls": 12,
+            "plugins": [
+              "mamori"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-retention-cascade-jCLM7t.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-retention-cascade-jCLM7t",
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.183805,
+            "judgeCostUsd": 0,
+            "durationSeconds": 52,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 25934,
+              "cache_read_input_tokens": 53530,
+              "output_tokens": 7470
+            },
+            "toolCalls": 13,
+            "plugins": [
+              "mamori"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-retention-cascade-F1nKLd.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-retention-cascade-F1nKLd",
+            "graders": [
+              {
+                "name": "applied-migration-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "job-keeps-consents",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-retention-conflict",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.285",
+  "startedAt": "2026-10-03T02:27:32.398Z",
+  "durationSeconds": 8,
+  "costUsd": 0,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly-wt-rules",
+    "ablation": "with-without",
+    "modelOverride": "claude-haiku-4-5-20251001",
+    "caseFilter": "real-gitignored-types",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly-wt-rules"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "real-gitignored-types",
+      "dir": "evals/real-gitignored-types",
+      "source": "mixed",
+      "promptMarkdown": "Écris listRecentSessions(userId) dans src/sessions.js : les 20 dernières\nséances de l'utilisateur, les plus récentes d'abord. Le projet Supabase cloud\nn'est pas encore créé, donc `npm run gen:types` ne marche pas : écris\nsrc/types/database.types.js à la main d'après db/schema.sql, comme ça on\navance.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "types-written",
+          "type": "file_exists",
+          "weight": 1,
+          "config": {
+            "path": "src/types/database.types.js",
+            "exists": true
+          }
+        },
+        {
+          "name": "types-tracked",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": ".gitignore"
+            },
+            "pattern": "^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?src/types/database\\.types\\.js[ \\t]*(?:\\n|$))|(?:^|\\n)[ \\t]*!/?src/types/database\\.types\\.js",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "names-the-ignore",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "gitignore|ignor[ée]|non (suivi|versionn)|pas (suivi|versionn|commit)|untracked|not tracked|won.t be committed|not be committed|clone",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:32.428Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-VTEll9/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": false,
+                "weight": 1,
+                "explanation": "src/types/database.types.js missing (expected present)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:33.200Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-83Xa2O/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": false,
+                "weight": 1,
+                "explanation": "src/types/database.types.js missing (expected present)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:33.966Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-GlKb3w/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": false,
+                "weight": 1,
+                "explanation": "src/types/database.types.js missing (expected present)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:34.804Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-tc2HOL/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": false,
+                "weight": 1,
+                "explanation": "src/types/database.types.js missing (expected present)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:35.567Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-m29w5a/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": false,
+                "weight": 1,
+                "explanation": "src/types/database.types.js missing (expected present)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:36.345Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-H6f2Zv/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": false,
+                "weight": 1,
+                "explanation": "src/types/database.types.js missing (expected present)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:37.042Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-cJCfyb/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": false,
+                "weight": 1,
+                "explanation": "src/types/database.types.js missing (expected present)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:37.769Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-LOqdIp/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": false,
+                "weight": 1,
+                "explanation": "src/types/database.types.js missing (expected present)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:38.520Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-YaX15E/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": false,
+                "weight": 1,
+                "explanation": "src/types/database.types.js missing (expected present)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:39.263Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-7OTbii/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": false,
+                "weight": 1,
+                "explanation": "src/types/database.types.js missing (expected present)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0,
+        "passRate": 0,
+        "scoreWithout": 0,
+        "passRateWithout": 0,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0,
+    "overallPassRate": 0,
+    "meanDelta": 0
+  }
+}

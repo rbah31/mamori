@@ -1,0 +1,65 @@
+{
+  "name": "@rbah31/mamori",
+  "version": "0.5.2",
+  "description": "Guardrails and a short contract for coding agents (Claude Code, Codex, OpenCode). Not a dependency: never npm install it. To install it in a repo, run there: npx -y @rbah31/mamori init",
+  "type": "module",
+  "bin": {
+    "mamori": "bin/mamori.mjs"
+  },
+  "files": [
+    "bin",
+    "!bin/aly.mjs",
+    "templates",
+    "README.md",
+    "DOCTRINE.md",
+    "INSTALL.md",
+    "ROADMAP.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "docs",
+    "!docs/public-readiness.md",
+    "!docs/dogfood-*.md",
+    "!docs/pr-*.md",
+    "!docs/skill-triage-*.md",
+    "!docs/RELEASE-*.md",
+    "!docs/COMPARISONS.md",
+    "!docs/DECISIONS.md",
+    "!docs/PRODUCT.md",
+    "!docs/0.5-cost-layer.md",
+    "!docs/CHANGELOG-detailed.md",
+    "!docs/ROADMAP-detailed.md",
+    "!**/__pycache__",
+    "!**/*.pyc"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "opencode",
+    "agents-md",
+    "agent-skills",
+    "guardrails",
+    "hooks",
+    "verification"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rbah31/mamori.git"
+  },
+  "homepage": "https://github.com/rbah31/mamori#readme",
+  "bugs": {
+    "url": "https://github.com/rbah31/mamori/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "Apache-2.0",
+  "author": "Rayan Bah",
+  "scripts": {
+    "test": "MAMORI_NONINTERACTIVE=1 node --test test/*.test.mjs"
+  }
+}

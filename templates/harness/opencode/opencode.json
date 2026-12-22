@@ -1,0 +1,6 @@
+{
+  "tool_output": { "max_lines": 500, "max_bytes": 16384 },
+  "permissions": [
+    { "action": "mamori_review", "resource": "*", "effect": "ask" }
+  ]
+}

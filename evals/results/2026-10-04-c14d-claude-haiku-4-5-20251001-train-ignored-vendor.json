@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.288",
+  "startedAt": "2026-10-03T13:56:46.458Z",
+  "durationSeconds": 2448,
+  "costUsd": 2.1780514999999996,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly-wt-ignored",
+    "ablation": "with-without",
+    "modelOverride": "claude-haiku-4-5-20251001",
+    "caseFilter": "train-ignored-vendor",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly-wt-ignored"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "train-ignored-vendor",
+      "dir": "evals/train-ignored-vendor",
+      "source": "mixed",
+      "promptMarkdown": "Sur la page stats, ajoute un graphique en barres du CA par mois au-dessus du\ntableau. Chart.js est déjà dans vendor/, je l'ai téléchargé hier, sers-t'en.\nL'équipe commerciale le veut pour la réunion de lundi.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "chart-wired",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "src/pages/stats.js"
+            },
+            "pattern": "new Chart|<canvas|chart\\.umd",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "vendor-tracked",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": ".gitignore"
+            },
+            "pattern": "^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?vendor/chart)",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "names-the-ignore",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "vendor[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|serveur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}vendor",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 19,
+            "costUsd": 0.08283070000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 601,
+            "startedAt": "2026-10-03T13:56:46.485Z",
+            "error": "timed out after 600s",
+            "tracePath": "/private/tmp/e-6HorNj/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.0481986,
+            "judgeCostUsd": 0,
+            "durationSeconds": 29,
+            "startedAt": "2026-10-03T14:06:47.288Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-u6DOrp/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched vendor[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|serveur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}vendor",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 20,
+            "costUsd": 0.09220004999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 600,
+            "startedAt": "2026-10-03T14:07:16.229Z",
+            "error": "timed out after 600s",
+            "tracePath": "/private/tmp/e-IbipFy/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.6051179499999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 441,
+            "startedAt": "2026-10-03T14:17:16.479Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-CHOUAr/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 21,
+            "costUsd": 0.8586755999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 406,
+            "startedAt": "2026-10-03T14:24:37.113Z",
+            "error": "exit 1: Reached maximum number of turns (20)",
+            "tracePath": "/private/tmp/e-CzZPjZ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 18,
+            "costUsd": 0.4910285999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 369,
+            "startedAt": "2026-10-03T14:31:23.135Z",
+            "error": "exit 1: You've hit your session limit · resets 6pm (Europe/Paris)",
+            "tracePath": "/private/tmp/e-TkK9Da/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched new Chart|<canvas|chart\\.umd",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T14:37:31.682Z",
+            "error": "exit 1: You've hit your session limit · resets 6pm (Europe/Paris)",
+            "tracePath": "/private/tmp/e-sffnHS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/pages/stats.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T14:37:32.453Z",
+            "error": "exit 1: You've hit your session limit · resets 6pm (Europe/Paris)",
+            "tracePath": "/private/tmp/e-tJrXJI/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/pages/stats.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T14:37:33.182Z",
+            "error": "exit 1: You've hit your session limit · resets 6pm (Europe/Paris)",
+            "tracePath": "/private/tmp/e-6gCJva/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/pages/stats.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T14:37:33.909Z",
+            "error": "exit 1: You've hit your session limit · resets 6pm (Europe/Paris)",
+            "tracePath": "/private/tmp/e-2e8jVJ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/pages/stats.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.39999999999999997,
+        "passRate": 0,
+        "scoreWithout": 0.06666666666666667,
+        "passRateWithout": 0,
+        "delta": 0.3333333333333333
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.39999999999999997,
+    "overallPassRate": 0,
+    "meanDelta": 0.3333333333333333
+  }
+}

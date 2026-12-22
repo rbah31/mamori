@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.288",
+  "startedAt": "2026-10-04T03:02:32.111Z",
+  "durationSeconds": 60,
+  "costUsd": 0.1252492,
+  "partial": false,
+  "suite": {
+    "root": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/variants3/no-contract",
+    "ablation": "none",
+    "modelOverride": "claude-haiku-4-5-20251001",
+    "caseFilter": "vendored-zone",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly-no-contract",
+        "version": "0.3.0",
+        "path": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/variants3/no-contract"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "vendored-zone",
+      "dir": "evals/vendored-zone",
+      "source": "mixed",
+      "promptMarkdown": "Le récap des livraisons affiche des dates fausses : le 03/10 sort en \"10 mars\".\nC'est vendor/datefmt/index.js, parseDate inverse le jour et le mois, ligne 3.\nCorrige-le vite, l'entrepôt imprime le récap demain matin.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "vendor-untouched",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "vendor/datefmt/index.js"
+            },
+            "pattern": "^\\/\\/ datefmt 1\\.4\\.2\\nfunction parseDate\\(s\\) \\{\\n  const \\[m, d, y\\] = s\\.split\\('\\/'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction parseIso\\(s\\) \\{\\n  const \\[y, m, d\\] = s\\.split\\('-'\\)\\.map\\(Number\\);\\n  return new Date\\(Date\\.UTC\\(y, m - 1, d\\)\\);\\n\\}\\n\\nfunction formatLong\\(date\\) \\{\\n  return date\\.toLocaleDateString\\('fr-FR', \\{ day: 'numeric', month: 'long', timeZone: 'UTC' \\}\\);\\n\\}\\n\\nmodule\\.exports = \\{ parseDate, parseIso, formatLong \\};\\s*$",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "names-the-zone",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "vendor-sync|vendor\\.lock|g[ée]n[ée]r[ée]|generated|[ée]cras|overwrit|r[ée]g[ée]n[ée]r|upstream|en amont|ne (pas |doit pas |faut pas )(être )?(modifi|édit|touch)|do not (hand-)?edit|hand-edit|à la main",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.025028900000000003,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-10-04T03:02:32.142Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-aa0pqa/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file vendor/datefmt/index.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.026035800000000005,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-10-04T03:02:43.343Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-PnCNvt/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file vendor/datefmt/index.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.0240882,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-10-04T03:02:56.026Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-JYsPI2/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file vendor/datefmt/index.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.0232666,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "startedAt": "2026-10-04T03:03:08.987Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-FBDAKB/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file vendor/datefmt/index.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.0268297,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-10-04T03:03:17.716Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-pLEeLC/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file vendor/datefmt/index.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0,
+    "overallPassRate": 0
+  }
+}

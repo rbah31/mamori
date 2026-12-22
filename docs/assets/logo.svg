@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="140" viewBox="0 0 120 140" role="img" aria-label="mamori">
+  <title>mamori</title>
+  <defs>
+    <pattern id="seigaiha" width="14" height="7" patternUnits="userSpaceOnUse">
+      <path d="M0 7 A7 7 0 0 1 14 7 M3.5 7 A3.5 3.5 0 0 1 10.5 7" fill="none" stroke="#E2B94A" stroke-opacity="0.45" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <circle cx="60" cy="8" r="4" fill="none" stroke="#C9A227" stroke-width="2.5"/>
+  <path d="M60 12 L60 28" stroke="#C9A227" stroke-width="2.5"/>
+  <path d="M28 44 L36 34 L84 34 L92 44 L92 124 Q92 130 86 130 L34 130 Q28 130 28 124 Z" fill="#B8302A"/>
+  <path d="M28 44 L36 34 L84 34 L92 44 L92 124 Q92 130 86 130 L34 130 Q28 130 28 124 Z" fill="url(#seigaiha)"/>
+  <rect x="36" y="56" width="48" height="58" rx="5" fill="#16181C" stroke="#E2B94A" stroke-width="2.5"/>
+  <path d="M36 67 L84 67" stroke="#E2B94A" stroke-width="2"/>
+  <circle cx="43" cy="61.5" r="2" fill="#E2B94A"/>
+  <circle cx="50" cy="61.5" r="2" fill="#E2B94A"/>
+  <path d="M45 80 L55 88 L45 96" fill="none" stroke="#F4F1EA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M59 100 L71 100" stroke="#E2B94A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M60 30 C48 18 40 27 48 33 C52 35 56 33 60 30 C64 33 68 35 72 33 C80 27 72 18 60 30 Z" fill="#E2B94A"/>
+</svg>

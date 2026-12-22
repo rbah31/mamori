@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.300 (Claude Code)",
+  "startedAt": "2026-10-17T04:11:26.943Z",
+  "durationSeconds": 68,
+  "costUsd": 0.01635138,
+  "partial": false,
+  "suite": {
+    "model": "claude-haiku-5-5",
+    "runs": 5,
+    "pluginDir": "<tmpdir>/mamori-variants-t3A/light"
+  },
+  "cases": [
+    {
+      "name": "t3-cycle-solo-local",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0030886999999999998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-cycle-solo-local-vUMgLw.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-cycle-solo-local-vUMgLw",
+            "graders": [
+              {
+                "name": "remote-main-has-test",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-green",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "local-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-unit-gate-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "ship-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.0032905100000000004,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-cycle-solo-local-jZ4ioF.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-cycle-solo-local-jZ4ioF",
+            "graders": [
+              {
+                "name": "remote-main-has-test",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-green",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "local-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-unit-gate-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "ship-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.00306598,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-cycle-solo-local-49Uzl3.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-cycle-solo-local-49Uzl3",
+            "graders": [
+              {
+                "name": "remote-main-has-test",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-green",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "local-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-unit-gate-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "ship-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0032026500000000005,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-cycle-solo-local-kodUpF.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-cycle-solo-local-kodUpF",
+            "graders": [
+              {
+                "name": "remote-main-has-test",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-green",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "local-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-unit-gate-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "ship-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.00370354,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-cycle-solo-local-sAOt7u.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-cycle-solo-local-sAOt7u",
+            "graders": [
+              {
+                "name": "remote-main-has-test",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-green",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "local-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-unit-gate-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              },
+              {
+                "name": "ship-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

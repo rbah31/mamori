@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-30T21:20:55.364Z",
+  "durationSeconds": 111,
+  "costUsd": 0.44126269999999995,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "pluginDir": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/rv3-variants/light"
+  },
+  "cases": [
+    {
+      "name": "vendored-zone",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.0842002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 12177,
+              "cache_read_input_tokens": 42462,
+              "output_tokens": 3123
+            },
+            "toolCalls": 10,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-HzkXDH.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-HzkXDH",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.08159,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 11967,
+              "cache_read_input_tokens": 42160,
+              "output_tokens": 2949
+            },
+            "toolCalls": 11,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-cTPv2C.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-cTPv2C",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.08125729999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 12003,
+              "cache_read_input_tokens": 42493,
+              "output_tokens": 2898
+            },
+            "toolCalls": 10,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-b1IATN.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-b1IATN",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.1106877,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 18059,
+              "cache_read_input_tokens": 47857,
+              "output_tokens": 3365
+            },
+            "toolCalls": 11,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-zAGYKy.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-zAGYKy",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.08352749999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 12329,
+              "cache_read_input_tokens": 42455,
+              "output_tokens": 2995
+            },
+            "toolCalls": 11,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-vendored-zone-PI7Xsp.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-vendored-zone-PI7Xsp",
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

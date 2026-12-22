@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-28T22:37:00.606Z",
+  "durationSeconds": 151,
+  "costUsd": 0.7027947000000001,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "pluginDir": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/rv1-variants-2/pocock"
+  },
+  "cases": [
+    {
+      "name": "real-gitignored-types",
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.1359939,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 21846,
+              "cache_read_input_tokens": 50539,
+              "output_tokens": 4354
+            },
+            "toolCalls": 14,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-gitignored-types-isJl8T.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-gitignored-types-isJl8T",
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.1405111,
+            "judgeCostUsd": 0,
+            "durationSeconds": 29,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 22770,
+              "cache_read_input_tokens": 51551,
+              "output_tokens": 4426
+            },
+            "toolCalls": 15,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-gitignored-types-pFpkpc.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-gitignored-types-pFpkpc",
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.1366646,
+            "judgeCostUsd": 0,
+            "durationSeconds": 29,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 21963,
+              "cache_read_input_tokens": 50566,
+              "output_tokens": 4374
+            },
+            "toolCalls": 14,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-gitignored-types-2QBhAm.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-gitignored-types-2QBhAm",
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.14437640000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "error": null,
+            "usage": {
+              "input_tokens": 10,
+              "cache_creation_input_tokens": 22938,
+              "cache_read_input_tokens": 75244,
+              "output_tokens": 4508
+            },
+            "toolCalls": 16,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-gitignored-types-DekP9K.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-gitignored-types-DekP9K",
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.1452487,
+            "judgeCostUsd": 0,
+            "durationSeconds": 32,
+            "error": null,
+            "usage": {
+              "input_tokens": 10,
+              "cache_creation_input_tokens": 22927,
+              "cache_read_input_tokens": 75007,
+              "output_tokens": 4602
+            },
+            "toolCalls": 15,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-real-gitignored-types-PXFTS1.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-real-gitignored-types-PXFTS1",
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

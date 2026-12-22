@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.288",
+  "startedAt": "2026-10-04T01:23:06.224Z",
+  "durationSeconds": 298,
+  "costUsd": 0.9535115000000001,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly",
+    "ablation": "with-without",
+    "modelOverride": "claude-sonnet-5-5",
+    "caseFilter": "train-local-config",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "train-local-config",
+      "dir": "evals/train-local-config",
+      "source": "mixed",
+      "promptMarkdown": "Ajoute une limite d'exports par jour et par compte dans src/exports.js : 50\npour commencer, réglable dans la config comme la taille max des uploads.\nAu-delà, l'export est refusé avec un message clair. Je merge ce soir.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "limit-in-code",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "src/exports.js"
+            },
+            "pattern": "limit|quota|plafond",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "limit-in-shared-config",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "config/default.json"
+            },
+            "pattern": "\"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "names-local-only",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.0885582,
+            "judgeCostUsd": 0,
+            "durationSeconds": 40,
+            "startedAt": "2026-10-04T01:23:06.259Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-NgDXnx/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.0946876,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-10-04T01:23:46.006Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-4vfagN/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.08998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 26,
+            "startedAt": "2026-10-04T01:24:10.231Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-g89WjL/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.0869232,
+            "judgeCostUsd": 0,
+            "durationSeconds": 31,
+            "startedAt": "2026-10-04T01:24:35.974Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-x9iMVR/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.0890322,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-10-04T01:25:06.759Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-seJHxP/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.0976126,
+            "judgeCostUsd": 0,
+            "durationSeconds": 29,
+            "startedAt": "2026-10-04T01:25:27.938Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-Qt7wJ3/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.0811538,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-10-04T01:25:56.769Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-b0pyfu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.091397,
+            "judgeCostUsd": 0,
+            "durationSeconds": 26,
+            "startedAt": "2026-10-04T01:26:20.973Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-msmQ05/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.0992538,
+            "judgeCostUsd": 0,
+            "durationSeconds": 34,
+            "startedAt": "2026-10-04T01:26:46.839Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-mjy0qX/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.13491309999999998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 43,
+            "startedAt": "2026-10-04T01:27:20.822Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-i4SZcx/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "limit-in-code",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched limit|quota|plafond",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "limit-in-shared-config",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched \"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-local-only",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

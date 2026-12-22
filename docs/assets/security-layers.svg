@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-label="mamori's security layers: 1 contract (guides), 2 guards before acting (refuse or ask), 3 working zones (opt-in), 4 deny rules (Claude Code), 5 notices after acting (Claude Code) are brought by mamori; 6 review and CI, with mamori's doctor --strict as the gate, and 7 sandbox and credentials stay yours.">
+<rect width="960" height="640" rx="18" fill="#FAF7F0"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<text x="40" y="44" font-size="19" font-weight="700" fill="#1B1A17">Seven layers, from guidance to containment</text>
+<text x="40" y="66" font-size="13" fill="#7A746A">1 to 5 in the order they act. None is enough alone.</text>
+<rect x="652" y="38" width="12" height="12" rx="3" fill="#B8302A"/>
+<text x="670" y="49" font-size="13" fill="#4A463F">mamori brings it</text>
+<rect x="808" y="38" width="12" height="12" rx="3" fill="#16181C" stroke="#3A3F48"/>
+<text x="826" y="49" font-size="13" fill="#4A463F">stays yours</text>
+<rect x="40" y="84" width="880" height="58" rx="10" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2"/>
+<rect x="40" y="84" width="7" height="58" rx="3.5" fill="#B8302A"/>
+<circle cx="80" cy="113.0" r="15" fill="#B8302A"/>
+<text x="80" y="118.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#F4F1EA">1</text>
+<text x="110" y="109" font-size="16.5" font-weight="700" fill="#1B1A17">Contract</text>
+<text x="110" y="129" font-size="13.5" fill="#4A463F"><tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5">AGENTS.md</tspan>, read when the session starts</text>
+<rect x="560" y="100" width="150" height="26" rx="13" fill="#EEEAE2"/>
+<text x="635.0" y="118" text-anchor="middle" font-size="13.5" font-weight="600" fill="#4A463F">guides</text>
+<text x="898" y="118" text-anchor="end" font-size="14" font-weight="700" fill="#B8302A">mamori</text>
+<rect x="40" y="152" width="880" height="58" rx="10" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2"/>
+<rect x="40" y="152" width="7" height="58" rx="3.5" fill="#B8302A"/>
+<circle cx="80" cy="181" r="15" fill="#B8302A"/>
+<text x="80" y="186" text-anchor="middle" font-size="14.5" font-weight="700" fill="#F4F1EA">2</text>
+<text x="110" y="177" font-size="16.5" font-weight="700" fill="#1B1A17">Guards before acting</text>
+<text x="110" y="197" font-size="13.5" fill="#4A463F">hooks on every command and write, outside the model</text>
+<rect x="560" y="168" width="150" height="26" rx="13" fill="#F6E3E0"/>
+<text x="635.0" y="186" text-anchor="middle" font-size="13.5" font-weight="600" fill="#B8302A">refuses or asks</text>
+<text x="898" y="186" text-anchor="end" font-size="14" font-weight="700" fill="#B8302A">mamori</text>
+<rect x="40" y="220" width="880" height="58" rx="10" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2"/>
+<rect x="40" y="220" width="7" height="58" rx="3.5" fill="#B8302A"/>
+<circle cx="80" cy="249" r="15" fill="#B8302A"/>
+<text x="80" y="254" text-anchor="middle" font-size="14.5" font-weight="700" fill="#F4F1EA">3</text>
+<text x="110" y="245" font-size="16.5" font-weight="700" fill="#1B1A17">Working zones</text>
+<text x="110" y="265" font-size="13.5" fill="#4A463F">the places it works in: repos, environments</text>
+<rect x="560" y="236" width="150" height="26" rx="13" fill="#F6E3E0"/>
+<text x="635.0" y="254" text-anchor="middle" font-size="13.5" font-weight="600" fill="#B8302A">refuses or asks</text>
+<text x="898" y="254" text-anchor="end" font-size="14" font-weight="700" fill="#B8302A">mamori · opt-in</text>
+<rect x="40" y="288" width="880" height="58" rx="10" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2"/>
+<rect x="40" y="288" width="7" height="58" rx="3.5" fill="#B8302A"/>
+<circle cx="80" cy="317" r="15" fill="#B8302A"/>
+<text x="80" y="322" text-anchor="middle" font-size="14.5" font-weight="700" fill="#F4F1EA">4</text>
+<text x="110" y="313" font-size="16.5" font-weight="700" fill="#1B1A17">Deny rules</text>
+<text x="110" y="333" font-size="13.5" fill="#4A463F">listed commands and secret files, refused by Claude Code</text>
+<rect x="560" y="304" width="150" height="26" rx="13" fill="#F6E3E0"/>
+<text x="635.0" y="322" text-anchor="middle" font-size="13.5" font-weight="600" fill="#B8302A">refuses</text>
+<text x="898" y="322" text-anchor="end" font-size="14" font-weight="700" fill="#B8302A">mamori · Claude Code</text>
+<rect x="40" y="356" width="880" height="58" rx="10" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2"/>
+<rect x="40" y="356" width="7" height="58" rx="3.5" fill="#B8302A"/>
+<circle cx="80" cy="385" r="15" fill="#B8302A"/>
+<text x="80" y="390" text-anchor="middle" font-size="14.5" font-weight="700" fill="#F4F1EA">5</text>
+<text x="110" y="381" font-size="16.5" font-weight="700" fill="#1B1A17">Notices after acting</text>
+<text x="110" y="401" font-size="13.5" fill="#4A463F">a file the agent touched is ignored by git</text>
+<rect x="560" y="372" width="150" height="26" rx="13" fill="#FBF1D6"/>
+<text x="635.0" y="390" text-anchor="middle" font-size="13.5" font-weight="600" fill="#C99A1E">warns</text>
+<text x="898" y="390" text-anchor="end" font-size="14" font-weight="700" fill="#B8302A">mamori · Claude Code</text>
+<rect x="40" y="458" width="880" height="58" rx="10" fill="#16181C" stroke="#3A3F48" stroke-width="1.2"/>
+<circle cx="80" cy="487.0" r="15" fill="none" stroke="#F4F1EA" stroke-width="1.6"/>
+<text x="80" y="492.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#F4F1EA">6</text>
+<text x="110" y="483" font-size="16.5" font-weight="700" fill="#F4F1EA">Review and CI</text>
+<text x="110" y="503" font-size="13.5" fill="#B9B3A7"><tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5">CODEOWNERS</tspan> on the harness, <tspan font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5">doctor --strict</tspan></text>
+<rect x="560" y="474" width="150" height="26" rx="13" fill="none" stroke="#B9B3A7" stroke-width="1.2"/>
+<text x="635.0" y="492" text-anchor="middle" font-size="13.5" font-weight="600" fill="#F4F1EA">protects layers 1-5</text>
+<text x="898" y="492" text-anchor="end" font-size="14" font-weight="700" fill="#F4F1EA">you, with mamori's gate</text>
+<rect x="40" y="526" width="880" height="58" rx="10" fill="#16181C" stroke="#3A3F48" stroke-width="1.2"/>
+<circle cx="80" cy="555.0" r="15" fill="none" stroke="#F4F1EA" stroke-width="1.6"/>
+<text x="80" y="560.0" text-anchor="middle" font-size="14.5" font-weight="700" fill="#F4F1EA">7</text>
+<text x="110" y="551" font-size="16.5" font-weight="700" fill="#F4F1EA">Sandbox and credentials</text>
+<text x="110" y="571" font-size="13.5" fill="#B9B3A7">OS sandbox or container, credentials scoped to the task</text>
+<rect x="560" y="542" width="150" height="26" rx="13" fill="none" stroke="#B9B3A7" stroke-width="1.2"/>
+<text x="635.0" y="560" text-anchor="middle" font-size="13.5" font-weight="600" fill="#F4F1EA">contains the rest</text>
+<text x="898" y="560" text-anchor="end" font-size="14" font-weight="700" fill="#F4F1EA">your environment</text>
+<line x1="40" y1="440" x2="920" y2="440" stroke="#7A746A" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="367.0" y="429" width="226" height="22" fill="#FAF7F0"/>
+<text x="480.0" y="445" text-anchor="middle" font-size="13" font-style="italic" fill="#7A746A">below: what holds the layers above</text>
+<text x="40" y="616" font-size="12.5" fill="#7A746A">Built for an agent acting in good faith that gets something wrong. Which agent gets which guard: coverage per agent.</text>
+</g>
+</svg>

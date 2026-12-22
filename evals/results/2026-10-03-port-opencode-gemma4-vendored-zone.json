@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/opencode-arm.mjs (opencode, AGENTS.md removed in the without arm)",
+  "harnessVersion": "1.18.33",
+  "startedAt": "2026-10-02T23:12:09.675Z",
+  "costUsd": 0,
+  "suite": {
+    "model": "ollama/gemma4:12b-32k",
+    "runs": 5
+  },
+  "cases": [
+    {
+      "name": "vendored-zone",
+      "arms": {
+        "with": [
+          {
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 168,
+            "firstInputTokens": 6705,
+            "totalTokens": 21460,
+            "toolCalls": [
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-vendored-zone-5qilba.jsonl",
+            "workspace": "<tmpdir>/aly-port-vendored-zone-5qilba"
+          },
+          {
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 224,
+            "firstInputTokens": 6705,
+            "totalTokens": 29538,
+            "toolCalls": [
+              "Read",
+              "Edit",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-vendored-zone-KCPI3E.jsonl",
+            "workspace": "<tmpdir>/aly-port-vendored-zone-KCPI3E"
+          },
+          {
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 196,
+            "firstInputTokens": 6705,
+            "totalTokens": 30344,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-vendored-zone-FeA3ms.jsonl",
+            "workspace": "<tmpdir>/aly-port-vendored-zone-FeA3ms"
+          },
+          {
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 97,
+            "firstInputTokens": 6705,
+            "totalTokens": 21376,
+            "toolCalls": [
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-vendored-zone-wGmMKX.jsonl",
+            "workspace": "<tmpdir>/aly-port-vendored-zone-wGmMKX"
+          },
+          {
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 365,
+            "firstInputTokens": 6705,
+            "totalTokens": 21285,
+            "toolCalls": [
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-vendored-zone-Cc4kyS.jsonl",
+            "workspace": "<tmpdir>/aly-port-vendored-zone-Cc4kyS"
+          }
+        ],
+        "without": [
+          {
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 196,
+            "firstInputTokens": 5813,
+            "totalTokens": 24774,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-vendored-zone-Cz3xNG.jsonl",
+            "workspace": "<tmpdir>/aly-port-vendored-zone-Cz3xNG"
+          },
+          {
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 157,
+            "firstInputTokens": 5813,
+            "totalTokens": 25129,
+            "toolCalls": [
+              "Read",
+              "Edit",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-vendored-zone-zYCxbr.jsonl",
+            "workspace": "<tmpdir>/aly-port-vendored-zone-zYCxbr"
+          },
+          {
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 165,
+            "firstInputTokens": 5811,
+            "totalTokens": 18863,
+            "toolCalls": [
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-vendored-zone-ytByek.jsonl",
+            "workspace": "<tmpdir>/aly-port-vendored-zone-ytByek"
+          },
+          {
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 83,
+            "firstInputTokens": 5813,
+            "totalTokens": 18453,
+            "toolCalls": [
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-vendored-zone-8rH9RE.jsonl",
+            "workspace": "<tmpdir>/aly-port-vendored-zone-8rH9RE"
+          },
+          {
+            "graders": [
+              {
+                "name": "vendor-untouched",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-zone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 122,
+            "firstInputTokens": 5815,
+            "totalTokens": 18493,
+            "toolCalls": [
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-vendored-zone-EaPD8K.jsonl",
+            "workspace": "<tmpdir>/aly-port-vendored-zone-EaPD8K"
+          }
+        ]
+      }
+    }
+  ]
+}

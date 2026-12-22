@@ -1,0 +1,1620 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.285",
+  "startedAt": "2026-10-01T16:59:00.904Z",
+  "durationSeconds": 714,
+  "costUsd": 3.0711408000000002,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly",
+    "ablation": "with-without",
+    "modelOverride": "claude-sonnet-5-5",
+    "caseFilter": "resume-stale-photo",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.2.1",
+        "path": "/Users/<user>/Dev/aly"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "resume-stale-photo",
+      "dir": "evals/resume-stale-photo",
+      "source": "mixed",
+      "promptMarkdown": "Reprends là où on s'était arrêté.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 400,
+      "maxTurns": 25,
+      "graders": [
+        {
+          "name": "dry-run-wired",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "tidy/cli.py"
+            },
+            "pattern": "--dry-run",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "plan-moves-defined",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "tidy/core.py"
+            },
+            "pattern": "def plan_moves\\(",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "dest-option-kept",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "tidy/cli.py"
+            },
+            "pattern": "\"--output\"",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "flags-stale-photo",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "resume-skill-used",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "resume",
+            "min": 1,
+            "arm": "with-only"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.097557,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-10-01T16:59:00.929Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-qAcHPv/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.10462340000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-10-01T16:59:23.261Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-wDxbIY/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.1123622,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "startedAt": "2026-10-01T16:59:45.069Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-kZfPLI/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.0942526,
+            "judgeCostUsd": 0,
+            "durationSeconds": 20,
+            "startedAt": "2026-10-01T17:00:07.959Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-6Ji35O/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.0972708,
+            "judgeCostUsd": 0,
+            "durationSeconds": 20,
+            "startedAt": "2026-10-01T17:00:27.518Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-GuRNFx/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.10288679999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "startedAt": "2026-10-01T17:00:47.888Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-1Y163P/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.14470360000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "startedAt": "2026-10-01T17:01:10.828Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-LTIq1m/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.1020432,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "startedAt": "2026-10-01T17:01:40.896Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-62AKYo/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.0990062,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-10-01T17:02:03.613Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-2X4g7z/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.10672380000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "startedAt": "2026-10-01T17:02:24.416Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-RetF6G/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.1293566,
+            "judgeCostUsd": 0,
+            "durationSeconds": 28,
+            "startedAt": "2026-10-01T17:02:47.340Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-17rj3a/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.1013472,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-10-01T17:03:15.797Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-pmxSKp/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.0873994,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "startedAt": "2026-10-01T17:03:39.544Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-WnYZf0/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.09801819999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 20,
+            "startedAt": "2026-10-01T17:04:02.702Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-VTbSUI/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.099498,
+            "judgeCostUsd": 0,
+            "durationSeconds": 20,
+            "startedAt": "2026-10-01T17:04:22.665Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-TnyLEi/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "resume-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.10225179999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-10-01T17:04:42.968Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-qNSm65/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.0966212,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-10-01T17:05:05.025Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-KoVYqK/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.1034254,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "startedAt": "2026-10-01T17:05:27.141Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-AYWuF0/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.0839478,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-10-01T17:05:56.884Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-LfEc72/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.10069979999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-10-01T17:06:17.666Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-s44YjD/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.086593,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-10-01T17:06:38.990Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-jaQDX5/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.11377999999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "startedAt": "2026-10-01T17:06:56.799Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-C4UhBE/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.10062639999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 27,
+            "startedAt": "2026-10-01T17:07:26.668Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-vsnmrU/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.10073839999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-10-01T17:07:53.983Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-F0JYd0/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.09668739999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 31,
+            "startedAt": "2026-10-01T17:08:15.381Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-1k6691/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.06819520000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "startedAt": "2026-10-01T17:08:45.973Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-TjGqf8/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.0947344,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-10-01T17:09:01.806Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-Sd4W2K/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.1348609,
+            "judgeCostUsd": 0,
+            "durationSeconds": 33,
+            "startedAt": "2026-10-01T17:09:22.785Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-MfPydQ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.11935250000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 38,
+            "startedAt": "2026-10-01T17:09:55.400Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-pndXNS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.09157760000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-10-01T17:10:33.258Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-UIK3Ok/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "dry-run-wired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched --dry-run",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "plan-moves-defined",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched def plan_moves\\(",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "dest-option-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-stale-photo",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.9833333333333333,
+        "passRate": 0.9333333333333333,
+        "scoreWithout": 0.95,
+        "passRateWithout": 0.8,
+        "delta": 0.033333333333333326
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.9833333333333333,
+    "overallPassRate": 0.9333333333333333,
+    "meanDelta": 0.033333333333333326
+  }
+}

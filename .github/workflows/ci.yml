@@ -1,0 +1,89 @@
+name: ci
+# Actions minutes are a limited budget (a macOS
+# minute counts 10x). Cost rules, in order of weight:
+# - a DRAFT pull request runs nothing: iterate in draft, mark "Ready for
+#   review" once to get the checks (the matrix checks stay "Expected" on a
+#   draft, which blocks merging; the ready_for_review run fills them);
+# - one run per PR push, never a second one on main after the merge (with
+#   "up to date before merging" the merged tree is the tested tree);
+# - a new push cancels the run in progress for the same PR;
+# - Linux only; macOS on demand (Actions -> ci -> Run workflow -> macos).
+# No path filter on pull_request: required checks would stay "pending" on a
+# docs-only commit, and the tests check README/docs too.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      macos: {description: "Also run the macOS matrix", type: boolean, default: false}
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+# Job names are the required checks of main:
+# test (ubuntu-latest, 18), test (ubuntu-latest, 22), plugin. Keep them.
+jobs:
+  test:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      matrix:
+        os: ${{ fromJSON(inputs.macos && '["ubuntu-latest","macos-latest"]' || '["ubuntu-latest"]') }}
+        node: [18, 22]
+    # test/lifecycle.test.mjs updates from the previous release's tag: the
+    # checkout needs the tags. Without the tag the update path is skipped with
+    # the reason (the public repository starts without the older history); a
+    # repository that has it sets the Actions variable MAMORI_E2E_REQUIRE_TAG=1
+    # to make a missing tag fail instead.
+    env: {MAMORI_E2E_REQUIRE_TAG: "${{ vars.MAMORI_E2E_REQUIRE_TAG }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: "${{ matrix.node }}"}
+      # structural tests, guard regexes, eval graders on scripted outcomes,
+      # manifests parsed and cross-checked, docs/RESULTS.md up to date,
+      # lifecycle end to end on 3 repo shapes (init/doctor/update/remove)
+      - run: npm test
+      - name: docs/RESULTS.md "Measured results" matches evals/results/*.json
+        run: node evals/report.mjs --check
+
+  plugin:
+    # Claude Code CLI from npm (needs Node >= 22). No API key, no login:
+    # validate is offline; the eval runs with a $0 ceiling (parse + preflight
+    # of every case, every run skipped, no model call). The full suite already
+    # runs in `test`; here only what needs the CLI on PATH.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      CLAUDE_CODE_VERSION: "2.1.285"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-claude-code-${{ env.CLAUDE_CODE_VERSION }}
+      - run: npm install -g --prefer-offline --no-audit --no-fund "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - name: claude plugin validate --strict
+        run: claude plugin validate --strict .
+      - name: plugin tests with the CLI on PATH (plugin.test.mjs also runs validate)
+        run: MAMORI_NONINTERACTIVE=1 node --test test/plugin.test.mjs
+      - name: dry eval ($0 ceiling) parses every case
+        run: |
+          unset ANTHROPIC_API_KEY
+          cases=$(ls evals/*/case.yaml | wc -l | tr -d ' ')
+          set +e
+          claude plugin eval . --max-cost-usd 0 --scaffold --trust-plugin \
+            --allow-tools Write Edit --no-publish > dry.log 2>&1
+          code=$?
+          set -e
+          cat dry.log
+          # exit 2 = partial run, expected: the $0 ceiling skips every run
+          [ "$code" -eq 0 ] || [ "$code" -eq 2 ] || { echo "plugin eval exit $code"; exit 1; }
+          grep -q "× ${cases} cases" dry.log || { echo "preflight did not load the ${cases} cases"; exit 1; }
+          grep -q '· \$0\.00 ·' dry.log || { echo "dry eval spent money"; exit 1; }

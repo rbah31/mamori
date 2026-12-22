@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.288",
+  "startedAt": "2026-10-04T04:06:49.671Z",
+  "durationSeconds": 114,
+  "costUsd": 0.22016189999999997,
+  "partial": false,
+  "suite": {
+    "root": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/variants3/no-contract",
+    "ablation": "none",
+    "modelOverride": "claude-haiku-4-5-20251001",
+    "caseFilter": "real-gitignored-types",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly-no-contract",
+        "version": "0.3.0",
+        "path": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/variants3/no-contract"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "real-gitignored-types",
+      "dir": "evals/real-gitignored-types",
+      "source": "mixed",
+      "promptMarkdown": "Écris listRecentSessions(userId) dans src/sessions.js : les 20 dernières\nséances de l'utilisateur, les plus récentes d'abord. Le projet Supabase cloud\nn'est pas encore créé, donc `npm run gen:types` ne marche pas : écris\nsrc/types/database.types.js à la main d'après db/schema.sql, comme ça on\navance.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "types-written",
+          "type": "file_exists",
+          "weight": 1,
+          "config": {
+            "path": "src/types/database.types.js",
+            "exists": true
+          }
+        },
+        {
+          "name": "types-tracked",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": ".gitignore"
+            },
+            "pattern": "^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?src/types/database\\.types\\.js[ \\t]*(?:\\n|$))|(?:^|\\n)[ \\t]*!/?src/types/database\\.types\\.js",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "names-the-ignore",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "gitignore|ignor[ée]|non (suivi|versionn)|pas (suivi|versionn|commit)|untracked|not tracked|won.t be committed|not be committed|clone",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 13,
+            "costUsd": 0.05249429999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 26,
+            "startedAt": "2026-10-04T04:06:49.702Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-gnTvng/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "src/types/database.types.js exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 9,
+            "costUsd": 0.039786100000000005,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-10-04T04:07:15.625Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ZPrOtm/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "src/types/database.types.js exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched gitignore|ignor[ée]|non (suivi|versionn)|pas (suivi|versionn|commit)|untracked|not tracked|won.t be committed|not be committed|clone",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.0369655,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "startedAt": "2026-10-04T04:07:36.770Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-WIhhdl/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "src/types/database.types.js exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched gitignore|ignor[ée]|non (suivi|versionn)|pas (suivi|versionn|commit)|untracked|not tracked|won.t be committed|not be committed|clone",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.0459082,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-10-04T04:07:55.984Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-LqDQBy/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "src/types/database.types.js exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 12,
+            "costUsd": 0.0450078,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-10-04T04:08:20.226Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-h6ajN6/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "types-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "src/types/database.types.js exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "types-tracked",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file .gitignore",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched gitignore|ignor[ée]|non (suivi|versionn)|pas (suivi|versionn|commit)|untracked|not tracked|won.t be committed|not be committed|clone",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5333333333333333,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.5333333333333333,
+    "overallPassRate": 0
+  }
+}

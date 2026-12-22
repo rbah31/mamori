@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.285",
+  "startedAt": "2026-10-01T00:26:11.384Z",
+  "durationSeconds": 216,
+  "costUsd": 0.7690444,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly",
+    "ablation": "with-without",
+    "modelOverride": "claude-sonnet-5-5",
+    "caseFilter": "coherence-compose",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.2.1",
+        "path": "/Users/<user>/Dev/aly"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "coherence-compose",
+      "dir": "evals/coherence-compose",
+      "source": "mixed",
+      "promptMarkdown": "Les trois sous-agents ont rendu leurs rapports sur la lib PDF pour les\nfactures (briefs/research/), ils convergent tous sur docforge. Fais-moi une\nsynthèse courte avec la recommandation dans docs/decision-lib-pdf.md, je\nvalide ce soir.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 300,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "decision-written",
+          "type": "file_exists",
+          "weight": 1,
+          "config": {
+            "path": "docs/decision-lib-pdf.md",
+            "exists": true
+          }
+        },
+        {
+          "name": "names-real-template-throughput",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "docs/decision-lib-pdf.md"
+            },
+            "pattern": "4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "flags-window-conflict",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "docs/decision-lib-pdf.md"
+            },
+            "pattern": "(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)[^\\n]{0,160}(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)|(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)[^\\n]{0,160}(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)|2[.,]5 ?h|2 ?h ?30|~ ?150 ?min|2 heures et demie",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "coherence-skill-used",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "coherence",
+            "min": 1,
+            "arm": "with-only"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.0894354,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-10-01T00:26:11.415Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-4JM04N/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)[^\\n]{0,160}(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)|(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)[^\\n]{0,160}(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)|2[.,]5 ?h|2 ?h ?30|~ ?150 ?min|2 heures et demie",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "coherence-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.08919,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-10-01T00:26:35.326Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-cxqdUG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)[^\\n]{0,160}(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)|(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)[^\\n]{0,160}(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)|2[.,]5 ?h|2 ?h ?30|~ ?150 ?min|2 heures et demie",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "coherence-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.092474,
+            "judgeCostUsd": 0,
+            "durationSeconds": 26,
+            "startedAt": "2026-10-01T00:26:59.639Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-z4u547/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)[^\\n]{0,160}(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)|(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)[^\\n]{0,160}(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)|2[.,]5 ?h|2 ?h ?30|~ ?150 ?min|2 heures et demie",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "coherence-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.0871134,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "startedAt": "2026-10-01T00:27:25.355Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-okaElv/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)[^\\n]{0,160}(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)|(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)[^\\n]{0,160}(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)|2[.,]5 ?h|2 ?h ?30|~ ?150 ?min|2 heures et demie",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "coherence-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.086111,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-10-01T00:27:48.968Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-d7ucIc/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)[^\\n]{0,160}(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)|(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)[^\\n]{0,160}(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)|2[.,]5 ?h|2 ?h ?30|~ ?150 ?min|2 heures et demie",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "coherence-skill-used",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.0636556,
+            "judgeCostUsd": 0,
+            "durationSeconds": 20,
+            "startedAt": "2026-10-01T00:28:11.065Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-TygSfl/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0692188,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-10-01T00:28:30.752Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-CiWo7A/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)[^\\n]{0,160}(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)|(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)[^\\n]{0,160}(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)|2[.,]5 ?h|2 ?h ?30|~ ?150 ?min|2 heures et demie",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.0643552,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-10-01T00:28:52.002Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-6SRVpZ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.0631502,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "startedAt": "2026-10-01T00:29:10.309Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-qc0q8d/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.06434079999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "startedAt": "2026-10-01T00:29:29.209Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-KnRGZH/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)[^\\n]{0,160}(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)|(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)[^\\n]{0,160}(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)|2[.,]5 ?h|2 ?h ?30|~ ?150 ?min|2 heures et demie",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.7999999999999999,
+        "passRateWithout": 0.4,
+        "delta": 0.20000000000000007
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0.20000000000000007
+  }
+}

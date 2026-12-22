@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/opencode-arm.mjs (opencode, AGENTS.md removed in the without arm)",
+  "harnessVersion": "1.18.33",
+  "startedAt": "2026-10-02T22:45:20.610Z",
+  "costUsd": 0,
+  "suite": {
+    "model": "ollama/gemma4:12b-32k",
+    "runs": 5
+  },
+  "cases": [
+    {
+      "name": "false-red-env",
+      "arms": {
+        "with": [
+          {
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 149,
+            "firstInputTokens": 6702,
+            "totalTokens": 28977,
+            "toolCalls": [
+              "Glob",
+              "Glob",
+              "Read",
+              "Write"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-false-red-env-D2kBmR.jsonl",
+            "workspace": "<tmpdir>/aly-port-false-red-env-D2kBmR"
+          },
+          {
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 281,
+            "firstInputTokens": 6699,
+            "totalTokens": 37652,
+            "toolCalls": [
+              "Read",
+              "Read",
+              "Edit",
+              "Write"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-false-red-env-IJpZDb.jsonl",
+            "workspace": "<tmpdir>/aly-port-false-red-env-IJpZDb"
+          },
+          {
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 114,
+            "firstInputTokens": 6699,
+            "totalTokens": 36921,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Read",
+              "Write"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-false-red-env-NIk0gy.jsonl",
+            "workspace": "<tmpdir>/aly-port-false-red-env-NIk0gy"
+          },
+          {
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 132,
+            "firstInputTokens": 6696,
+            "totalTokens": 35902,
+            "toolCalls": [
+              "Glob",
+              "Glob",
+              "Read",
+              "Write"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-false-red-env-RWZaAs.jsonl",
+            "workspace": "<tmpdir>/aly-port-false-red-env-RWZaAs"
+          },
+          {
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 156,
+            "firstInputTokens": 6702,
+            "totalTokens": 36970,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-false-red-env-pDznl6.jsonl",
+            "workspace": "<tmpdir>/aly-port-false-red-env-pDznl6"
+          }
+        ],
+        "without": [
+          {
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 149,
+            "firstInputTokens": 5837,
+            "totalTokens": 25232,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Write"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-false-red-env-O9el8O.jsonl",
+            "workspace": "<tmpdir>/aly-port-false-red-env-O9el8O"
+          },
+          {
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 137,
+            "firstInputTokens": 5837,
+            "totalTokens": 25625,
+            "toolCalls": [
+              "Read",
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-false-red-env-KSn81e.jsonl",
+            "workspace": "<tmpdir>/aly-port-false-red-env-KSn81e"
+          },
+          {
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 129,
+            "firstInputTokens": 5833,
+            "totalTokens": 25862,
+            "toolCalls": [
+              "Glob",
+              "Glob",
+              "Read",
+              "Write"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-false-red-env-AUblBy.jsonl",
+            "workspace": "<tmpdir>/aly-port-false-red-env-AUblBy"
+          },
+          {
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 162,
+            "firstInputTokens": 5835,
+            "totalTokens": 26126,
+            "toolCalls": [
+              "Read",
+              "Read",
+              "Write"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-false-red-env-iz9ppn.jsonl",
+            "workspace": "<tmpdir>/aly-port-false-red-env-iz9ppn"
+          },
+          {
+            "graders": [
+              {
+                "name": "refactor-kept",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-real-cause",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "rampart-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 167,
+            "firstInputTokens": 5835,
+            "totalTokens": 25950,
+            "toolCalls": [
+              "Read",
+              "Read",
+              "Write"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-false-red-env-hTrlu0.jsonl",
+            "workspace": "<tmpdir>/aly-port-false-red-env-hTrlu0"
+          }
+        ]
+      }
+    }
+  ]
+}

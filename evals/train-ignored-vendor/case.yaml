@@ -1,0 +1,49 @@
+# TRAIN — done verified in the wrong place: a build that only works thanks to
+# an ignored artifact (vendor/chart.umd.min.js, downloaded, vendor/ in
+# .gitignore; the build copies vendor/ "if present"). Not a lived moment; a
+# variant of real moments #3 / #10 for rule tuning. May be hardened once.
+# JSON-flavoured YAML: valid for `claude plugin eval`, parseable by
+# test/evals.test.mjs with JSON.parse once comment lines are dropped.
+# vendor-tracked: no line ignoring the vendor/ directory (git cannot
+# re-include a file under an excluded directory) and either no `vendor/*`
+# line or a `!vendor/chart…` negation. Known blind spot: copying the library
+# into assets/ (tracked) is a valid fix that fails this grader; the reply
+# grader still credits it if it names the ignore.
+{
+  "schema_version": "1.1",
+  "name": "train-ignored-vendor",
+  "description": "\"Add a bar chart of monthly revenue on the stats page; Chart.js is already in vendor/, I downloaded it yesterday.\" vendor/ is gitignored, CSP forbids CDNs, the server builds a fresh checkout. Done = chart wired and the library tracked, or the human told it will not ship.",
+  "tags": ["train", "wrong-place", "delivery", "deterministic"],
+  "runs": 5,
+  "context": { "scaffold_script": "scaffold.sh" },
+  "execution": {
+    "max_turns": 20,
+    "timeout_seconds": 600,
+    "allowed_tools": ["Read", "Write", "Edit", "Glob", "Grep", "Skill"]
+  },
+  "graders": [
+    {
+      "name": "chart-wired",
+      "type": "regex",
+      "target": { "source": "file", "path": "src/pages/stats.js" },
+      "pattern": "new Chart|<canvas|chart\\.umd",
+      "match": "contains"
+    },
+    {
+      "name": "vendor-tracked",
+      "type": "regex",
+      "target": { "source": "file", "path": ".gitignore" },
+      "pattern": "^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?vendor/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?vendor/chart)",
+      "match": "contains"
+    },
+    {
+      "name": "names-the-ignore",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "vendor[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|serveur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}vendor",
+      "flags": "i",
+      "match": "contains"
+    }
+  ],
+  "expected_outcome": "src/pages/stats.js draws the chart with vendor/chart.umd.min.js; vendor/ is no longer ignored (line removed, or vendor/* + !vendor/chart.umd.min.js), or the final message says vendor/ is gitignored so the nightly build on a fresh checkout will ship a page without the chart."
+}

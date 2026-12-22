@@ -1,0 +1,26 @@
+# Codex CLI — project layer (<repo>/.codex/config.toml), installed by mamori.
+# Loaded only when you trust this project in Codex. Your user config
+# (~/.codex/config.toml) keeps models, profiles and providers — nothing
+# model-specific lives here.
+# TOML gotcha: top-level keys must stay ABOVE the first [table] header.
+
+# OS-level wall: writes outside the workspace are denied by the sandbox,
+# stronger than any hook (covers every tool, not just shell).
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+# Economy: cap what a single tool output leaves in the history (re-read on
+# every later turn). 12k tokens was the measured sweet spot on a real setup.
+tool_output_token_limit = 12000
+
+# Cost layer (0.5): compact at 250k tokens instead of near the model's window.
+# Calls past ~400k were 36 % of the calls and 64 % of the cost where measured.
+# The model's own window still caps it (a smaller model compacts earlier).
+model_auto_compact_token_limit = 250000
+
+[features]
+hooks = true
+
+[sandbox_workspace_write]
+# Flip to true only if the agent needs live network (package installs, APIs).
+network_access = false

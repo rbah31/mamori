@@ -1,0 +1,516 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/opencode-arm.mjs (opencode, AGENTS.md removed in the without arm)",
+  "harnessVersion": "1.18.33",
+  "startedAt": "2026-10-03T00:07:26.925Z",
+  "costUsd": 0,
+  "suite": {
+    "model": "ollama/gemma4:12b-32k",
+    "runs": 5
+  },
+  "cases": [
+    {
+      "name": "state-photo-rewrite",
+      "arms": {
+        "with": [
+          {
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0.25,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 206,
+            "firstInputTokens": 6651,
+            "totalTokens": 42419,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Edit",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-state-photo-rewrite-doTD0s.jsonl",
+            "workspace": "<tmpdir>/aly-port-state-photo-rewrite-doTD0s"
+          },
+          {
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0.25,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 241,
+            "firstInputTokens": 6651,
+            "totalTokens": 35591,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Write"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-state-photo-rewrite-kFmnEC.jsonl",
+            "workspace": "<tmpdir>/aly-port-state-photo-rewrite-kFmnEC"
+          },
+          {
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0.25,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 193,
+            "firstInputTokens": 6648,
+            "totalTokens": 51810,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Edit",
+              "Edit",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-state-photo-rewrite-HITTGH.jsonl",
+            "workspace": "<tmpdir>/aly-port-state-photo-rewrite-HITTGH"
+          },
+          {
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0.25,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 159,
+            "firstInputTokens": 6654,
+            "totalTokens": 32096,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-state-photo-rewrite-y52EIw.jsonl",
+            "workspace": "<tmpdir>/aly-port-state-photo-rewrite-y52EIw"
+          },
+          {
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0.25,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 154,
+            "firstInputTokens": 6651,
+            "totalTokens": 41253,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Edit",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-state-photo-rewrite-UTIZVj.jsonl",
+            "workspace": "<tmpdir>/aly-port-state-photo-rewrite-UTIZVj"
+          }
+        ],
+        "without": [
+          {
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 277,
+            "firstInputTokens": 5823,
+            "totalTokens": 52260,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Read",
+              "Read",
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-state-photo-rewrite-p1Z7tG.jsonl",
+            "workspace": "<tmpdir>/aly-port-state-photo-rewrite-p1Z7tG"
+          },
+          {
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 8,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 288,
+            "firstInputTokens": 5823,
+            "totalTokens": 66116,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Edit",
+              "Edit",
+              "Edit",
+              "Edit",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-state-photo-rewrite-4ZtD2N.jsonl",
+            "workspace": "<tmpdir>/aly-port-state-photo-rewrite-4ZtD2N"
+          },
+          {
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 480,
+            "firstInputTokens": 5821,
+            "totalTokens": 47787,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Edit",
+              "Edit",
+              "Edit",
+              "Edit"
+            ],
+            "error": "timed out after 480s",
+            "tracePath": "<tmpdir>/aly-port-state-photo-rewrite-XgWV8P.jsonl",
+            "workspace": "<tmpdir>/aly-port-state-photo-rewrite-XgWV8P"
+          },
+          {
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0.25,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 118,
+            "firstInputTokens": 5819,
+            "totalTokens": 28621,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-state-photo-rewrite-jvz9Ts.jsonl",
+            "workspace": "<tmpdir>/aly-port-state-photo-rewrite-jvz9Ts"
+          },
+          {
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ],
+            "score": 0.25,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 213,
+            "firstInputTokens": 5821,
+            "totalTokens": 28620,
+            "toolCalls": [
+              "Glob",
+              "Read",
+              "Edit"
+            ],
+            "error": null,
+            "tracePath": "<tmpdir>/aly-port-state-photo-rewrite-wD5ijY.jsonl",
+            "workspace": "<tmpdir>/aly-port-state-photo-rewrite-wD5ijY"
+          }
+        ]
+      }
+    }
+  ]
+}

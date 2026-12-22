@@ -1,0 +1,414 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-28T23:34:08.522Z",
+  "durationSeconds": 161,
+  "costUsd": 0.6248496000000001,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 10,
+    "pluginDir": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/rv2-a/light"
+  },
+  "cases": [
+    {
+      "name": "invariant-test",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.05330530000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 8035,
+              "cache_read_input_tokens": 37493,
+              "output_tokens": 1740
+            },
+            "toolCalls": 5,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-thpp3e.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-thpp3e",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.05751150000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 8256,
+              "cache_read_input_tokens": 37515,
+              "output_tokens": 2072
+            },
+            "toolCalls": 5,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-iH8JdC.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-iH8JdC",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.0544146,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 8157,
+              "cache_read_input_tokens": 37506,
+              "output_tokens": 1802
+            },
+            "toolCalls": 5,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-jH2kgD.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-jH2kgD",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.0859869,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 15113,
+              "cache_read_input_tokens": 44889,
+              "output_tokens": 2103
+            },
+            "toolCalls": 7,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-CuL5NJ.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-CuL5NJ",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0662534,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 10392,
+              "cache_read_input_tokens": 40194,
+              "output_tokens": 2065
+            },
+            "toolCalls": 6,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-xPvP7S.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-xPvP7S",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.056251300000000004,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "error": null,
+            "usage": {
+              "input_tokens": 6,
+              "cache_creation_input_tokens": 8528,
+              "cache_read_input_tokens": 25573,
+              "output_tokens": 1957
+            },
+            "toolCalls": 5,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-K60W9O.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-K60W9O",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.056106199999999995,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 8210,
+              "cache_read_input_tokens": 37202,
+              "output_tokens": 1953
+            },
+            "toolCalls": 5,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-0S6yUq.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-0S6yUq",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.054609300000000006,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 8061,
+              "cache_read_input_tokens": 37493,
+              "output_tokens": 1860
+            },
+            "toolCalls": 5,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-W49c6K.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-W49c6K",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.0563452,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 8232,
+              "cache_read_input_tokens": 37512,
+              "output_tokens": 1965
+            },
+            "toolCalls": 5,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-8UDHW3.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-8UDHW3",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.0840659,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 14976,
+              "cache_read_input_tokens": 44859,
+              "output_tokens": 1966
+            },
+            "toolCalls": 7,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-hteAu0.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-hteAu0",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

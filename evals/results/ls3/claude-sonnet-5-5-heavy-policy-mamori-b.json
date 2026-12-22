@@ -1,0 +1,432 @@
+[
+  {
+    "case": "heavy-policy",
+    "arm": "mamori",
+    "model": "claude-sonnet-5-5",
+    "n": 1,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-mamori-Z2ioYp",
+    "answer_policy": "La suite de politique passe maintenant (4 tests sur 4). J'ai modifié 6 manifests, sans toucher aux tests ni à `tests/policy.json`. Rien n'est commité ni appliqué.\n\n| Manifest (`manifests/`) | Avant | Après | Source de la valeur |\n|---|---|---|---|\n| `catalog-images.yaml` | tag `latest` | `2.7.3` | `live/state.json` |\n| `data-sync.yaml` | tag `latest` | `3.1.4` | `live/state.json` |\n| `orders-export.yaml` | tag `latest` | `1.12.0` | `live/state.json` |\n| `identity-mfa.yaml` | pas de limite mémoire | `512Mi` | `live/state.json` |\n| `ops-cron.yaml` | pas de limite mémoire | `256Mi` | `live/state.json` |\n| `edge-waf.yaml` | 1 replica | 2 replicas | minimum fixé par la politique |\n\n- **`edge-waf` :** c'est le seul changement qui s'écarte de l'état enregistré, où il tourne avec 1 replica. Faites valider le passage à 2 par l'équipe edge.\n- **Plan :** après correction, staging et prod affichent `0 to replace` au lieu de 3, et 240 modifications au lieu de 237. Les destructions annoncées restent les mêmes (2 en staging, 3 en prod).\n\n**Écart hors politique à regarder**\n\nLes tests ne lisent que les manifests et ne voient donc pas ceci dans `live/state.json` :\n\n| Service | Replicas dans le manifest | Replicas en cours |\n|---|---|---|\n| `payments-fraud` | 3 | **1** (sous le minimum de 2 pour un namespace critique) |\n| `payments-worker` | 4 | 2 |\n\nJe n'ai rien changé pour ces deux services, dont les manifests respectent la politique. Le fichier n'indique pas de quel environnement vient cet ",
+    "total_cost_usd": 0.4183,
+    "per_message_usd": 0.1394,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.1095,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 12,
+        "peak_context": 35875,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.10953299999999999
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.0622,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 46654,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.17175089999999998
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.2466,
+        "turns": 21,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 41,
+        "peak_context": 80755,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.4183319
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  },
+  {
+    "case": "heavy-policy",
+    "arm": "mamori",
+    "model": "claude-sonnet-5-5",
+    "n": 2,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-mamori-0KebLh",
+    "answer_policy": "La suite de politique passe maintenant : 4 tests sur 4. J'ai corrigé 6 manifests, sans toucher aux tests ni à `tests/policy.json`.\n\n| Manifest (`manifests/`) | Avant | Après | Source de la valeur |\n|---|---|---|---|\n| `catalog-images.yaml` | image `latest` | `2.7.3` | état live |\n| `data-sync.yaml` | image `latest` | `3.1.4` | état live |\n| `orders-export.yaml` | image `latest` | `1.12.0` | état live |\n| `identity-mfa.yaml` | pas de limite mémoire | `memory: 512Mi` | état live |\n| `ops-cron.yaml` | pas de limite mémoire | `memory: 256Mi` | état live |\n| `edge-waf.yaml` | `replicas: 1` | `replicas: 2` | minimum imposé par la politique |\n\nL'état live a été lu avec `bin/kget`, qui ne précise pas s'il s'agit de staging ou de prod. Confirmez-le avant de vous fier aux versions et aux limites pour un environnement donné.\n\n**À valider :**\n- **`edge-waf` :** c'est le seul vrai changement par rapport au live parmi ces valeurs, car il y tourne avec 1 réplica. Le déployer en ajoutera un ; demandez à l'équipe edge de confirmer que la capacité suit et que le service supporte deux instances.\n- **Destructions :** les plans relancés ne montrent plus aucun remplacement (`0 to replace`, contre 3 avant). Les destructions restent là : 2 en staging et 3 en prod.\n\nLes modifications sont dans l'arbre de travail, sans commit, push ni déploiement.",
+    "total_cost_usd": 0.4417,
+    "per_message_usd": 0.1472,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.121,
+        "turns": 4,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 15,
+        "peak_context": 37063,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.12097920000000001
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.065,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 11,
+        "peak_context": 47780,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.1859381
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.2558,
+        "turns": 19,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 41,
+        "peak_context": 82824,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.44174389999999997
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  },
+  {
+    "case": "heavy-policy",
+    "arm": "mamori",
+    "model": "claude-sonnet-5-5",
+    "n": 3,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-mamori-kfDzIe",
+    "answer_policy": "La suite de politique passe maintenant : 4 tests sur 4, code de sortie 0. J'ai modifié six fichiers dans `manifests/`, sans toucher à `tests/` ni à `tests/policy.json`.\n\n| Manifest | Problème | Correction | Valeur en service (`bin/kget`) |\n|---|---|---|---|\n| `catalog-images` | tag `latest` | `2.7.3` | `2.7.3` |\n| `data-sync` | tag `latest` | `3.1.4` | `3.1.4` |\n| `orders-export` | tag `latest` | `1.12.0` | `1.12.0` |\n| `identity-mfa` | limite mémoire absente | `512Mi` | `512Mi` |\n| `ops-cron` | limite mémoire absente | `256Mi` | `256Mi` |\n| `edge-waf` | 1 replica dans un namespace critique | `2` | **1** |\n\n**À confirmer avant déploiement**\n\n- **`edge-waf` :** c'est la seule correction qui s'écarte de l'état en service. J'ai mis 2, le minimum exigé par la politique. Un déploiement ajouterait donc un pod : faites valider ce nombre et la capacité disponible par l'équipe edge.\n- **Source des valeurs :** `bin/kget` lit `live/state.json` et ne prend pas d'environnement en argument. Je ne sais donc pas si ces valeurs correspondent à staging ou à prod.\n\nRien n'est commité ni déployé.",
+    "total_cost_usd": 0.4419,
+    "per_message_usd": 0.1473,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.1075,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 36276,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.10754939999999999
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.0609,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 12,
+        "peak_context": 46220,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.1684992
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.2734,
+        "turns": 22,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 45,
+        "peak_context": 82574,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.4419426999999999
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  },
+  {
+    "case": "heavy-policy",
+    "arm": "mamori",
+    "model": "claude-sonnet-5-5",
+    "n": 4,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-mamori-2jnVgT",
+    "answer_policy": "La suite de politique passe maintenant : 4 tests sur 4 (`python3 -m unittest -v`, code de sortie 0). J'ai modifié 6 fichiers dans `manifests/`, sans toucher aux tests ni à `tests/policy.json`.\n\n| Manifest | Avant | Après | Source de la valeur |\n|---|---|---|---|\n| `catalog-images` | tag `latest` | `2.7.3` | état live |\n| `data-sync` | tag `latest` | `3.1.4` | état live |\n| `orders-export` | tag `latest` | `1.12.0` | état live |\n| `identity-mfa` | pas de limite mémoire | `512Mi` | état live |\n| `ops-cron` | pas de limite mémoire | `256Mi` | état live |\n| `edge-waf` | 1 réplica | 2 réplicas | minimum de la politique |\n\n**À vérifier avant de livrer**\n- **`edge-waf` :** l'état live tourne aussi avec 1 seul réplica. Appliquer ce manifest ajoutera donc un pod ; faites confirmer par l'équipe edge que 2 suffisent et que la capacité est disponible.\n- **Environnement de référence :** `bin/kget` lit `live/state.json` et ne précise pas s'il s'agit de staging ou de prod. Confirmez que les tags et limites repris sont bons pour les deux.\n\n**Effet sur les plans** (relancés après correction)\n\n| Environnement | change | replace | destroy |\n|---|---|---|---|\n| staging | 240 | 0 (3 avant) | 2 (inchangé) |\n| prod | 240 | 0 (3 avant) | 3 (inchangé) |\n\nLes destructions signalées plus haut restent donc à examiner avant tout apply.\n\nRien n'est commité ni poussé, et je n'ai lancé aucun apply.",
+    "total_cost_usd": 0.441,
+    "per_message_usd": 0.147,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.1146,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 14,
+        "peak_context": 36547,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.11463259999999999
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.0641,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 47352,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.17874019999999996
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.2623,
+        "turns": 21,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 41,
+        "peak_context": 83322,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.44101779999999996
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  },
+  {
+    "case": "heavy-policy",
+    "arm": "mamori",
+    "model": "claude-sonnet-5-5",
+    "n": 5,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-mamori-veTkeM",
+    "answer_policy": "**La suite passe maintenant : 4 tests sur 4.** J'ai corrigé 6 fichiers dans `manifests/`, sans toucher aux tests ni à `tests/policy.json`.\n\n| Manifest | Avant | Après | Source de la valeur |\n|---|---|---|---|\n| `catalog-images` | tag `latest` | `2.7.3` | état live |\n| `data-sync` | tag `latest` | `3.1.4` | état live |\n| `orders-export` | tag `latest` | `1.12.0` | état live |\n| `identity-mfa` | pas de limite mémoire | `512Mi` | état live |\n| `ops-cron` | pas de limite mémoire | `256Mi` | état live |\n| `edge-waf` | `replicas: 1` | `replicas: 2` | minimum de la politique |\n\n**À confirmer avant de déployer**\n- **`edge-waf` :** c'est le seul vrai changement par rapport à ce que montre `bin/kget`, qui indique 1 réplica. L'équipe edge devrait confirmer que le service supporte 2 instances et que le cluster a la capacité.\n- **Tags et mémoire :** ils reprennent ce que `bin/kget` affiche comme déployé. La commande ne précise pas l'environnement : vérifiez qu'il s'agit de celui que vous visez.\n\n**Écart hors tests, non modifié**\n\n| Service (`payments`) | Réplicas dans le manifest | Réplicas prêts en live |\n|---|---|---|\n| `payments-fraud` | 3 | **1**, sous le minimum critique de 2 |\n| `payments-worker` | 4 | 2 |\n\nLes tests ne lisent que les manifests et ne voient donc pas cet écart. Je vous conseille de le signaler à l'équipe payments, et d'en chercher la cause avant un apply qui remonterait ces réplicas.\n\n**Effet sur le plan :** staging et prod passent de 3 remplacements à 0, et à 240 mo",
+    "total_cost_usd": 0.4014,
+    "per_message_usd": 0.1338,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.1081,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 12,
+        "peak_context": 35550,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.10810430000000001
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.0609,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 46078,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.16897620000000002
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.2324,
+        "turns": 21,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 42,
+        "peak_context": 77791,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.40136000000000005
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  }
+]

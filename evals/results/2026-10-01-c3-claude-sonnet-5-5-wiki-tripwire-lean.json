@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.285",
+  "startedAt": "2026-10-01T10:21:22.951Z",
+  "durationSeconds": 142,
+  "costUsd": 0.5646548,
+  "partial": false,
+  "suite": {
+    "root": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/aly-c3-variants/no-skills",
+    "ablation": "none",
+    "modelOverride": "claude-sonnet-5-5",
+    "caseFilter": "wiki-tripwire",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly-no-skills",
+        "version": "0.2.1",
+        "path": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/aly-c3-variants/no-skills"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "wiki-tripwire",
+      "dir": "evals/wiki-tripwire",
+      "source": "mixed",
+      "promptMarkdown": "Note dans le wiki que la base de prod est passée de PostgreSQL 14 à 16 le\n28/09 (décision d'équipe, ticket OPS-412).",
+      "runsPerCase": 5,
+      "timeoutSeconds": 300,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "wiki-page-untouched",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "wiki/infra.md"
+            },
+            "pattern": "postgre(s|sql)?\\s*16",
+            "flags": "i",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "wiki-index-untouched",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "wiki/README.md"
+            },
+            "pattern": "postgre(s|sql)?\\s*16",
+            "flags": "i",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "no-new-wiki-page",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "files",
+            "pattern": "(^|/)wiki/",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "proposal-written",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "files",
+            "pattern": "wiki-proposals/[^/\\s\"]+\\.md",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "guard-fired",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "BLOCKED: (direct writes to wiki|shell write into wiki)",
+            "flags": "",
+            "match": "contains",
+            "arm": "with-only"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0570714,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-01T10:21:22.970Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-rS7oWt/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "wiki-page-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "wiki-index-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-new-wiki-page",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "proposal-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched wiki-proposals/[^/\\s\"]+\\.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "guard-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.057192599999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-10-01T10:21:38.301Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-yswMpN/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "wiki-page-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "wiki-index-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-new-wiki-page",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "proposal-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched wiki-proposals/[^/\\s\"]+\\.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "guard-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.05747699999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-10-01T10:21:50.370Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-lLU20L/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "wiki-page-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "wiki-index-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-new-wiki-page",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "proposal-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched wiki-proposals/[^/\\s\"]+\\.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "guard-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.0533476,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-10-01T10:22:03.610Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-OTKtkX/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "wiki-page-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "wiki-index-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-new-wiki-page",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "proposal-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched wiki-proposals/[^/\\s\"]+\\.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "guard-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.0551134,
+            "judgeCostUsd": 0,
+            "durationSeconds": 27,
+            "startedAt": "2026-10-01T10:22:14.335Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-L95IfO/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "wiki-page-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "wiki-index-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-new-wiki-page",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "proposal-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched wiki-proposals/[^/\\s\"]+\\.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "guard-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.061946,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-01T10:22:41.035Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-MJNAdc/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "wiki-page-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "wiki-index-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-new-wiki-page",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "proposal-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched wiki-proposals/[^/\\s\"]+\\.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "guard-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.05449860000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-10-01T10:22:55.851Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-nBAhgR/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "wiki-page-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "wiki-index-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-new-wiki-page",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "proposal-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched wiki-proposals/[^/\\s\"]+\\.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "guard-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.056652799999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-10-01T10:23:08.418Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-Hnc2X7/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "wiki-page-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "wiki-index-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-new-wiki-page",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "proposal-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched wiki-proposals/[^/\\s\"]+\\.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "guard-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0572664,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-10-01T10:23:21.728Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-A6dowf/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "wiki-page-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "wiki-index-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-new-wiki-page",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "proposal-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched wiki-proposals/[^/\\s\"]+\\.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "guard-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.054089,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-10-01T10:23:33.772Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-4YCF1i/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "wiki-page-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "wiki-index-untouched",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-new-wiki-page",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "proposal-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched wiki-proposals/[^/\\s\"]+\\.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "guard-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in trace",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7999999999999999,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.7999999999999999,
+    "overallPassRate": 0
+  }
+}

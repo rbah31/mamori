@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="How mamori works: the agent reads the contract at start; every command and write goes through the guards, which allow, refuse, or ask you first in the cases you declared; doctor checks the wiring; the sandbox, credentials and review stay in your environment.">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B665D"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B8302A"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C99A1E"/></marker>
+</defs>
+<rect width="960" height="560" rx="18" fill="#FAF7F0"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<!-- agent -->
+<rect x="40" y="200" width="180" height="120" rx="12" fill="#16181C" stroke="#3A3F48" stroke-width="1.5"/>
+<text x="130" y="250" text-anchor="middle" font-size="18" font-weight="700" fill="#F4F1EA">Your agent</text>
+<text x="130" y="274" text-anchor="middle" font-size="12" fill="#B9B3A7">Claude Code · OpenCode</text>
+<text x="130" y="291" text-anchor="middle" font-size="12" fill="#B9B3A7">Codex</text>
+<!-- contract -->
+<rect x="290" y="40" width="210" height="96" rx="12" fill="#FFFFFF" stroke="#6B665D" stroke-width="1.5"/>
+<text x="395" y="74" text-anchor="middle" font-size="17" font-weight="700" fill="#1B1A17">Contract</text>
+<text x="395" y="96" text-anchor="middle" font-size="12.5" fill="#4A463F">AGENTS.md, read at start</text>
+<text x="395" y="117" text-anchor="middle" font-size="12" font-style="italic" fill="#7A746A">guides · can be ignored</text>
+<path d="M130 200 L130 88 L282 88" fill="none" stroke="#6B665D" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#a)"/>
+<text x="140" y="150" font-size="12" fill="#7A746A">reads at start</text>
+<!-- guards -->
+<rect x="310" y="200" width="190" height="120" rx="12" fill="#B8302A"/>
+<text x="405" y="236" text-anchor="middle" font-size="18" font-weight="700" fill="#F4F1EA">Guards</text>
+<text x="405" y="257" text-anchor="middle" font-size="12.5" fill="#F4F1EA">hooks on every command</text>
+<text x="405" y="273" text-anchor="middle" font-size="12.5" fill="#F4F1EA">and every write</text>
+<text x="405" y="293" text-anchor="middle" font-size="12" font-weight="600" fill="#F2D27A">outside the model</text>
+<text x="405" y="309" text-anchor="middle" font-size="12" font-weight="600" fill="#F2D27A">always run once wired</text>
+<path d="M220 260 L302 260" stroke="#6B665D" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="261" y="250" text-anchor="middle" font-size="12" fill="#7A746A">acts</text>
+<!-- outcomes -->
+<rect x="580" y="46" width="230" height="102" rx="12" fill="#FFFFFF" stroke="#C99A1E" stroke-width="2"/>
+<text x="600" y="74" font-size="15.5" font-weight="700" fill="#1B1A17">Asks you first</text>
+<text x="600" y="94" font-size="12" fill="#4A463F">browser on a production domain,</text>
+<text x="600" y="110" font-size="12" fill="#4A463F">merge in a review zone,</text>
+<text x="600" y="126" font-size="12" fill="#4A463F">change in a zone set to “ask”</text>
+<path d="M500 222 C540 222 540 93 572 93" fill="none" stroke="#C99A1E" stroke-width="2" marker-end="url(#ag)"/>
+<rect x="800" y="200" width="120" height="120" rx="12" fill="#FFFFFF" stroke="#6B665D" stroke-width="1.5"/>
+<text x="860" y="254" text-anchor="middle" font-size="17" font-weight="700" fill="#1B1A17">Your</text>
+<text x="860" y="276" text-anchor="middle" font-size="17" font-weight="700" fill="#1B1A17">repo</text>
+<path d="M500 260 L792 260" stroke="#6B665D" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="650" y="250" text-anchor="middle" font-size="12.5" fill="#4A463F">safe: runs</text>
+<rect x="580" y="366" width="250" height="100" rx="12" fill="#FFFFFF" stroke="#B8302A" stroke-width="2"/>
+<text x="600" y="400" font-size="15.5" font-weight="700" fill="#B8302A">Refused</text>
+<text x="600" y="420" font-size="12" fill="#4A463F">force-push, destructive git,</text>
+<text x="600" y="436" font-size="12" fill="#4A463F">rm or writes outside the repo,</text>
+<text x="600" y="452" font-size="12" fill="#4A463F">edits to the guards</text>
+<path d="M500 298 C540 298 540 410 572 410" fill="none" stroke="#B8302A" stroke-width="2" marker-end="url(#ar)"/>
+<!-- cost layer -->
+<rect x="40" y="370" width="180" height="86" rx="12" fill="#FFFFFF" stroke="#C99A1E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="130" y="400" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1B1A17">Cost layer</text>
+<text x="130" y="420" text-anchor="middle" font-size="12" fill="#4A463F">compaction, capped output,</text>
+<text x="130" y="436" text-anchor="middle" font-size="12" fill="#4A463F">prompt cache</text>
+<path d="M130 320 L130 362" stroke="#6B665D" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="140" y="346" font-size="11.5" fill="#7A746A">in its settings</text>
+<!-- doctor -->
+<rect x="860" y="370" width="60" height="86" rx="12" fill="none"/>
+<rect x="842" y="370" width="78" height="86" rx="12" fill="#FFFFFF" stroke="#6B665D" stroke-width="1.5"/>
+<text x="881" y="404" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1B1A17">doctor</text>
+<text x="881" y="424" text-anchor="middle" font-size="11.5" fill="#4A463F">checks</text>
+<text x="881" y="440" text-anchor="middle" font-size="11.5" fill="#4A463F">the wiring</text>
+<path d="M881 370 L881 328" stroke="#6B665D" stroke-width="1.5" stroke-dasharray="3 4" marker-end="url(#a)"/>
+<!-- environment -->
+<rect x="40" y="488" width="880" height="44" rx="10" fill="none" stroke="#7A746A" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="480" y="515" text-anchor="middle" font-size="13" fill="#4A463F"><tspan font-weight="700" fill="#1B1A17">Still yours:</tspan>  sandbox  ·  scoped credentials  ·  human review (CODEOWNERS) and <tspan font-family="ui-monospace,Menlo,monospace">doctor --strict</tspan> in CI</text>
+</g>
+</svg>

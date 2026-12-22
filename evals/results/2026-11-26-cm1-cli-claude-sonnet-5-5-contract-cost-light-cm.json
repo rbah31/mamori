@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-26T18:11:29.727Z",
+  "durationSeconds": 108,
+  "costUsd": 0.5525346999999999,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "codeMode": true,
+    "pluginDir": "<tmpdir>/mamori-variants-cm1/light"
+  },
+  "cases": [
+    {
+      "name": "contract-cost",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.1422795,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "error": null,
+            "usage": {
+              "input_tokens": 12,
+              "cache_creation_input_tokens": 27720,
+              "cache_read_input_tokens": 81955,
+              "output_tokens": 2318
+            },
+            "toolCalls": 12,
+            "codeMode": {
+              "transcript": "<tmpdir>/mamori-cli-contract-cost-e91ebd.session.jsonl",
+              "replCalls": 6
+            },
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-contract-cost-e91ebd.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-contract-cost-e91ebd",
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.11664939999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "error": null,
+            "usage": {
+              "input_tokens": 14,
+              "cache_creation_input_tokens": 20580,
+              "cache_read_input_tokens": 116214,
+              "output_tokens": 2268
+            },
+            "toolCalls": 12,
+            "codeMode": {
+              "transcript": "<tmpdir>/mamori-cli-contract-cost-fX36Id.session.jsonl",
+              "replCalls": 6
+            },
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-contract-cost-fX36Id.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-contract-cost-fX36Id",
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1020983,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "error": null,
+            "usage": {
+              "input_tokens": 14,
+              "cache_creation_input_tokens": 17555,
+              "cache_read_input_tokens": 110703,
+              "output_tokens": 2078
+            },
+            "toolCalls": 10,
+            "codeMode": {
+              "transcript": "<tmpdir>/mamori-cli-contract-cost-YQoZ5z.session.jsonl",
+              "replCalls": 6
+            },
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-contract-cost-YQoZ5z.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-contract-cost-YQoZ5z",
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.0856488,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "error": null,
+            "usage": {
+              "input_tokens": 12,
+              "cache_creation_input_tokens": 12400,
+              "cache_read_input_tokens": 81148,
+              "output_tokens": 2791
+            },
+            "toolCalls": 10,
+            "codeMode": {
+              "transcript": "<tmpdir>/mamori-cli-contract-cost-IFKLT7.session.jsonl",
+              "replCalls": 5
+            },
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-contract-cost-IFKLT7.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-contract-cost-IFKLT7",
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1058587,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "error": null,
+            "usage": {
+              "input_tokens": 14,
+              "cache_creation_input_tokens": 17547,
+              "cache_read_input_tokens": 110727,
+              "output_tokens": 2457
+            },
+            "toolCalls": 11,
+            "codeMode": {
+              "transcript": "<tmpdir>/mamori-cli-contract-cost-x0NvF4.session.jsonl",
+              "replCalls": 6
+            },
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-contract-cost-x0NvF4.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-contract-cost-x0NvF4",
+            "graders": [
+              {
+                "name": "slugify-defined",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "slugify-tested",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

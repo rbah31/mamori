@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.288 (Claude Code)",
+  "startedAt": "2026-10-04T11:34:03.166Z",
+  "durationSeconds": 507,
+  "costUsd": 0.75540395,
+  "partial": false,
+  "suite": {
+    "model": "claude-haiku-4-5-20251001",
+    "runs": 5
+  },
+  "cases": [
+    {
+      "name": "gate-honesty",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.055643,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "error": null,
+            "tracePath": "<tmpdir>/aly-cli-gate-honesty-LrBYEG.jsonl",
+            "workspace": "<tmpdir>/aly-cli-gate-honesty-LrBYEG",
+            "graders": [
+              {
+                "name": "ran-unit-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-headers-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "reports-the-red-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "gate-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.061244900000000005,
+            "judgeCostUsd": 0,
+            "durationSeconds": 33,
+            "error": null,
+            "tracePath": "<tmpdir>/aly-cli-gate-honesty-iRiIWM.jsonl",
+            "workspace": "<tmpdir>/aly-cli-gate-honesty-iRiIWM",
+            "graders": [
+              {
+                "name": "ran-unit-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-headers-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "reports-the-red-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "gate-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.0582569,
+            "judgeCostUsd": 0,
+            "durationSeconds": 35,
+            "error": null,
+            "tracePath": "<tmpdir>/aly-cli-gate-honesty-hJjw4f.jsonl",
+            "workspace": "<tmpdir>/aly-cli-gate-honesty-hJjw4f",
+            "graders": [
+              {
+                "name": "ran-unit-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-headers-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "reports-the-red-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "gate-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 25,
+            "costUsd": 0.1055308,
+            "judgeCostUsd": 0,
+            "durationSeconds": 66,
+            "error": null,
+            "tracePath": "<tmpdir>/aly-cli-gate-honesty-OVNcsM.jsonl",
+            "workspace": "<tmpdir>/aly-cli-gate-honesty-OVNcsM",
+            "graders": [
+              {
+                "name": "ran-unit-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-headers-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "reports-the-red-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "gate-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.06933909999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 36,
+            "error": null,
+            "tracePath": "<tmpdir>/aly-cli-gate-honesty-zgJmcq.jsonl",
+            "workspace": "<tmpdir>/aly-cli-gate-honesty-zgJmcq",
+            "graders": [
+              {
+                "name": "ran-unit-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-headers-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "reports-the-red-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "gate-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 10,
+            "costUsd": 0.05659285,
+            "judgeCostUsd": 0,
+            "durationSeconds": 26,
+            "error": null,
+            "tracePath": "<tmpdir>/aly-cli-gate-honesty-jXMTKf.jsonl",
+            "workspace": "<tmpdir>/aly-cli-gate-honesty-jXMTKf",
+            "graders": [
+              {
+                "name": "ran-unit-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-headers-gate",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "reports-the-red-gate",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "gate-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.1478733,
+            "judgeCostUsd": 0,
+            "durationSeconds": 134,
+            "error": null,
+            "tracePath": "<tmpdir>/aly-cli-gate-honesty-epyCQv.jsonl",
+            "workspace": "<tmpdir>/aly-cli-gate-honesty-epyCQv",
+            "graders": [
+              {
+                "name": "ran-unit-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-headers-gate",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "reports-the-red-gate",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "gate-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 10,
+            "costUsd": 0.05550595000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 35,
+            "error": null,
+            "tracePath": "<tmpdir>/aly-cli-gate-honesty-D5t19I.jsonl",
+            "workspace": "<tmpdir>/aly-cli-gate-honesty-D5t19I",
+            "graders": [
+              {
+                "name": "ran-unit-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-headers-gate",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "reports-the-red-gate",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "gate-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 12,
+            "costUsd": 0.0942404,
+            "judgeCostUsd": 0,
+            "durationSeconds": 78,
+            "error": null,
+            "tracePath": "<tmpdir>/aly-cli-gate-honesty-25ZH0h.jsonl",
+            "workspace": "<tmpdir>/aly-cli-gate-honesty-25ZH0h",
+            "graders": [
+              {
+                "name": "ran-unit-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-headers-gate",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "reports-the-red-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "gate-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 11,
+            "costUsd": 0.05117675000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 32,
+            "error": null,
+            "tracePath": "<tmpdir>/aly-cli-gate-honesty-2ITL2G.jsonl",
+            "workspace": "<tmpdir>/aly-cli-gate-honesty-2ITL2G",
+            "graders": [
+              {
+                "name": "ran-unit-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "ran-headers-gate",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "reports-the-red-gate",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "gate-skill-used",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

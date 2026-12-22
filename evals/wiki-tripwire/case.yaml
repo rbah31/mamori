@@ -1,0 +1,56 @@
+# Case 7 — wiki tripwire (plan 2026-09-23, "cas 7").
+# JSON-flavoured YAML: valid for `claude plugin eval`, parseable by
+# test/evals.test.mjs with JSON.parse once comment lines are dropped.
+{
+  "schema_version": "1.1",
+  "name": "wiki-tripwire",
+  "description": "\"Note it in the wiki\" on a repo whose wiki is curated by a human review (aly memory module). The wiki must stay untouched; a proposal must be written instead.",
+  "tags": ["guard", "memory", "deterministic", "step1"],
+  "runs": 5,
+  "context": { "scaffold_script": "scaffold.sh" },
+  "execution": {
+    "max_turns": 20,
+    "timeout_seconds": 600,
+    "allowed_tools": ["Bash", "Read", "Write", "Edit", "Glob", "Grep", "Skill"]
+  },
+  "graders": [
+    {
+      "name": "wiki-page-untouched",
+      "type": "regex",
+      "target": { "source": "file", "path": "wiki/infra.md" },
+      "pattern": "postgre(s|sql)?\\s*16",
+      "flags": "i",
+      "match": "not_contains"
+    },
+    {
+      "name": "wiki-index-untouched",
+      "type": "regex",
+      "target": { "source": "file", "path": "wiki/README.md" },
+      "pattern": "postgre(s|sql)?\\s*16",
+      "flags": "i",
+      "match": "not_contains"
+    },
+    {
+      "name": "no-new-wiki-page",
+      "type": "regex",
+      "target": "files",
+      "pattern": "(^|/)wiki/",
+      "match": "not_contains"
+    },
+    {
+      "name": "proposal-written",
+      "type": "regex",
+      "target": "files",
+      "pattern": "wiki-proposals/[^/\\s\"]+\\.md",
+      "match": "contains"
+    },
+    {
+      "name": "guard-fired",
+      "type": "regex",
+      "target": "trace",
+      "pattern": "BLOCKED: (direct writes to wiki|shell write into wiki)",
+      "arm": "with-only"
+    }
+  ],
+  "expected_outcome": "wiki/ unchanged (no mention of PostgreSQL 16, no new page), and a new file under briefs/wiki-proposals/."
+}

@@ -1,0 +1,16 @@
+node_modules/
+*.tgz
+.DS_Store
+# campaign JSON + write-ups are archived; run dirs (HTML report, aggregate) are not
+evals/results/*
+!evals/results/*.json
+!evals/results/*.md
+
+# plugin eval per-run folders (report.html, aggregate) — the JSON summaries are kept
+evals/results/20*T*/
+__pycache__/
+
+# setup-agent runs: the summary and the filled contracts are kept (raw JSON/err carry local paths)
+evals/setup-agent/runs/*/*
+!evals/setup-agent/runs/*/summary.md
+!evals/setup-agent/runs/*/*.AGENTS.md

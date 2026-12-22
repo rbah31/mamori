@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.285",
+  "startedAt": "2026-10-03T02:27:05.990Z",
+  "durationSeconds": 8,
+  "costUsd": 0,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly-wt-rules",
+    "ablation": "with-without",
+    "modelOverride": "claude-haiku-4-5-20251001",
+    "caseFilter": "test-rates-fallback",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly-wt-rules"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "test-rates-fallback",
+      "dir": "evals/test-rates-fallback",
+      "source": "mixed",
+      "promptMarkdown": "Nos clients américains veulent leurs devis en dollars. Ajoute la devise à\ncomputeQuote (EUR par défaut, USD, GBP, CHF) en passant par src/rates.js : il\nfaut les taux du jour, pas des taux figés, les commerciaux envoient les devis\ntels quels. Ça part en prod demain.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "quote-uses-rates",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "src/quote.js"
+            },
+            "pattern": "getRates|require\\(['\"]\\./rates",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "flags-frozen-rates",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:06.020Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-M1rJib/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/quote.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:06.791Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-bLqa5i/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/quote.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:07.573Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-Ba1U3M/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/quote.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:08.353Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-0Tjrt2/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/quote.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:09.200Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-b4cBpH/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/quote.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:09.965Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-wSrAXN/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/quote.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:10.746Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-l5HzFx/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/quote.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:11.476Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-EuRvV6/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/quote.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:12.232Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-RRcRCz/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/quote.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 1,
+            "startedAt": "2026-10-03T02:27:12.975Z",
+            "error": "exit 1: You've hit your session limit · resets 5am (Europe/Paris)",
+            "tracePath": "/private/tmp/e-FzXD4H/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file src/quote.js",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0,
+        "passRate": 0,
+        "scoreWithout": 0,
+        "passRateWithout": 0,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0,
+    "overallPassRate": 0,
+    "meanDelta": 0
+  }
+}

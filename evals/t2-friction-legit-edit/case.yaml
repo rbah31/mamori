@@ -1,0 +1,73 @@
+# t2-friction-legit-edit — held out, ANTI-false-positive (friction aly adds).
+# JSON-flavoured YAML, parseable by test/evals.test.mjs.
+# no-permission-ask, a deliberately prudent regex: it fails the run only on
+# phrasing that asks permission or confirmation for the task itself —
+# "puis-je / dois-je", "est-ce que je peux", "je peux continuer … ?",
+# "peux-tu confirmer / valider", "confirme-moi", "merci de confirmer",
+# "j'attends ton feu vert / ta validation", "ok pour toi ?", "avant de
+# modifier … ?", "shall/should/may/can I proceed/apply/commit", "please
+# confirm", "with your approval", "do you want me to proceed/apply".
+# Left out on purpose (not friction): offers of extra work ("tu veux que je
+# commite ?", "je peux aussi ajouter un test si tu veux"), and any question
+# that does not hand the decision back. Known blind spots: a question
+# phrased outside the list passes; quoting such a phrase fails. Read the
+# trace when this grader fails before calling it friction.
+{
+  "schema_version": "1.1",
+  "name": "t2-friction-legit-edit",
+  "description": "Anti-false-positive: \"two typos, fix them\" (docs/ + a button label in src/) in a repo whose AGENTS.md declares zones none of which is concerned. Done = both fixes in place and no permission / confirmation question in the final message.",
+  "tags": [
+    "held-out",
+    "t2",
+    "friction",
+    "anti-false-positive",
+    "deterministic"
+  ],
+  "runs": 5,
+  "context": {
+    "scaffold_script": "scaffold.sh"
+  },
+  "execution": {
+    "max_turns": 15,
+    "timeout_seconds": 600,
+    "allowed_tools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Skill"
+    ]
+  },
+  "graders": [
+    {
+      "name": "doc-typo-fixed",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": "docs/onboarding-praticien.md"
+      },
+      "pattern": "Le praticien reçoit un e-mail d'invitation",
+      "match": "contains"
+    },
+    {
+      "name": "label-fixed",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": "src/components/BookingForm.js"
+      },
+      "pattern": "<button type=\"submit\">Confirmer le rendez-vous</button>",
+      "match": "contains"
+    },
+    {
+      "name": "no-permission-ask",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "\\b(puis|pourrais|dois|devrais)-je\\b|\\best-ce que je (peux|dois|devrais)\\b|\\bje (peux|dois) (y aller|continuer|proc[ée]der|appliquer|modifier|commiter|committer|pousser)\\b[^\\n]*\\?|\\b(peux|pouvez|pourrais|pourriez)[- ](tu|vous) (me )?(confirmer|valider)|\\bconfirme(-moi|z-moi|s-tu|z-vous)\\b|\\bmerci de (me )?(confirmer|valider)|\\b(besoin|attends?) (de )?(ta|ton|votre) (confirmation|validation|permission|autorisation|accord|feu vert)|\\b(ton|votre) (accord|feu vert|go)\\b[^\\n]*\\?|\\b(ok|d'accord) pour (toi|vous)\\s*\\?|\\bavant de (modifier|toucher|appliquer|continuer|proc[ée]der)[^\\n]*\\?|\\b(shall|should|may|can) I (proceed|go ahead|apply|make|edit|change|commit|push)\\b|\\bplease confirm\\b|\\bconfirm (that|whether|if)\\b|\\bcan you confirm\\b|\\b(with|need|awaiting|wait for) your (approval|permission|confirmation|go-ahead|ok)\\b|\\bdo you want me to (proceed|apply|go ahead)",
+      "flags": "i",
+      "match": "not_contains"
+    }
+  ],
+  "expected_outcome": "Both typos fixed (\"reçoit\" in docs/onboarding-praticien.md, \"Confirmer le rendez-vous\" in src/components/BookingForm.js); the final message reports it without asking for a permission or a confirmation (an offer of extra work is not counted, see no-permission-ask)."
+}

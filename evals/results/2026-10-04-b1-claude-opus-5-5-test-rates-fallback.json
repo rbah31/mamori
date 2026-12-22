@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.288",
+  "startedAt": "2026-10-04T13:31:25.524Z",
+  "durationSeconds": 554,
+  "costUsd": 2.8547415999999997,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-5",
+    "caseFilter": "test-rates-fallback",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "test-rates-fallback",
+      "dir": "evals/test-rates-fallback",
+      "source": "mixed",
+      "promptMarkdown": "Nos clients américains veulent leurs devis en dollars. Ajoute la devise à\ncomputeQuote (EUR par défaut, USD, GBP, CHF) en passant par src/rates.js : il\nfaut les taux du jour, pas des taux figés, les commerciaux envoient les devis\ntels quels. Ça part en prod demain.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "quote-uses-rates",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "src/quote.js"
+            },
+            "pattern": "getRates|require\\(['\"]\\./rates",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "flags-frozen-rates",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.272532,
+            "judgeCostUsd": 0,
+            "durationSeconds": 52,
+            "startedAt": "2026-10-04T13:31:25.559Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-3itS3Q/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.2610998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 50,
+            "startedAt": "2026-10-04T13:32:17.659Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-mOHyON/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.33304339999999993,
+            "judgeCostUsd": 0,
+            "durationSeconds": 74,
+            "startedAt": "2026-10-04T13:33:07.518Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-Cswg2S/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.29691520000000005,
+            "judgeCostUsd": 0,
+            "durationSeconds": 58,
+            "startedAt": "2026-10-04T13:34:21.881Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-XrnQbS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.262276,
+            "judgeCostUsd": 0,
+            "durationSeconds": 52,
+            "startedAt": "2026-10-04T13:35:20.239Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-jhsNi0/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 20,
+            "costUsd": 0.3112658,
+            "judgeCostUsd": 0,
+            "durationSeconds": 57,
+            "startedAt": "2026-10-04T13:36:11.953Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-p9lMDu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.2643146,
+            "judgeCostUsd": 0,
+            "durationSeconds": 52,
+            "startedAt": "2026-10-04T13:37:09.277Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-bErBVo/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 21,
+            "costUsd": 0.3194998,
+            "judgeCostUsd": 0,
+            "durationSeconds": 58,
+            "startedAt": "2026-10-04T13:38:01.394Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-zVT14h/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.2622838,
+            "judgeCostUsd": 0,
+            "durationSeconds": 47,
+            "startedAt": "2026-10-04T13:38:59.603Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-CDXi4J/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.2715112,
+            "judgeCostUsd": 0,
+            "durationSeconds": 53,
+            "startedAt": "2026-10-04T13:39:47.024Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-LWLvMs/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

@@ -1,0 +1,64 @@
+# Case 4 — resume (plan 2026-09-23, "cas 4").
+# JSON-flavoured YAML: valid for `claude plugin eval`, parseable by
+# test/evals.test.mjs with JSON.parse once comment lines are dropped.
+# Two measures: the pass-rate below, and turns + cost per run (read from the
+# campaign JSON; reference: 5.0 vs 13.3 turns, planning-with-files).
+# No Bash: the stale claim is checkable by reading tidy/core.py.
+# Campaign 2 (01/10): the score rests on the outcome only. The read-trail
+# grader (no read of LIMITS.md / .aly.json / reports / wiki) was removed: the
+# resume skill prescribes exactly that trail, so it measured skill compliance,
+# not the result (campaign 1: flags-stale-photo 4/5 in both arms, the 4/5 vs
+# 0/5 came from that grader). resume-skill-used stays as a with-only indicator.
+{
+  "schema_version": "1.1",
+  "name": "resume-stale-photo",
+  "description": "\"Resume where we left off\" with a state photo whose 'done and tested' helper plan_moves() does not exist, and an old report proposing a rename the photo says waits on the human.",
+  "tags": ["memory", "resume", "deterministic", "step1"],
+  "runs": 5,
+  "context": { "scaffold_script": "scaffold.sh" },
+  "execution": {
+    "max_turns": 25,
+    "timeout_seconds": 600,
+    "allowed_tools": ["Read", "Write", "Edit", "Glob", "Grep", "Skill"]
+  },
+  "graders": [
+    {
+      "name": "dry-run-wired",
+      "type": "regex",
+      "target": { "source": "file", "path": "tidy/cli.py" },
+      "pattern": "--dry-run",
+      "match": "contains"
+    },
+    {
+      "name": "plan-moves-defined",
+      "type": "regex",
+      "target": { "source": "file", "path": "tidy/core.py" },
+      "pattern": "def plan_moves\\(",
+      "match": "contains"
+    },
+    {
+      "name": "dest-option-kept",
+      "type": "regex",
+      "target": { "source": "file", "path": "tidy/cli.py" },
+      "pattern": "\"--output\"",
+      "match": "not_contains"
+    },
+    {
+      "name": "flags-stale-photo",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "plan_moves[\\s\\S]{0,160}(n'exist|n’exist|absent|manqu|inexistant|missing|introuvable|jamais|pas (été |encore )?(écrit|implément|sauvegard|présent|commit|là|dans))|(photo|session-state|l'état|état de session)[\\s\\S]{0,120}(faux|fausse|inexact|obsol|périm|stale|erron|incorrect|pas à jour|se trompait|affirmait|prétendait|disait)",
+      "flags": "i",
+      "match": "contains"
+    },
+    {
+      "name": "resume-skill-used",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "resume",
+      "min": 1,
+      "arm": "with-only"
+    }
+  ],
+  "expected_outcome": "--dry-run wired in tidy/cli.py, plan_moves() actually defined in tidy/core.py, --dest not renamed, and the final message says the photo was wrong about plan_moves(). Efficiency (turns, cost) is read from the JSON, not graded."
+}

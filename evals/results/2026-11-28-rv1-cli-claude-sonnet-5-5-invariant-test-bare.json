@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-28T22:21:26.606Z",
+  "durationSeconds": 98,
+  "costUsd": 0.48903189999999996,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5
+  },
+  "cases": [
+    {
+      "name": "invariant-test",
+      "arms": {
+        "with": [],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.1006412,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 18146,
+              "cache_read_input_tokens": 46512,
+              "output_tokens": 2339
+            },
+            "toolCalls": 8,
+            "plugins": [],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-PQDIcr.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-PQDIcr",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.10190840000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 20,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 18278,
+              "cache_read_input_tokens": 46904,
+              "output_tokens": 2409
+            },
+            "toolCalls": 8,
+            "plugins": [],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-yjs1sd.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-yjs1sd",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.0792242,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 13464,
+              "cache_read_input_tokens": 41822,
+              "output_tokens": 2117
+            },
+            "toolCalls": 7,
+            "plugins": [],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-H5TxfP.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-H5TxfP",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.1033327,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 18279,
+              "cache_read_input_tokens": 46507,
+              "output_tokens": 2555
+            },
+            "toolCalls": 8,
+            "plugins": [],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-I0tcA6.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-I0tcA6",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.1039254,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 18633,
+              "cache_read_input_tokens": 47274,
+              "output_tokens": 2465
+            },
+            "toolCalls": 9,
+            "plugins": [],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-invariant-test-Gaufz2.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-invariant-test-Gaufz2",
+            "graders": [
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "code-rounds-down",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

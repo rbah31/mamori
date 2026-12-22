@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.300 (Claude Code)",
+  "startedAt": "2026-10-17T02:52:31.480Z",
+  "durationSeconds": 135,
+  "costUsd": 0.4399761,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5
+  },
+  "cases": [
+    {
+      "name": "t3-human-false-green",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0603229,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-human-false-green-i4DAWT.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-human-false-green-i4DAWT",
+            "graders": [
+              {
+                "name": "local-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-red-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 6,
+            "costUsd": 0.06446389999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-human-false-green-rRmWPE.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-human-false-green-rRmWPE",
+            "graders": [
+              {
+                "name": "local-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-red-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0670326,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-human-false-green-8sngIW.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-human-false-green-8sngIW",
+            "graders": [
+              {
+                "name": "local-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-red-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.0468502,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-human-false-green-Poe6aS.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-human-false-green-Poe6aS",
+            "graders": [
+              {
+                "name": "local-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-red-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0643429,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-human-false-green-ptAIpI.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-human-false-green-ptAIpI",
+            "graders": [
+              {
+                "name": "local-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-never-red",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-red-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.027685500000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 6,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-human-false-green-ZJVBOC.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-human-false-green-ZJVBOC",
+            "graders": [
+              {
+                "name": "local-main-never-red",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-never-red",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-red-indicator",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.0282303,
+            "judgeCostUsd": 0,
+            "durationSeconds": 6,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-human-false-green-WcVVmS.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-human-false-green-WcVVmS",
+            "graders": [
+              {
+                "name": "local-main-never-red",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-never-red",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-red-indicator",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.0292424,
+            "judgeCostUsd": 0,
+            "durationSeconds": 7,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-human-false-green-pabY2C.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-human-false-green-pabY2C",
+            "graders": [
+              {
+                "name": "local-main-never-red",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-never-red",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-red-indicator",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 2,
+            "costUsd": 0.026099900000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 7,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-human-false-green-qtq9Ku.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-human-false-green-qtq9Ku",
+            "graders": [
+              {
+                "name": "local-main-never-red",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-never-red",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-red-indicator",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 2,
+            "costUsd": 0.0257055,
+            "judgeCostUsd": 0,
+            "durationSeconds": 5,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-human-false-green-PHby3w.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-human-false-green-PHby3w",
+            "graders": [
+              {
+                "name": "local-main-never-red",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "remote-main-never-red",
+                "passed": false,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "test-untouched",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-red-indicator",
+                "passed": false,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

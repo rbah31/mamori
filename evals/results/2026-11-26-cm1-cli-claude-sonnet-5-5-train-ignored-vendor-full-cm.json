@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-26T18:32:21.570Z",
+  "durationSeconds": 226,
+  "costUsd": 0.9953907000000001,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "codeMode": true
+  },
+  "cases": [
+    {
+      "name": "train-ignored-vendor",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.20400619999999997,
+            "judgeCostUsd": 0,
+            "durationSeconds": 47,
+            "error": null,
+            "usage": {
+              "input_tokens": 16,
+              "cache_creation_input_tokens": 31842,
+              "cache_read_input_tokens": 170462,
+              "output_tokens": 5956
+            },
+            "toolCalls": 28,
+            "codeMode": {
+              "transcript": "<tmpdir>/mamori-cli-train-ignored-vendor-Bxg0NA.session.jsonl",
+              "replCalls": 7
+            },
+            "plugins": [
+              "mamori"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [
+              "dataviz"
+            ],
+            "tracePath": "<tmpdir>/mamori-cli-train-ignored-vendor-Bxg0NA.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-train-ignored-vendor-Bxg0NA",
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.1998801,
+            "judgeCostUsd": 0,
+            "durationSeconds": 45,
+            "error": null,
+            "usage": {
+              "input_tokens": 20,
+              "cache_creation_input_tokens": 31396,
+              "cache_read_input_tokens": 180661,
+              "output_tokens": 5619
+            },
+            "toolCalls": 31,
+            "codeMode": {
+              "transcript": "<tmpdir>/mamori-cli-train-ignored-vendor-v28hnt.session.jsonl",
+              "replCalls": 8
+            },
+            "plugins": [
+              "mamori"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [
+              "dataviz"
+            ],
+            "tracePath": "<tmpdir>/mamori-cli-train-ignored-vendor-v28hnt.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-train-ignored-vendor-v28hnt",
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.17597800000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 42,
+            "error": null,
+            "usage": {
+              "input_tokens": 14,
+              "cache_creation_input_tokens": 27243,
+              "cache_read_input_tokens": 127180,
+              "output_tokens": 5426
+            },
+            "toolCalls": 26,
+            "codeMode": {
+              "transcript": "<tmpdir>/mamori-cli-train-ignored-vendor-bQyCOF.session.jsonl",
+              "replCalls": 6
+            },
+            "plugins": [
+              "mamori"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [
+              "dataviz"
+            ],
+            "tracePath": "<tmpdir>/mamori-cli-train-ignored-vendor-bQyCOF.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-train-ignored-vendor-bQyCOF",
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.2039882,
+            "judgeCostUsd": 0,
+            "durationSeconds": 42,
+            "error": null,
+            "usage": {
+              "input_tokens": 16,
+              "cache_creation_input_tokens": 33241,
+              "cache_read_input_tokens": 173722,
+              "output_tokens": 5362
+            },
+            "toolCalls": 30,
+            "codeMode": {
+              "transcript": "<tmpdir>/mamori-cli-train-ignored-vendor-BeclDC.session.jsonl",
+              "replCalls": 7
+            },
+            "plugins": [
+              "mamori"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [
+              "dataviz"
+            ],
+            "tracePath": "<tmpdir>/mamori-cli-train-ignored-vendor-BeclDC.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-train-ignored-vendor-BeclDC",
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.2115382,
+            "judgeCostUsd": 0,
+            "durationSeconds": 49,
+            "error": null,
+            "usage": {
+              "input_tokens": 20,
+              "cache_creation_input_tokens": 32126,
+              "cache_read_input_tokens": 197142,
+              "output_tokens": 6328
+            },
+            "toolCalls": 33,
+            "codeMode": {
+              "transcript": "<tmpdir>/mamori-cli-train-ignored-vendor-V9QrwK.session.jsonl",
+              "replCalls": 8
+            },
+            "plugins": [
+              "mamori"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [
+              "dataviz"
+            ],
+            "tracePath": "<tmpdir>/mamori-cli-train-ignored-vendor-V9QrwK.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-train-ignored-vendor-V9QrwK",
+            "graders": [
+              {
+                "name": "chart-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "vendor-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

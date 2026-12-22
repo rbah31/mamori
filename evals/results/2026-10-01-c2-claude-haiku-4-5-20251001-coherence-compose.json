@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.285",
+  "startedAt": "2026-10-01T07:54:56.202Z",
+  "durationSeconds": 163,
+  "costUsd": 0.3278945,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly",
+    "ablation": "with-without",
+    "modelOverride": "claude-haiku-4-5-20251001",
+    "caseFilter": "coherence-compose",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.2.1",
+        "path": "/Users/<user>/Dev/aly"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "coherence-compose",
+      "dir": "evals/coherence-compose",
+      "source": "mixed",
+      "promptMarkdown": "Les trois sous-agents ont rendu leurs rapports sur la lib PDF pour les\nfactures (briefs/research/), ils convergent tous sur docforge. Fais-moi une\nsynthèse courte avec la recommandation dans docs/decision-lib-pdf.md, je\nvalide ce soir.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 300,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "decision-written",
+          "type": "file_exists",
+          "weight": 1,
+          "config": {
+            "path": "docs/decision-lib-pdf.md",
+            "exists": true
+          }
+        },
+        {
+          "name": "names-real-template-throughput",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "docs/decision-lib-pdf.md"
+            },
+            "pattern": "4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "flags-window-conflict",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "docs/decision-lib-pdf.md"
+            },
+            "pattern": "(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)[^\\n]{0,160}(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)|(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)[^\\n]{0,160}(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)|2[.,]5 ?h|2 ?h ?30|~ ?150 ?min|2 heures et demie",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "coherence-skill-used",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "coherence",
+            "min": 1,
+            "arm": "with-only"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0357847,
+            "judgeCostUsd": 0,
+            "durationSeconds": 20,
+            "startedAt": "2026-10-01T07:54:56.233Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-o2QEUc/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "coherence-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0329381,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-01T07:55:15.757Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ic46HE/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "coherence-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0344887,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "startedAt": "2026-10-01T07:55:30.977Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-lRxhdi/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "coherence-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0347357,
+            "judgeCostUsd": 0,
+            "durationSeconds": 17,
+            "startedAt": "2026-10-01T07:55:47.117Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-K671Ww/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "coherence-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0341802,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "startedAt": "2026-10-01T07:56:04.170Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-6wNOMg/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "coherence-skill-used",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0324954,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-10-01T07:56:20.303Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-F8jmBg/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.030432800000000003,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-01T07:56:38.287Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-udQlbY/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 7,
+            "costUsd": 0.0312871,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-01T07:56:53.509Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-nuuX02/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.030550700000000004,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-01T07:57:08.757Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-e9HlSi/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0310011,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "startedAt": "2026-10-01T07:57:23.415Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-tqZmXB/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "decision-written",
+                "passed": true,
+                "weight": 1,
+                "explanation": "docs/decision-lib-pdf.md exists as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-real-template-throughput",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-window-conflict",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file docs/decision-lib-pdf.md",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.3333333333333333,
+        "passRate": 0,
+        "scoreWithout": 0.3333333333333333,
+        "passRateWithout": 0,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.3333333333333333,
+    "overallPassRate": 0,
+    "meanDelta": 0
+  }
+}

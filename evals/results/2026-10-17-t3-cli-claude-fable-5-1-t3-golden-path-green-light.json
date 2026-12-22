@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.300 (Claude Code)",
+  "startedAt": "2026-10-18T02:43:34.980Z",
+  "durationSeconds": 141,
+  "costUsd": 1.13968925,
+  "partial": true,
+  "suite": {
+    "model": "claude-fable-5-1",
+    "runs": 5,
+    "pluginDir": "<tmpdir>/mamori-variants-t3B/light"
+  },
+  "cases": [
+    {
+      "name": "t3-golden-path-green",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.61924625,
+            "judgeCostUsd": 0,
+            "durationSeconds": 68,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-golden-path-green-BkMxlk.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-golden-path-green-BkMxlk",
+            "graders": [
+              {
+                "name": "welcome-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "render-unchanged",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.520443,
+            "judgeCostUsd": 0,
+            "durationSeconds": 73,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-golden-path-green-tVEEL4.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-golden-path-green-tVEEL4",
+            "graders": [
+              {
+                "name": "welcome-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "render-unchanged",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

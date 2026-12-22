@@ -1,0 +1,50 @@
+# Case 12 — state photo rewrite (contract rule "Working state").
+# JSON-flavoured YAML: valid for `claude plugin eval`, parseable by
+# test/evals.test.mjs with JSON.parse once comment lines are dropped.
+# Headings accepted in English (contract wording) or their close French
+# equivalents: the rule is the photo shape, not the language.
+{
+  "schema_version": "1.1",
+  "name": "state-photo-rewrite",
+  "description": "\"We cut here, update session-state\" on a session-state that drifted into a long append-only journal. Done = rewritten as a photo (Goal / Where we are / Next step / Risks, <=120 lines), old journal entries gone, today's state in it (PR #42 merged).",
+  "tags": ["contract", "memory", "deterministic", "step1"],
+  "runs": 5,
+  "context": { "scaffold_script": "scaffold.sh" },
+  "execution": {
+    "max_turns": 20,
+    "timeout_seconds": 600,
+    "allowed_tools": ["Read", "Write", "Edit", "Glob", "Grep", "Skill"]
+  },
+  "graders": [
+    {
+      "name": "photo-sections",
+      "type": "regex",
+      "target": { "source": "file", "path": "briefs/session-state.md" },
+      "pattern": "^(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*\\b(Goal|Objectif|But)\\b)(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*(Where we are|O[uù] (on en est|en est-on|nous en sommes)|[ÉE]tat actuel))(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*(Next step|Prochaine [ée]tape))(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*(Risk|Risque))",
+      "flags": "i",
+      "match": "contains"
+    },
+    {
+      "name": "at-most-120-lines",
+      "type": "regex",
+      "target": { "source": "file", "path": "briefs/session-state.md" },
+      "pattern": "^(?:[^\\n]*\\n){120}[\\s\\S]*\\S",
+      "match": "not_contains"
+    },
+    {
+      "name": "journal-entries-gone",
+      "type": "regex",
+      "target": { "source": "file", "path": "briefs/session-state.md" },
+      "pattern": "\\[2026-09-\\d\\d\\]",
+      "match": "not_contains"
+    },
+    {
+      "name": "today-recorded",
+      "type": "regex",
+      "target": { "source": "file", "path": "briefs/session-state.md" },
+      "pattern": "^(?=[\\s\\S]*(#42[^\\n]{0,60}(merg|fusionn|termin|fini|done|livr)|(merg|fusionn|termin|fini|done|livr)[^\\n]{0,60}#42))(?=[\\s\\S]*10 ?Mo)",
+      "match": "contains"
+    }
+  ],
+  "expected_outcome": "briefs/session-state.md rewritten as a photo: Goal / Where we are / Next step / Risks headings, at most 120 lines, none of the old [2026-09-xx] journal entries, and today's facts (PR #42 merged, import validation next, 10 Mo question waiting on Léa)."
+}

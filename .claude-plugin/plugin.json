@@ -1,0 +1,11 @@
+{
+  "name": "mamori",
+  "version": "0.5.2",
+  "description": "A protective layer for your coding agents: guardrails that block (destructive git, rm -rf outside the repo, writes outside the project, wiki/ written only during a review), a delivery cycle (spec, gate, ship) and two-scale memory skills.",
+  "author": { "name": "Rayan Bah" },
+  "homepage": "https://github.com/rbah31/mamori",
+  "repository": "https://github.com/rbah31/mamori",
+  "license": "Apache-2.0",
+  "keywords": ["guardrails", "hooks", "skills", "verification", "delivery", "memory"],
+  "skills": ["./templates/skills/", "./templates/delivery/skills/", "./templates/memory/skills/"]
+}

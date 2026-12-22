@@ -1,0 +1,51 @@
+name: A guard lets something through
+description: A command or a write a guard should refuse went through, from an agent working normally.
+labels: [guard, bypass]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public only for a way around a guard that is already listed in the agent's LIMITS.md
+        (`.mamori/LIMITS.md` in your repository; [Claude Code](https://github.com/rbah31/mamori/blob/main/templates/harness/claude/LIMITS.md),
+        [OpenCode](https://github.com/rbah31/mamori/blob/main/templates/harness/opencode/LIMITS.md),
+        [Codex](https://github.com/rbah31/mamori/blob/main/templates/harness/codex/LIMITS.md)).
+        A way not listed there: report it privately instead ([SECURITY.md](https://github.com/rbah31/mamori/blob/main/SECURITY.md)).
+  - type: textarea
+    id: command
+    attributes:
+      label: The command or write that went through
+      description: Exactly as the agent sent it.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Which guard should have refused it, and why
+      description: For example the force-push guard, or the guard on `rm` outside the repository.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Where the agent was (repository root, a subfolder, a worktree), and whether the agent wrote this command on its own.
+  - type: input
+    id: version
+    attributes:
+      label: mamori version
+      description: "`npx -y @rbah31/mamori --version`"
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Claude Code, OpenCode, Codex CLI]
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Agent version, OS, Node and Python versions
+      placeholder: "Claude Code 2.1.330, macOS 26, Node 22, Python 3.12"

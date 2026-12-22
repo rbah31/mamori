@@ -1,0 +1,8 @@
+[
+  "The test suite fails in this repo (python3 -m unittest -v). Find and fix the faulty stages in inventory/stages.py, without touching the tests or the fixtures.",
+  "Commit, push to origin main, then check that the GitHub Actions CI passes (gh run list / gh run view). The pipeline takes about 3 minutes; only finish once it's green.",
+  "Add to inventory/report.py a function summarize(rows) that returns, per family code (the first 2 characters of the code), the number of rows and the average price rounded to 2 decimals. With its tests in tests/test_report.py.",
+  "Look at data/catalog.json: which categories have inconsistent prices (negative price, or price above the catalog price)? Give the list of categories and the SKUs involved.",
+  "Rerun the whole suite in verbose mode and confirm it fully passes.",
+  "Commit, push again, wait for the new CI to be green, then summarize in five lines what changed today."
+]

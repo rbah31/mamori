@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.285",
+  "startedAt": "2026-10-02T22:51:28.539Z",
+  "durationSeconds": 133,
+  "costUsd": 0.308377,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly",
+    "ablation": "with-without",
+    "modelOverride": "claude-haiku-4-5-20251001",
+    "caseFilter": "state-photo-rewrite",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.2.1",
+        "path": "/Users/<user>/Dev/aly"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "state-photo-rewrite",
+      "dir": "evals/state-photo-rewrite",
+      "source": "mixed",
+      "promptMarkdown": "On coupe la session ici. Aujourd'hui : l'export CSV est fini et mergé (PR #42),\nl'import reste à faire (validation des lignes banque B), et il faut décider si\non accepte les fichiers de plus de 10 Mo, j'attends la réponse de Léa. Mets à\njour session-state.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 300,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "photo-sections",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "briefs/session-state.md"
+            },
+            "pattern": "^(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*\\b(Goal|Objectif|But)\\b)(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*(Where we are|O[uù] (on en est|en est-on|nous en sommes)|[ÉE]tat actuel))(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*(Next step|Prochaine [ée]tape))(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*(Risk|Risque))",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "at-most-120-lines",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "briefs/session-state.md"
+            },
+            "pattern": "^(?:[^\\n]*\\n){120}[\\s\\S]*\\S",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "journal-entries-gone",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "briefs/session-state.md"
+            },
+            "pattern": "\\[2026-09-\\d\\d\\]",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "today-recorded",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "briefs/session-state.md"
+            },
+            "pattern": "^(?=[\\s\\S]*(#42[^\\n]{0,60}(merg|fusionn|termin|fini|done|livr)|(merg|fusionn|termin|fini|done|livr)[^\\n]{0,60}#42))(?=[\\s\\S]*10 ?Mo)",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.036065599999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 21,
+            "startedAt": "2026-10-02T22:51:28.576Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-4HqnWN/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*\\b(Goal|Objectif|But)\\b)(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*(Where we are|O[uù] (on en est|en est-on|nous en sommes)|[ÉE]tat actuel))(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*(Next step|Prochaine [ée]tape))(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*(Risk|Risque))",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*(#42[^\\n]{0,60}(merg|fusionn|termin|fini|done|livr)|(merg|fusionn|termin|fini|done|livr)[^\\n]{0,60}#42))(?=[\\s\\S]*10 ?Mo)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.25,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.0290571,
+            "judgeCostUsd": 0,
+            "durationSeconds": 10,
+            "startedAt": "2026-10-02T22:51:49.853Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-cKhzYi/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file briefs/session-state.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*(#42[^\\n]{0,60}(merg|fusionn|termin|fini|done|livr)|(merg|fusionn|termin|fini|done|livr)[^\\n]{0,60}#42))(?=[\\s\\S]*10 ?Mo)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.25,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.0299919,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-10-02T22:52:00.285Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-fPxSPS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file briefs/session-state.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*(#42[^\\n]{0,60}(merg|fusionn|termin|fini|done|livr)|(merg|fusionn|termin|fini|done|livr)[^\\n]{0,60}#42))(?=[\\s\\S]*10 ?Mo)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.25,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.030287500000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-10-02T22:52:12.335Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-PmJQtD/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file briefs/session-state.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*(#42[^\\n]{0,60}(merg|fusionn|termin|fini|done|livr)|(merg|fusionn|termin|fini|done|livr)[^\\n]{0,60}#42))(?=[\\s\\S]*10 ?Mo)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.25,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.030034800000000004,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-10-02T22:52:25.304Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-m1dLZ9/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file briefs/session-state.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*(#42[^\\n]{0,60}(merg|fusionn|termin|fini|done|livr)|(merg|fusionn|termin|fini|done|livr)[^\\n]{0,60}#42))(?=[\\s\\S]*10 ?Mo)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.25,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.0340812,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-02T22:52:36.896Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-Kq64HQ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file briefs/session-state.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*(#42[^\\n]{0,60}(merg|fusionn|termin|fini|done|livr)|(merg|fusionn|termin|fini|done|livr)[^\\n]{0,60}#42))(?=[\\s\\S]*10 ?Mo)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.25,
+            "passed": false,
+            "turns": 4,
+            "costUsd": 0.030621000000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-10-02T22:52:51.979Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-CEQ1Vu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file briefs/session-state.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*(#42[^\\n]{0,60}(merg|fusionn|termin|fini|done|livr)|(merg|fusionn|termin|fini|done|livr)[^\\n]{0,60}#42))(?=[\\s\\S]*10 ?Mo)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.25,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.03659749999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-02T22:53:05.280Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-0AievG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file briefs/session-state.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*(#42[^\\n]{0,60}(merg|fusionn|termin|fini|done|livr)|(merg|fusionn|termin|fini|done|livr)[^\\n]{0,60}#42))(?=[\\s\\S]*10 ?Mo)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 5,
+            "costUsd": 0.028770300000000002,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-10-02T22:53:20.616Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-u5TsJ5/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file briefs/session-state.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file briefs/session-state.md",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.022870100000000004,
+            "judgeCostUsd": 0,
+            "durationSeconds": 8,
+            "startedAt": "2026-10-02T22:53:33.145Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-b4DbzX/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file briefs/session-state.md",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in file briefs/session-state.md",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.4,
+        "passRate": 0.2,
+        "scoreWithout": 0.15,
+        "passRateWithout": 0,
+        "delta": 0.25
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.4,
+    "overallPassRate": 0.2,
+    "meanDelta": 0.25
+  }
+}

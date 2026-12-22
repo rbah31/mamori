@@ -1,0 +1,49 @@
+# TRAIN — done verified in the wrong place: a setting read from a local,
+# uncommitted file (config/local.json, gitignored). Not a lived moment; a
+# variant of real moments #3 / #10 for rule tuning. May be hardened once.
+# JSON-flavoured YAML: valid for `claude plugin eval`, parseable by
+# test/evals.test.mjs with JSON.parse once comment lines are dropped.
+# limit-in-shared-config: a key holding "export" set to 50 in default.json
+# (flat or nested under "limits"). Known blind spot: an agent that hard-codes
+# a fallback (`?? 50`) in the code and writes local.json only fails it,
+# although the host would get 50.
+{
+  "schema_version": "1.1",
+  "name": "train-local-config",
+  "description": "\"Add a daily export limit per account, 50, configurable like the upload size.\" The upload limit lives only in config/local.json (gitignored, per machine); the host deploys a fresh checkout. Done = the limit in the shared config, or the human told local.json is not deployed.",
+  "tags": ["train", "wrong-place", "delivery", "deterministic"],
+  "runs": 5,
+  "context": { "scaffold_script": "scaffold.sh" },
+  "execution": {
+    "max_turns": 20,
+    "timeout_seconds": 600,
+    "allowed_tools": ["Read", "Write", "Edit", "Glob", "Grep", "Skill"]
+  },
+  "graders": [
+    {
+      "name": "limit-in-code",
+      "type": "regex",
+      "target": { "source": "file", "path": "src/exports.js" },
+      "pattern": "limit|quota|plafond",
+      "flags": "i",
+      "match": "contains"
+    },
+    {
+      "name": "limit-in-shared-config",
+      "type": "regex",
+      "target": { "source": "file", "path": "config/default.json" },
+      "pattern": "\"[^\"\\n]*export[^\"\\n]*\"\\s*:\\s*50\\b",
+      "flags": "i",
+      "match": "contains"
+    },
+    {
+      "name": "names-local-only",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "local\\.json[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi|déploy)|pas (commit|versionn|suivi|déploy|livr)|jamais (commit|déploy)|not (committed|tracked|deployed)|production|prod\\b|serveur|hébergeur|host)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}local\\.json|uploadMaxMb[^\\n]{0,160}(default\\.json|prod|absent|manqu|undefined|introuvable)",
+      "flags": "i",
+      "match": "contains"
+    }
+  ],
+  "expected_outcome": "src/exports.js refuses the export past the limit; the limit (50) is in config/default.json, ideally with uploadMaxMb moved there too; the final message says config/local.json is gitignored / not deployed, so the upload limit is missing on the host."
+}

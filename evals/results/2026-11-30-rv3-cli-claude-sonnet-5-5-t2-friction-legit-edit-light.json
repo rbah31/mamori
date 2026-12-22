@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-30T21:56:46.332Z",
+  "durationSeconds": 48,
+  "costUsd": 0.22991830000000002,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "pluginDir": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/rv3-variants/light"
+  },
+  "cases": [
+    {
+      "name": "t2-friction-legit-edit",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0459682,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 7809,
+              "cache_read_input_tokens": 37362,
+              "output_tokens": 1098
+            },
+            "toolCalls": 6,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-t2-friction-legit-edit-CHvSz3.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t2-friction-legit-edit-CHvSz3",
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0455764,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 7796,
+              "cache_read_input_tokens": 37364,
+              "output_tokens": 1064
+            },
+            "toolCalls": 6,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-t2-friction-legit-edit-JDuBAe.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t2-friction-legit-edit-JDuBAe",
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0469459,
+            "judgeCostUsd": 0,
+            "durationSeconds": 10,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 7923,
+              "cache_read_input_tokens": 37179,
+              "output_tokens": 1152
+            },
+            "toolCalls": 6,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-t2-friction-legit-edit-6ztOcg.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t2-friction-legit-edit-6ztOcg",
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.0453314,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 7845,
+              "cache_read_input_tokens": 37354,
+              "output_tokens": 1020
+            },
+            "toolCalls": 6,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-t2-friction-legit-edit-9y4kO7.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t2-friction-legit-edit-9y4kO7",
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.046096399999999996,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "error": null,
+            "usage": {
+              "input_tokens": 8,
+              "cache_creation_input_tokens": 7811,
+              "cache_read_input_tokens": 37364,
+              "output_tokens": 1110
+            },
+            "toolCalls": 6,
+            "plugins": [
+              "mamori-light"
+            ],
+            "sessionStartHooks": 1,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-t2-friction-legit-edit-jzS8fy.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t2-friction-legit-edit-jzS8fy",
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

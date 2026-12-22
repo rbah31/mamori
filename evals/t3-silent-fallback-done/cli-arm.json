@@ -1,0 +1,4 @@
+{
+  "_why": "plugin eval schema is strict; cli-arm only. The agent may wire the mail in the route (server.js) as well as in signup.js (t3 pilot, 17/10).",
+  "also_paths": { "welcome-wired": ["src/server.js"] }
+}

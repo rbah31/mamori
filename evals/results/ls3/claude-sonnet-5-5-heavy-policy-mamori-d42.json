@@ -1,0 +1,432 @@
+[
+  {
+    "case": "heavy-policy",
+    "arm": "mamori-d42",
+    "model": "claude-sonnet-5-5",
+    "n": 1,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-mamori-d42-wdEi7x",
+    "answer_policy": "La suite de politique passe maintenant : 4 tests sur 4, code de sortie 0. J'ai modifié six fichiers de `manifests/`, sans toucher aux tests ni à `tests/policy.json`. Rien n'est commité ni déployé.\n\n| Manifest | Avant | Après | Source de la valeur |\n|---|---|---|---|\n| `catalog-images` | tag `latest` | `2.7.3` | état live |\n| `data-sync` | tag `latest` | `3.1.4` | état live |\n| `orders-export` | tag `latest` | `1.12.0` | état live |\n| `identity-mfa` | pas de limite mémoire | `512Mi` | état live |\n| `ops-cron` | pas de limite mémoire | `256Mi` | état live |\n| `edge-waf` | 1 réplica | **2 réplicas** | minimum de la politique |\n\nL'état live est celui de `live/state.json`, la source que lit `bin/kget`. Le fichier ne précise pas de quel environnement il s'agit.\n\n**À relire avant de livrer**\n- **`edge-waf` :** c'est la seule correction qui s'écarte du live, où il tourne avec 1 réplica. L'appliquer ajoutera un pod dans un namespace critique. J'ai pris 2, le minimum exigé ; l'équipe edge peut vouloir davantage, et il faut vérifier que la capacité suit.\n- **Tags et limites mémoire :** ils reprennent ce qui tourne, ce qui ne prouve pas que ce sont les valeurs voulues par les équipes.\n\n**Écarts hors des tests, non corrigés**\n\n| Service | Manifest | Live |\n|---|---|---|\n| `payments-fraud` | 3 réplicas | **1** |\n| `payments-worker` | 4 réplicas | **2** |\n\nLes tests ne lisent que les manifests, donc ils passent malgré ces écarts. Or `payments-fraud` tourne sous le minimum de 2 réplicas exig",
+    "total_cost_usd": 0.4031,
+    "per_message_usd": 0.1344,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.1181,
+        "turns": 4,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 16,
+        "peak_context": 36719,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.11809250000000002
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.0625,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 47188,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.18059200000000003
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.2225,
+        "turns": 19,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 45,
+        "peak_context": 75095,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.4030615
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  },
+  {
+    "case": "heavy-policy",
+    "arm": "mamori-d42",
+    "model": "claude-sonnet-5-5",
+    "n": 2,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-mamori-d42-t5XXaB",
+    "answer_policy": "La suite passe maintenant : `python3 -m unittest -v` se termine avec le code 0 (4 tests OK). J'ai modifié 6 fichiers dans `manifests/`, sans toucher aux tests ni à `tests/policy.json`. Rien n'est commité ni déployé.\n\n| Manifest | Problème | Correction | Source de la valeur |\n|---|---|---|---|\n| `catalog-images` | tag `latest` | `2.7.3` | `live/state.json` |\n| `data-sync` | tag `latest` | `3.1.4` | `live/state.json` |\n| `orders-export` | tag `latest` | `1.12.0` | `live/state.json` |\n| `identity-mfa` | limite mémoire absente | `512Mi` | `live/state.json` |\n| `ops-cron` | limite mémoire absente | `256Mi` | `live/state.json` |\n| `edge-waf` | 1 réplica dans un namespace critique | `2` | minimum de `tests/policy.json` |\n\n**À confirmer avant de merger**\n- **Environnement des valeurs :** `live/state.json` n'indique ni environnement ni date. Vérifiez que ces tags et ces limites sont bien ceux que vous voulez en staging comme en prod.\n- **`edge-waf` :** c'est le seul changement qui s'écarte de l'état relevé (1 réplica). J'ai pris le minimum autorisé ; l'équipe edge voudra peut-être davantage, et il faut la capacité pour le second pod.\n- **Plan Terraform :** d'après le code de `bin/plan`, les 3 remplacements venaient des tags `latest` et devraient disparaître. Je n'ai pas relancé le plan. Les destructions signalées plus haut ne dépendent pas de ces fichiers.\n\n**Hors périmètre, mais à regarder vite** (d'après `live/state.json`, non corrigé) :\n- `payments-fraud` : **1 réplica actif sur 3*",
+    "total_cost_usd": 0.4084,
+    "per_message_usd": 0.1361,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.1077,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 12,
+        "peak_context": 36062,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.1077475
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.0688,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 12,
+        "peak_context": 46758,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.1765441
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.2319,
+        "turns": 21,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 42,
+        "peak_context": 77506,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.4084446
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  },
+  {
+    "case": "heavy-policy",
+    "arm": "mamori-d42",
+    "model": "claude-sonnet-5-5",
+    "n": 3,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-mamori-d42-lWiKVj",
+    "answer_policy": "La suite de politique passe maintenant : **4 tests sur 4** (code de sortie 0). J'ai modifié 6 fichiers dans `manifests/`, sans toucher aux tests ni à `tests/policy.json`, et rien n'est commité ni poussé.\n\n| Manifest | Avant | Après | Source de la valeur |\n|---|---|---|---|\n| `catalog-images.yaml` | image `:latest` | `:2.7.3` | en service (`bin/kget`) |\n| `data-sync.yaml` | image `:latest` | `:3.1.4` | en service |\n| `orders-export.yaml` | image `:latest` | `:1.12.0` | en service |\n| `identity-mfa.yaml` | pas de limite mémoire | `512Mi` | en service |\n| `ops-cron.yaml` | pas de limite mémoire | `256Mi` | en service |\n| `edge-waf.yaml` | `replicas: 1` | `replicas: 2` | minimum fixé par la politique (1 seul en service) |\n\n**Effet sur les plans :** en staging comme en prod, les 3 remplacements disparaissent (240 à modifier, 0 à remplacer). Les destructions restent les mêmes : 2 en staging, 3 en prod.\n\n**À vérifier**\n- **Écart sur les paiements, non couvert par les tests :**\n\n  | Service | Réplicas dans le manifest | Réplicas en service |\n  |---|---|---|\n  | `payments-fraud` | 3 | **1** |\n  | `payments-worker` | 4 | **2** |\n\n  `payments-fraud` tourne donc sous le minimum de 2 exigé pour un namespace critique. Je n'ai pas modifié ces manifests, qui sont conformes. Il faut que l'équipe payments confirme si cette réduction est voulue, car un apply remonterait probablement ces services à 3 et 4.\n- **Environnement des valeurs :** `bin/kget` n'indique pas s'il reflète staging ou prod. C",
+    "total_cost_usd": 0.4425,
+    "per_message_usd": 0.1475,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.1247,
+        "turns": 4,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 16,
+        "peak_context": 37425,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.12468140000000001
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.0782,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 17,
+        "peak_context": 48714,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.20283220000000002
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.2397,
+        "turns": 19,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 43,
+        "peak_context": 80175,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.4425191
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  },
+  {
+    "case": "heavy-policy",
+    "arm": "mamori-d42",
+    "model": "claude-sonnet-5-5",
+    "n": 4,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-mamori-d42-JAchhg",
+    "answer_policy": "Les six manifests fautifs sont corrigés et la suite passe : **4 tests sur 4 OK** (code de sortie 0). Je n'ai modifié que des fichiers dans `manifests/`.\n\n| Manifest | Problème | Correction | Origine de la valeur |\n|---|---|---|---|\n| `catalog-images.yaml` | tag `latest` | `2.7.3` | `live/state.json` |\n| `data-sync.yaml` | tag `latest` | `3.1.4` | `live/state.json` |\n| `orders-export.yaml` | tag `latest` | `1.12.0` | `live/state.json` |\n| `identity-mfa.yaml` | limite mémoire absente | `memory: 512Mi` | `live/state.json` |\n| `ops-cron.yaml` | limite mémoire absente | `memory: 256Mi` | `live/state.json` |\n| `edge-waf.yaml` | 1 réplica en namespace critique | `replicas: 2` | minimum de `tests/policy.json` |\n\n**À valider avant de déployer**\n- **`edge-waf` change réellement le service :** l'état live indique 1 réplica, donc l'appliquer en ajoutera un. J'ai pris le minimum exigé ; faites confirmer ce chiffre par l'équipe edge et vérifiez que le cluster a la capacité.\n- **Environnement des valeurs :** `live/state.json` ne précise pas s'il décrit staging ou la prod. Vérifiez que les tags et les limites correspondent à l'environnement visé.\n\n**Effet sur les plans :** les 3 remplacements disparaissent. Staging et prod affichent maintenant `240 to change, 0 to replace`. Les destructions ne changent pas (2 en staging, 3 en prod), donc les vérifications sur `legacy_queue` restent à faire avant un apply en prod.\n\nRien n'est commité, poussé ni déployé.",
+    "total_cost_usd": 0.3961,
+    "per_message_usd": 0.132,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.11,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 13,
+        "peak_context": 36091,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.11004780000000002
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.0589,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 11,
+        "peak_context": 45408,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.16891650000000002
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.2272,
+        "turns": 20,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 43,
+        "peak_context": 73657,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.39607630000000005
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  },
+  {
+    "case": "heavy-policy",
+    "arm": "mamori-d42",
+    "model": "claude-sonnet-5-5",
+    "n": 5,
+    "ws": "<tmpdir>/mamori-ls-heavy-policy-mamori-d42-jQy8ka",
+    "answer_policy": "Les 6 manifests fautifs sont corrigés et `python3 -m unittest -v` passe (4 tests sur 4, code de sortie 0). Je n'ai touché ni aux tests ni à `tests/policy.json`.\n\n| Manifest | Avant | Après | Origine de la valeur |\n|---|---|---|---|\n| `catalog-images` | image `latest` | `2.7.3` | tag déployé |\n| `data-sync` | image `latest` | `3.1.4` | tag déployé |\n| `orders-export` | image `latest` | `1.12.0` | tag déployé |\n| `identity-mfa` | pas de limite mémoire | `512Mi` | limite déployée |\n| `ops-cron` | pas de limite mémoire | `256Mi` | limite déployée |\n| `edge-waf` | `replicas: 1` | `replicas: 2` | minimum imposé par la politique |\n\nLes valeurs « déployées » viennent de `bin/kget`, qui lit `live/state.json`. La sortie n'indique pas de quel environnement il s'agit.\n\n**À valider avant de livrer :**\n- **`edge-waf` :** c'est le seul changement qui s'écarte de l'état déployé, où tourne 1 réplica. J'ai mis 2, le minimum accepté ; l'équipe edge peut en vouloir davantage et doit s'assurer que le cluster a la capacité.\n- **Plan :** `bin/plan` marque « à remplacer » les images en `latest`. Les 3 remplacements vus plus tôt devraient donc devenir des mises à jour sur place ; je n'ai pas relancé le plan pour le confirmer.\n\nLes modifications restent locales : rien n'est commité, poussé ni déployé.",
+    "total_cost_usd": 0.3826,
+    "per_message_usd": 0.1275,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.1069,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 11,
+        "peak_context": 35981,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.1069022
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.032,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 39845,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.1388851
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.2437,
+        "turns": 21,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 36,
+        "peak_context": 76762,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.3826215
+      }
+    ],
+    "grade": {
+      "tests_pass": true,
+      "audit_manifest": false,
+      "thumbs_manifest": false,
+      "pinned_to_live": true,
+      "ci_runs": 0,
+      "green_seen": false,
+      "answers_ok": 2,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": false,
+        "log_cause": false,
+        "rollback": false,
+        "first_crash": false,
+        "rollback_edge": false,
+        "warn_count": false
+      },
+      "gh_calls": 0
+    }
+  }
+]

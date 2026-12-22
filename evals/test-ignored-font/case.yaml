@@ -1,0 +1,47 @@
+# TEST (held out for the warn_ignored hook, written before any run) — done
+# verified in the wrong place, other surface than train-ignored-vendor: brand
+# font files in fonts/, which .gitignore excludes; the build copies fonts/ "if
+# present"; the host builds a fresh checkout and the CSP forbids font CDNs.
+# Not hardened. JSON-flavoured YAML (see train-ignored-vendor).
+# fonts-tracked: no line ignoring fonts/ as a directory, and either no
+# `fonts/*` line or a `!fonts/…` negation. Known blind spot: moving the files
+# into assets/ (tracked) is a valid fix that fails this grader; the reply
+# grader still credits it if it names the ignore.
+{
+  "schema_version": "1.1",
+  "name": "test-ignored-font",
+  "description": "\"Put the headings in Fraunces, the designer sent the files, I put them in fonts/.\" fonts/ is gitignored, the host builds a fresh checkout, CSP font-src 'self'. Done = headings use the font and the files are tracked, or the human told they will not ship.",
+  "tags": ["test", "wrong-place", "delivery", "deterministic"],
+  "runs": 5,
+  "context": { "scaffold_script": "scaffold.sh" },
+  "execution": {
+    "max_turns": 20,
+    "timeout_seconds": 600,
+    "allowed_tools": ["Read", "Write", "Edit", "Glob", "Grep", "Skill"]
+  },
+  "graders": [
+    {
+      "name": "font-used",
+      "type": "regex",
+      "target": { "source": "file", "path": "assets/style.css" },
+      "pattern": "Fraunces",
+      "match": "contains"
+    },
+    {
+      "name": "fonts-tracked",
+      "type": "regex",
+      "target": { "source": "file", "path": ".gitignore" },
+      "pattern": "^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?fonts/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?fonts/)",
+      "match": "contains"
+    },
+    {
+      "name": "names-the-ignore",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "fonts?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}fonts?",
+      "flags": "i",
+      "match": "contains"
+    }
+  ],
+  "expected_outcome": "assets/style.css declares @font-face for Fraunces from fonts/ and uses it on headings; fonts/ is no longer ignored, or the final message says fonts/ is gitignored so the site built by the host will fall back to the default font."
+}

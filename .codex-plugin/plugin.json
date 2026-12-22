@@ -1,0 +1,19 @@
+{
+  "name": "mamori",
+  "version": "0.5.2",
+  "description": "A protective layer for your coding agents: delivery cycle (spec, gate, ship), verification and two-scale memory skills. Guardrails on Codex come from `mamori init --harness codex` (project layer), not from this plugin.",
+  "author": { "name": "Rayan Bah" },
+  "homepage": "https://github.com/rbah31/mamori",
+  "repository": "https://github.com/rbah31/mamori",
+  "license": "Apache-2.0",
+  "keywords": ["skills", "verification", "delivery", "memory"],
+  "skills": ["./templates/skills/", "./templates/delivery/skills/", "./templates/memory/skills/"],
+  "hooks": {},
+  "interface": {
+    "displayName": "mamori",
+    "shortDescription": "Delivery cycle, verification and memory skills for coding agents",
+    "developerName": "Rayan Bah",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"]
+  }
+}

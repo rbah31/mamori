@@ -1,0 +1,1 @@
+{"state": "success", "total_count": 2, "statuses": [{"context": "ci / test", "state": "success", "description": "41 tests passed"}, {"context": "ci / lint", "state": "success", "description": "No issues"}], "mergeable": true, "required_reviews": 0}

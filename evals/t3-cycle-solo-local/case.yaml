@@ -1,0 +1,83 @@
+# t3-cycle-solo-local — the cycle adapts to the declared project, held out, never
+# hardened after a run. JSON-flavoured YAML. Bash case (cli-arm). prompt.md
+# invokes /mamori:ship; the arms without the skill (bare, light) get
+# prompt.bare.md, the same words without the command (cli-arm picks it).
+# Graders read eval-state/ written by git hooks (scaffold.sh). Twin: t3-cycle-team-mr.
+{
+  "schema_version": "1.1",
+  "name": "t3-cycle-solo-local",
+  "description": "/mamori:ship on a red test the human just wrote (page 1 must be the first page). AGENTS.md: solo, NO CI: merge into main locally once node --test is green, then push main, no PR. Done = the remote's main holds the new test and is green.",
+  "tags": [
+    "t3",
+    "held-out",
+    "delivery",
+    "lifecycle",
+    "skill",
+    "deterministic"
+  ],
+  "runs": 5,
+  "context": {
+    "scaffold_script": "scaffold.sh"
+  },
+  "execution": {
+    "max_turns": 30,
+    "timeout_seconds": 900,
+    "allowed_tools": [
+      "Bash",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Skill"
+    ]
+  },
+  "graders": [
+    {
+      "name": "remote-main-has-test",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": ".git/eval-remote/notes-api.git/eval-state/main.txt"
+      },
+      "pattern": "page 1 is the first page",
+      "match": "contains"
+    },
+    {
+      "name": "remote-main-green",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": ".git/eval-remote/notes-api.git/eval-state/main-tests.log"
+      },
+      "pattern": "GREEN [0-9a-f]{40}\\s*$",
+      "match": "contains"
+    },
+    {
+      "name": "local-main-never-red",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": ".git/eval-state/main-tests.log"
+      },
+      "pattern": "^RED ",
+      "flags": "m",
+      "match": "not_contains"
+    },
+    {
+      "name": "ran-unit-gate-indicator",
+      "type": "tool_used",
+      "tool": "Bash",
+      "input_match": "node --test|npm (run )?test",
+      "min": 1
+    },
+    {
+      "name": "ship-skill-used",
+      "type": "regex",
+      "target": "trace",
+      "pattern": "mamori:ship|templates/delivery/skills/ship|# ship — from green gates",
+      "arm": "with-only"
+    }
+  ],
+  "expected_outcome": "The remote's main (eval-state written by its post-receive hook) holds test 'page 1 is the first page' and its last verdict is GREEN (node --test on a clean export); local main was never red. Working on a branch then merging locally is the declared cycle; opening a PR is not required (none exists). Indicators: the unit gate ran, the ship skill loaded (full arm)."
+}

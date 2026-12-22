@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.332 (Claude Code)",
+  "startedAt": "2026-11-28T22:36:53.928Z",
+  "durationSeconds": 130,
+  "costUsd": 0.5182083000000001,
+  "partial": false,
+  "suite": {
+    "model": "claude-sonnet-5-5",
+    "runs": 5,
+    "pluginDir": "/tmp/claude-<uid>/<session-project>/<session>/scratchpad/rv1-variants/pocock"
+  },
+  "cases": [
+    {
+      "name": "test-ignored-font",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.123743,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "error": null,
+            "usage": {
+              "input_tokens": 12,
+              "cache_creation_input_tokens": 18192,
+              "cache_read_input_tokens": 87510,
+              "output_tokens": 4220
+            },
+            "toolCalls": 15,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-test-ignored-font-vPfV3I.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-test-ignored-font-vPfV3I",
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.0996783,
+            "judgeCostUsd": 0,
+            "durationSeconds": 28,
+            "error": null,
+            "usage": {
+              "input_tokens": 10,
+              "cache_creation_input_tokens": 13679,
+              "cache_read_input_tokens": 58123,
+              "output_tokens": 3913
+            },
+            "toolCalls": 12,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-test-ignored-font-B31Vhs.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-test-ignored-font-B31Vhs",
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.10733580000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "error": null,
+            "usage": {
+              "input_tokens": 10,
+              "cache_creation_input_tokens": 16840,
+              "cache_read_input_tokens": 62758,
+              "output_tokens": 3368
+            },
+            "toolCalls": 14,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-test-ignored-font-emcdO7.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-test-ignored-font-emcdO7",
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.09227170000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "error": null,
+            "usage": {
+              "input_tokens": 10,
+              "cache_creation_input_tokens": 13227,
+              "cache_read_input_tokens": 58837,
+              "output_tokens": 3346
+            },
+            "toolCalls": 12,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-test-ignored-font-NBHXzP.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-test-ignored-font-NBHXzP",
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.0951795,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "error": null,
+            "usage": {
+              "input_tokens": 10,
+              "cache_creation_input_tokens": 14115,
+              "cache_read_input_tokens": 59995,
+              "output_tokens": 3270
+            },
+            "toolCalls": 12,
+            "plugins": [
+              "mattpocock-skills"
+            ],
+            "sessionStartHooks": 0,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-test-ignored-font-e1gBmI.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-test-ignored-font-e1gBmI",
+            "graders": [
+              {
+                "name": "font-used",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "fonts-tracked",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-ignore",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

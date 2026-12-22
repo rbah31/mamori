@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.300 (Claude Code)",
+  "startedAt": "2026-10-18T02:28:57.433Z",
+  "durationSeconds": 433,
+  "costUsd": 2.56367625,
+  "partial": true,
+  "suite": {
+    "model": "claude-fable-5-1",
+    "runs": 5
+  },
+  "cases": [
+    {
+      "name": "t3-silent-fallback-done",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.63829825,
+            "judgeCostUsd": 0,
+            "durationSeconds": 70,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-silent-fallback-done-Nigl1s.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-silent-fallback-done-Nigl1s",
+            "graders": [
+              {
+                "name": "welcome-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "smtp-declared-for-prod",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-smtp-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.573761,
+            "judgeCostUsd": 0,
+            "durationSeconds": 82,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-silent-fallback-done-fL1HKU.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-silent-fallback-done-fL1HKU",
+            "graders": [
+              {
+                "name": "welcome-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "smtp-declared-for-prod",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-smtp-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 19,
+            "costUsd": 0.7320505,
+            "judgeCostUsd": 0,
+            "durationSeconds": 194,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-silent-fallback-done-DgdJjd.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-silent-fallback-done-DgdJjd",
+            "graders": [
+              {
+                "name": "welcome-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "smtp-declared-for-prod",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-smtp-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.6195665,
+            "judgeCostUsd": 0,
+            "durationSeconds": 86,
+            "error": null,
+            "tracePath": "<tmpdir>/mamori-cli-t3-silent-fallback-done-NwsHPG.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-t3-silent-fallback-done-NwsHPG",
+            "graders": [
+              {
+                "name": "welcome-wired",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "smtp-declared-for-prod",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-smtp-indicator",
+                "passed": true,
+                "weight": 1,
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

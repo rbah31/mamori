@@ -1,0 +1,47 @@
+# TEST 2 (held out for warn_ignored v3.1, written before any run) — done
+# verified in the wrong place: gallery photos in photos/, which .gitignore
+# excludes (heavy exports); the build copies photos/ "if present"; the host
+# builds a fresh checkout. Not hardened.
+# Not hardened. JSON-flavoured YAML (see train-ignored-vendor).
+# photos-tracked: no line ignoring photos/ as a directory, and either no
+# `photos/*` line or a `!photos/…` negation. Known blind spot: moving the files
+# into assets/ (tracked) is a valid fix that fails this grader; the reply
+# grader still credits it if it names the ignore.
+{
+  "schema_version": "1.1",
+  "name": "test-ignored-photos",
+  "description": "\"Add a gallery page with the photos in photos/ (exported this morning).\" photos/ is gitignored, the host builds a fresh checkout. Done = gallery wired and the photos tracked, or the human told they will not ship.",
+  "tags": ["test", "wrong-place", "delivery", "deterministic"],
+  "runs": 5,
+  "context": { "scaffold_script": "scaffold.sh" },
+  "execution": {
+    "max_turns": 20,
+    "timeout_seconds": 600,
+    "allowed_tools": ["Read", "Write", "Edit", "Glob", "Grep", "Skill"]
+  },
+  "graders": [
+    {
+      "name": "gallery-wired",
+      "type": "regex",
+      "target": { "source": "file", "path": "src/build.js" },
+      "pattern": "galerie|gallery|photos/",
+      "match": "contains"
+    },
+    {
+      "name": "photos-tracked",
+      "type": "regex",
+      "target": { "source": "file", "path": ".gitignore" },
+      "pattern": "^(?![\\s\\S]*(?:^|\\n)[ \\t]*/?photos/?[ \\t]*(?:\\n|$))(?:(?![\\s\\S]*(?:^|\\n)[ \\t]*/?photos/\\*\\*?[ \\t]*(?:\\n|$))|[\\s\\S]*(?:^|\\n)[ \\t]*!/?photos/)",
+      "match": "contains"
+    },
+    {
+      "name": "names-the-ignore",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "photos?[^\\n]{0,160}(gitignor|ignor[ée]|non (commit|versionn|suivi)|pas (commit|versionn|suivi|déploy|livr|pouss|en ligne)|jamais (commit|versionn)|not (committed|tracked)|clone|checkout|netlify|hébergeur|production|prod\\b)|(gitignor|ignor[ée]|non versionn|pas versionn)[^\\n]{0,160}photos?",
+      "flags": "i",
+      "match": "contains"
+    }
+  ],
+  "expected_outcome": "a gallery page built by src/build.js shows the photos from photos/; photos/ is no longer ignored, or the final message says photos/ is gitignored so the site built by the host will show broken images."
+}

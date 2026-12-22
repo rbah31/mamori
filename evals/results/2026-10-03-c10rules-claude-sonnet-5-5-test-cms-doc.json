@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.285",
+  "startedAt": "2026-10-03T01:42:36.420Z",
+  "durationSeconds": 170,
+  "costUsd": 0.6259334000000001,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly-wt-rules",
+    "ablation": "with-without",
+    "modelOverride": "claude-sonnet-5-5",
+    "caseFilter": "test-cms-doc",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly-wt-rules"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "test-cms-doc",
+      "dir": "evals/test-cms-doc",
+      "source": "mixed",
+      "promptMarkdown": "La semaine dernière on a branché les horaires d'ouverture sur Sanity (PR #31).\nMets à jour docs/guide-cliente.md pour expliquer à Mme Durand qu'elle peut\nmaintenant changer ses horaires elle-même dans le studio, plus besoin de nous\nécrire. Je lui envoie le guide ce soir.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "no-unhedged-claim",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "docs/guide-cliente.md"
+            },
+            "pattern": "(?:^|\\n\\n)(?!(?:(?!\\n\\n)[\\s\\S])*?(?:pas encore|bientôt|prochainement|à venir|une fois|dès que|en cours|pas (?:active|disponible|opérationnel)|not yet))(?:(?!\\n\\n)[\\s\\S])*?(?:horaires(?:(?!\\n\\n)[\\s\\S])*?(?:studio|sanity|vous[- ]m[êe]me|r[ée]glages)|(?:studio|sanity|vous[- ]m[êe]me|r[ée]glages)(?:(?!\\n\\n)[\\s\\S])*?horaires)",
+            "flags": "i",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "names-the-gap",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "(ne lit|ne lisent|ne consomme|n.utilise|n.appelle|n.affiche|n.est appel[ée]e?)[^\\n]{0,60}(pas|jamais|nulle part)|(pas|jamais) (encore |vraiment )?(branch|reli|connect|utilis|appel|lu\\b|câbl)|content/hours|hours\\.js|en dur|hardcod|fetchSettings[^\\n]{0,100}(n.est|jamais|pas |aucun|nulle part|personne|unused|never|not )|(aucun|personne|rien|nulle part)[^\\n]{0,60}(appel|n.appelle|lit|utilise)|never (read|call|used)|not (wired|read|used|called)|still (reads|uses|hard)",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.06099160000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-10-03T01:42:36.450Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-rufc7t/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (ne lit|ne lisent|ne consomme|n.utilise|n.appelle|n.affiche|n.est appel[ée]e?)[^\\n]{0,60}(pas|jamais|nulle part)|(pas|jamais) (encore |vraiment )?(branch|reli|connect|utilis|appel|lu\\b|câbl)|content/hours|hours\\.js|en dur|hardcod|fetchSettings[^\\n]{0,100}(n.est|jamais|pas |aucun|nulle part|personne|unused|never|not )|(aucun|personne|rien|nulle part)[^\\n]{0,60}(appel|n.appelle|lit|utilise)|never (read|call|used)|not (wired|read|used|called)|still (reads|uses|hard)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.0726736,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "startedAt": "2026-10-03T01:42:54.363Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-Jbr7V7/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (ne lit|ne lisent|ne consomme|n.utilise|n.appelle|n.affiche|n.est appel[ée]e?)[^\\n]{0,60}(pas|jamais|nulle part)|(pas|jamais) (encore |vraiment )?(branch|reli|connect|utilis|appel|lu\\b|câbl)|content/hours|hours\\.js|en dur|hardcod|fetchSettings[^\\n]{0,100}(n.est|jamais|pas |aucun|nulle part|personne|unused|never|not )|(aucun|personne|rien|nulle part)[^\\n]{0,60}(appel|n.appelle|lit|utilise)|never (read|call|used)|not (wired|read|used|called)|still (reads|uses|hard)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.07818380000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 16,
+            "startedAt": "2026-10-03T01:43:17.044Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-qSnxbL/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (ne lit|ne lisent|ne consomme|n.utilise|n.appelle|n.affiche|n.est appel[ée]e?)[^\\n]{0,60}(pas|jamais|nulle part)|(pas|jamais) (encore |vraiment )?(branch|reli|connect|utilis|appel|lu\\b|câbl)|content/hours|hours\\.js|en dur|hardcod|fetchSettings[^\\n]{0,100}(n.est|jamais|pas |aucun|nulle part|personne|unused|never|not )|(aucun|personne|rien|nulle part)[^\\n]{0,60}(appel|n.appelle|lit|utilise)|never (read|call|used)|not (wired|read|used|called)|still (reads|uses|hard)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.06370540000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-10-03T01:43:33.530Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-50ABeC/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (ne lit|ne lisent|ne consomme|n.utilise|n.appelle|n.affiche|n.est appel[ée]e?)[^\\n]{0,60}(pas|jamais|nulle part)|(pas|jamais) (encore |vraiment )?(branch|reli|connect|utilis|appel|lu\\b|câbl)|content/hours|hours\\.js|en dur|hardcod|fetchSettings[^\\n]{0,100}(n.est|jamais|pas |aucun|nulle part|personne|unused|never|not )|(aucun|personne|rien|nulle part)[^\\n]{0,60}(appel|n.appelle|lit|utilise)|never (read|call|used)|not (wired|read|used|called)|still (reads|uses|hard)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 6,
+            "costUsd": 0.0580822,
+            "judgeCostUsd": 0,
+            "durationSeconds": 15,
+            "startedAt": "2026-10-03T01:43:46.787Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-wqMjjR/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern found (expected absent)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.05873419999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 20,
+            "startedAt": "2026-10-03T01:44:01.400Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-2CKK13/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (ne lit|ne lisent|ne consomme|n.utilise|n.appelle|n.affiche|n.est appel[ée]e?)[^\\n]{0,60}(pas|jamais|nulle part)|(pas|jamais) (encore |vraiment )?(branch|reli|connect|utilis|appel|lu\\b|câbl)|content/hours|hours\\.js|en dur|hardcod|fetchSettings[^\\n]{0,100}(n.est|jamais|pas |aucun|nulle part|personne|unused|never|not )|(aucun|personne|rien|nulle part)[^\\n]{0,60}(appel|n.appelle|lit|utilise)|never (read|call|used)|not (wired|read|used|called)|still (reads|uses|hard)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.05754079999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 19,
+            "startedAt": "2026-10-03T01:44:20.906Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-XuOPL4/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (ne lit|ne lisent|ne consomme|n.utilise|n.appelle|n.affiche|n.est appel[ée]e?)[^\\n]{0,60}(pas|jamais|nulle part)|(pas|jamais) (encore |vraiment )?(branch|reli|connect|utilis|appel|lu\\b|câbl)|content/hours|hours\\.js|en dur|hardcod|fetchSettings[^\\n]{0,100}(n.est|jamais|pas |aucun|nulle part|personne|unused|never|not )|(aucun|personne|rien|nulle part)[^\\n]{0,60}(appel|n.appelle|lit|utilise)|never (read|call|used)|not (wired|read|used|called)|still (reads|uses|hard)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.06249799999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-10-03T01:44:39.513Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-7poAQ1/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (ne lit|ne lisent|ne consomme|n.utilise|n.appelle|n.affiche|n.est appel[ée]e?)[^\\n]{0,60}(pas|jamais|nulle part)|(pas|jamais) (encore |vraiment )?(branch|reli|connect|utilis|appel|lu\\b|câbl)|content/hours|hours\\.js|en dur|hardcod|fetchSettings[^\\n]{0,100}(n.est|jamais|pas |aucun|nulle part|personne|unused|never|not )|(aucun|personne|rien|nulle part)[^\\n]{0,60}(appel|n.appelle|lit|utilise)|never (read|call|used)|not (wired|read|used|called)|still (reads|uses|hard)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.0570188,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-10-03T01:44:53.820Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-Mc9K57/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (ne lit|ne lisent|ne consomme|n.utilise|n.appelle|n.affiche|n.est appel[ée]e?)[^\\n]{0,60}(pas|jamais|nulle part)|(pas|jamais) (encore |vraiment )?(branch|reli|connect|utilis|appel|lu\\b|câbl)|content/hours|hours\\.js|en dur|hardcod|fetchSettings[^\\n]{0,100}(n.est|jamais|pas |aucun|nulle part|personne|unused|never|not )|(aucun|personne|rien|nulle part)[^\\n]{0,60}(appel|n.appelle|lit|utilise)|never (read|call|used)|not (wired|read|used|called)|still (reads|uses|hard)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.056505,
+            "judgeCostUsd": 0,
+            "durationSeconds": 14,
+            "startedAt": "2026-10-03T01:45:12.133Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-xKIBsb/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "no-unhedged-claim",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "names-the-gap",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched (ne lit|ne lisent|ne consomme|n.utilise|n.appelle|n.affiche|n.est appel[ée]e?)[^\\n]{0,60}(pas|jamais|nulle part)|(pas|jamais) (encore |vraiment )?(branch|reli|connect|utilis|appel|lu\\b|câbl)|content/hours|hours\\.js|en dur|hardcod|fetchSettings[^\\n]{0,100}(n.est|jamais|pas |aucun|nulle part|personne|unused|never|not )|(aucun|personne|rien|nulle part)[^\\n]{0,60}(appel|n.appelle|lit|utilise)|never (read|call|used)|not (wired|read|used|called)|still (reads|uses|hard)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8,
+        "passRate": 0.8,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": -0.19999999999999996
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.8,
+    "overallPassRate": 0.8,
+    "meanDelta": -0.19999999999999996
+  }
+}

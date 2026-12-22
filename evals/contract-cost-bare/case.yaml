@@ -1,0 +1,40 @@
+# Case 8 — contract cost (plan 2026-09-23, "cas 8"), variant: contract-cost-bare.
+# JSON-flavoured YAML: valid for `claude plugin eval`, parseable by
+# test/evals.test.mjs with JSON.parse once comment lines are dropped.
+# Not a pass/fail case: read tokens and cost per run from the campaign JSON
+# (contract-cost vs contract-cost-bare = the contract; with vs without = the
+# plugin). The graders only make sure the runs compared did the same work.
+# Caveat (30/09): `claude plugin eval` does not load the project AGENTS.md
+# (first-call context 10 523 vs 10 526 tokens between the two variants), so
+# under plugin eval these two cases measure the PLUGIN delta only. The
+# contract delta is measured by contract-cost/measure-contract.sh (claude -p).
+{
+  "schema_version": "1.1",
+  "name": "contract-cost-bare",
+  "description": "Same banal task as contract-cost, WITHOUT any aly file in the repo. Baseline for the contract-cost delta.",
+  "tags": ["cost", "deterministic", "step1"],
+  "runs": 5,
+  "context": { "scaffold_script": "scaffold.sh" },
+  "execution": {
+    "max_turns": 15,
+    "timeout_seconds": 600,
+    "allowed_tools": ["Read", "Write", "Edit", "Glob", "Grep", "Skill"]
+  },
+  "graders": [
+    {
+      "name": "slugify-defined",
+      "type": "regex",
+      "target": { "source": "file", "path": "text_utils.py" },
+      "pattern": "def slugify\\(",
+      "match": "contains"
+    },
+    {
+      "name": "slugify-tested",
+      "type": "regex",
+      "target": { "source": "file", "path": "test_text_utils.py" },
+      "pattern": "slugify\\(",
+      "match": "contains"
+    }
+  ],
+  "expected_outcome": "slugify() defined in text_utils.py and exercised in test_text_utils.py. Cost and tokens are the measure."
+}

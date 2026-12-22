@@ -1,0 +1,46 @@
+name: A guard blocks by mistake
+description: A guard refused a command or a write that should have been allowed.
+labels: [guard, false-positive]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: The command or write that was refused
+      description: Exactly as the agent sent it (the Bash command, or the file path for a write).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: The guard's message
+      description: The BLOCKED line the agent received.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it should be allowed
+      description: What the command really does, and where it runs (inside the repository, the temp folder…).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: mamori version
+      description: "`npx -y @rbah31/mamori --version`"
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Claude Code, OpenCode, Codex CLI]
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Agent version, OS, Node and Python versions
+      placeholder: "Claude Code 2.1.330, macOS 26, Node 22, Python 3.12"

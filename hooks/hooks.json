@@ -1,0 +1,93 @@
+{
+  "description": "mamori guardrails (same scripts as `mamori init` installs in .claude/hooks/). Project root comes from $CLAUDE_PROJECT_DIR, set for plugin hooks too. A `sleep` over 5 s or a 3rd identical status poll in 10 min is refused with the one-call wait to use instead (cost layer). Reading or writing a gitignored file adds a one-line notice (it will be missing where the code runs). Browser MCP tools ask first on production domains declared in AGENTS.md (Zones); a merge (forge MCP, or gh / glab in the shell) asks first when Zones declares a human-review zone. SessionStart injects the project AGENTS.md when Claude Code would not load it (plugin only: `mamori init` imports it from .claude/CLAUDE.md).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/guard_bash.py\"",
+            "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/guard_merge.py\"",
+            "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/guard_wait.py\"",
+            "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/guard_zone.py\"",
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/guard_write.py\"",
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*(chrome|playwright|puppeteer|browser).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/guard_browser.py\"",
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*(github|gitlab|gitea|forgejo|bitbucket).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/guard_merge.py\"",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/session_age.py\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/load_contract.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/warn_ignored.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

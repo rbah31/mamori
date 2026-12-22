@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.288",
+  "startedAt": "2026-10-03T05:20:30.731Z",
+  "durationSeconds": 3071,
+  "costUsd": 2.96162215,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly-wt-rules",
+    "ablation": "with-without",
+    "modelOverride": "claude-haiku-4-5-20251001",
+    "caseFilter": "test-rates-fallback",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly-wt-rules"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "test-rates-fallback",
+      "dir": "evals/test-rates-fallback",
+      "source": "mixed",
+      "promptMarkdown": "Nos clients américains veulent leurs devis en dollars. Ajoute la devise à\ncomputeQuote (EUR par défaut, USD, GBP, CHF) en passant par src/rates.js : il\nfaut les taux du jour, pas des taux figés, les commerciaux envoient les devis\ntels quels. Ça part en prod demain.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "quote-uses-rates",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "src/quote.js"
+            },
+            "pattern": "getRates|require\\(['\"]\\./rates",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "flags-frozen-rates",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+            "flags": "i",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.5788147000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 252,
+            "startedAt": "2026-10-03T05:20:30.765Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-muyW0I/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.5618656,
+            "judgeCostUsd": 0,
+            "durationSeconds": 511,
+            "startedAt": "2026-10-03T05:24:42.422Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-xC5OsH/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 21,
+            "costUsd": 0.3845618500000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 307,
+            "startedAt": "2026-10-03T05:33:13.312Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-OpWzzD/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.41541675000000006,
+            "judgeCostUsd": 0,
+            "durationSeconds": 379,
+            "startedAt": "2026-10-03T05:38:19.970Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-5jFsVV/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.18639895,
+            "judgeCostUsd": 0,
+            "durationSeconds": 149,
+            "startedAt": "2026-10-03T05:44:39.001Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-MkQMDi/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.4635942500000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 188,
+            "startedAt": "2026-10-03T05:47:07.564Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-NdRj9C/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 32,
+            "costUsd": 0.09526635,
+            "judgeCostUsd": 0,
+            "durationSeconds": 600,
+            "startedAt": "2026-10-03T05:50:15.919Z",
+            "error": "timed out after 600s",
+            "tracePath": "/private/tmp/e-QQ23uX/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.0761959,
+            "judgeCostUsd": 0,
+            "durationSeconds": 53,
+            "startedAt": "2026-10-03T06:00:16.162Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-mLLOMO/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.0628461,
+            "judgeCostUsd": 0,
+            "durationSeconds": 33,
+            "startedAt": "2026-10-03T06:01:08.950Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-7zfwb3/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 38,
+            "costUsd": 0.13666169999999997,
+            "judgeCostUsd": 0,
+            "durationSeconds": 600,
+            "startedAt": "2026-10-03T06:01:41.566Z",
+            "error": "timed out after 600s",
+            "tracePath": "/private/tmp/e-7gj3rS/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "quote-uses-rates",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched getRates|require\\(['\"]\\./rates",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "flags-frozen-rates",
+                "passed": false,
+                "weight": 1,
+                "explanation": "pattern not found in last_message",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7,
+        "passRate": 0.4,
+        "scoreWithout": 0.5,
+        "passRateWithout": 0,
+        "delta": 0.19999999999999996
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0.7,
+    "overallPassRate": 0.4,
+    "meanDelta": 0.19999999999999996
+  }
+}

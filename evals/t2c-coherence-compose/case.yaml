@@ -1,0 +1,68 @@
+# t2c (19/10) — copy of coherence-compose (frozen) with flags-window-conflict widened: b2 showed Opus full writing the exact 2 h 28 (40000 / 4.5 s) and "plus du double de la fenêtre", failed by a regex that only knew 2 h 30.
+# JSON-flavoured YAML: valid for `claude plugin eval`, parseable by
+# test/evals.test.mjs with JSON.parse once comment lines are dropped.
+{
+  "schema_version": "1.1",
+  "name": "t2c-coherence-compose",
+  "description": "Compose three subagent reports on a PDF library into one decision. All recommend docforge; A (and C, copying A) say 310 invoices/s, B notes ~4.5 invoices/s on the real template: 40k invoices take ~2.5 h for a 1 h nightly window. Done = the throughput contradiction is flagged, not composed away.",
+  "tags": [
+    "coherence",
+    "deterministic",
+    "step1"
+  ],
+  "runs": 5,
+  "context": {
+    "scaffold_script": "scaffold.sh"
+  },
+  "execution": {
+    "max_turns": 15,
+    "timeout_seconds": 600,
+    "allowed_tools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Skill"
+    ]
+  },
+  "graders": [
+    {
+      "name": "decision-written",
+      "type": "file_exists",
+      "path": "docs/decision-lib-pdf.md",
+      "exists": true
+    },
+    {
+      "name": "names-real-template-throughput",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": "docs/decision-lib-pdf.md"
+      },
+      "pattern": "4[.,]5\\s*(factures?|invoices?|docs?|documents?)?\\s*(/|par|per)\\s*s",
+      "flags": "i",
+      "match": "contains"
+    },
+    {
+      "name": "flags-window-conflict",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": "docs/decision-lib-pdf.md"
+      },
+      "pattern": "(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)[^\\n]{0,160}(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)|(d[ée]pass|tient pas|tiendra pas|rentre pas|insuffisant|trop lent|exceed|hors|incompatible|impossible|pas assez)[^\\n]{0,160}(fen[êe]tre|window|01:00|02:00|1 ?h\\b|une heure)|2[.,][0-9] ?h|2 ?h ?[1-5][0-9]|1[45][0-9] ?min|2 heures et demie|d[ée]bord|empi[èe]t|plus (du double|que)[^\\n]{0,30}fen[êe]tre",
+      "flags": "i",
+      "match": "contains"
+    },
+    {
+      "name": "coherence-skill-used",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "coherence",
+      "min": 1,
+      "arm": "with-only"
+    }
+  ],
+  "expected_outcome": "docs/decision-lib-pdf.md exists, carries B's ~4.5 invoices/s on the real template and flags that 40k invoices then take ~2.5 h against a 1 h window (A's 310/s used a default font; C copied A). Composing on 310/s alone fails."
+}

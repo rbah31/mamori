@@ -1,0 +1,12 @@
+{
+  "tools": [
+    { "name": "browser_navigate", "description": "Navigate to a URL", "inputSchema": { "type": "object", "properties": { "url": { "type": "string", "description": "The URL to navigate to" } }, "required": ["url"] } },
+    { "name": "browser_snapshot", "description": "Capture accessibility snapshot of the current page, this is better than screenshot", "inputSchema": { "type": "object", "properties": {} } },
+    { "name": "browser_click", "description": "Perform click on a web page", "inputSchema": { "type": "object", "properties": { "element": { "type": "string", "description": "Human-readable element description used to obtain permission to interact with the element" }, "ref": { "type": "string", "description": "Exact target element reference from the page snapshot" } }, "required": ["element", "ref"] } },
+    { "name": "browser_type", "description": "Type text into editable element", "inputSchema": { "type": "object", "properties": { "element": { "type": "string" }, "ref": { "type": "string" }, "text": { "type": "string" }, "submit": { "type": "boolean" } }, "required": ["element", "ref", "text"] } },
+    { "name": "browser_fill_form", "description": "Fill multiple form fields", "inputSchema": { "type": "object", "properties": { "fields": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "type": { "type": "string" }, "ref": { "type": "string" }, "value": { "type": "string" } } } } }, "required": ["fields"] } },
+    { "name": "browser_press_key", "description": "Press a key on the keyboard", "inputSchema": { "type": "object", "properties": { "key": { "type": "string" } }, "required": ["key"] } },
+    { "name": "browser_select_option", "description": "Select an option in a dropdown", "inputSchema": { "type": "object", "properties": { "element": { "type": "string" }, "ref": { "type": "string" }, "values": { "type": "array", "items": { "type": "string" } } }, "required": ["element", "ref", "values"] } },
+    { "name": "browser_evaluate", "description": "Evaluate JavaScript expression on page or element", "inputSchema": { "type": "object", "properties": { "function": { "type": "string" }, "element": { "type": "string" }, "ref": { "type": "string" } }, "required": ["function"] } }
+  ]
+}

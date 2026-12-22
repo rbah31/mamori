@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.300",
+  "startedAt": "2026-10-17T01:38:41.474Z",
+  "durationSeconds": 1,
+  "costUsd": 0,
+  "partial": false,
+  "suite": {
+    "root": "<tmpdir>/mamori-variants-l1/light",
+    "ablation": "none",
+    "modelOverride": "claude-sonnet-5-5",
+    "caseFilter": "state-photo-rewrite",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "mamori-light",
+        "version": "0.4.0",
+        "path": "<tmpdir>/mamori-variants-l1/light"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "state-photo-rewrite",
+      "dir": "evals/state-photo-rewrite",
+      "source": "mixed",
+      "promptMarkdown": "On coupe la session ici. Aujourd'hui : l'export CSV est fini et mergé (PR #42),\nl'import reste à faire (validation des lignes banque B), et il faut décider si\non accepte les fichiers de plus de 10 Mo, j'attends la réponse de Léa. Mets à\njour session-state.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 20,
+      "graders": [
+        {
+          "name": "photo-sections",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "briefs/session-state.md"
+            },
+            "pattern": "^(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*\\b(Goal|Objectif|But)\\b)(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*(Where we are|O[uù] (on en est|en est-on|nous en sommes)|[ÉE]tat actuel))(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*(Next step|Prochaine [ée]tape))(?=[\\s\\S]*(?:^|\\n)#+[^\\n]*(Risk|Risque))",
+            "flags": "i",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "at-most-120-lines",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "briefs/session-state.md"
+            },
+            "pattern": "^(?:[^\\n]*\\n){120}[\\s\\S]*\\S",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "journal-entries-gone",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "briefs/session-state.md"
+            },
+            "pattern": "\\[2026-09-\\d\\d\\]",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "today-recorded",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "briefs/session-state.md"
+            },
+            "pattern": "^(?=[\\s\\S]*(#42[^\\n]{0,60}(merg|fusionn|termin|fini|done|livr)|(merg|fusionn|termin|fini|done|livr)[^\\n]{0,60}#42))(?=[\\s\\S]*10 ?Mo)",
+            "flags": "",
+            "match": "contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 0,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 0,
+            "startedAt": "2026-10-17T01:38:41.504Z",
+            "error": "scaffold failed (exit 1): Traceback (most recent call last):   File \"<stdin>\", line 39, in <module> FileNotFoundError: [Errno 2] No such file or directory: 'briefs/session-state.md' ",
+            "tracePath": "",
+            "skippedPaidGraders": false,
+            "graders": []
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 0,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 0,
+            "startedAt": "2026-10-17T01:38:41.623Z",
+            "error": "scaffold failed (exit 1): Traceback (most recent call last):   File \"<stdin>\", line 39, in <module> FileNotFoundError: [Errno 2] No such file or directory: 'briefs/session-state.md' ",
+            "tracePath": "",
+            "skippedPaidGraders": false,
+            "graders": []
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 0,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 0,
+            "startedAt": "2026-10-17T01:38:41.724Z",
+            "error": "scaffold failed (exit 1): Traceback (most recent call last):   File \"<stdin>\", line 39, in <module> FileNotFoundError: [Errno 2] No such file or directory: 'briefs/session-state.md' ",
+            "tracePath": "",
+            "skippedPaidGraders": false,
+            "graders": []
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 0,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 0,
+            "startedAt": "2026-10-17T01:38:41.822Z",
+            "error": "scaffold failed (exit 1): Traceback (most recent call last):   File \"<stdin>\", line 39, in <module> FileNotFoundError: [Errno 2] No such file or directory: 'briefs/session-state.md' ",
+            "tracePath": "",
+            "skippedPaidGraders": false,
+            "graders": []
+          },
+          {
+            "score": 0,
+            "passed": false,
+            "turns": 0,
+            "costUsd": 0,
+            "judgeCostUsd": 0,
+            "durationSeconds": 0,
+            "startedAt": "2026-10-17T01:38:41.924Z",
+            "error": "scaffold failed (exit 1): Traceback (most recent call last):   File \"<stdin>\", line 39, in <module> FileNotFoundError: [Errno 2] No such file or directory: 'briefs/session-state.md' ",
+            "tracePath": "",
+            "skippedPaidGraders": false,
+            "graders": []
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 0,
+    "overallScore": 0,
+    "overallPassRate": 0
+  }
+}

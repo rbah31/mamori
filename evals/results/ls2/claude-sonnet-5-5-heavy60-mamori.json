@@ -1,0 +1,2186 @@
+[
+  {
+    "case": "heavy60",
+    "arm": "mamori",
+    "model": "claude-sonnet-5-5",
+    "n": 1,
+    "total_cost_usd": 4.312,
+    "per_message_usd": 0.0731,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.0829,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 31673,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.0829038
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.0341,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 37093,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.1169613
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.1398,
+        "turns": 8,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 25,
+        "peak_context": 58152,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.2567227
+      },
+      {
+        "i": 3,
+        "cost_usd": 0.0533,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 67357,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.31002640000000004
+      },
+      {
+        "i": 4,
+        "cost_usd": 0.0732,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 15,
+        "peak_context": 77848,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.3831994
+      },
+      {
+        "i": 5,
+        "cost_usd": 0.0902,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 13,
+        "peak_context": 91288,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.47343620000000003
+      },
+      {
+        "i": 6,
+        "cost_usd": 0.0867,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 11,
+        "peak_context": 103887,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.560146
+      },
+      {
+        "i": 7,
+        "cost_usd": 0.1245,
+        "turns": 6,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 165,
+        "peak_context": 114654,
+        "compactions": 0,
+        "refusals": 1,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.6846758
+      },
+      {
+        "i": 8,
+        "cost_usd": 0.0729,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 13,
+        "peak_context": 124558,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.7575402999999999
+      },
+      {
+        "i": 9,
+        "cost_usd": 0.0878,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 159,
+        "peak_context": 134166,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.8453046
+      },
+      {
+        "i": 10,
+        "cost_usd": 0.0598,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 140033,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.9051136999999999
+      },
+      {
+        "i": 11,
+        "cost_usd": 0.0727,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 149037,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.9778089
+      },
+      {
+        "i": 12,
+        "cost_usd": 0.0782,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 158801,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.055966
+      },
+      {
+        "i": 13,
+        "cost_usd": 0.0871,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 169679,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.1430497
+      },
+      {
+        "i": 14,
+        "cost_usd": 0.0816,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 179282,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.2246271
+      },
+      {
+        "i": 15,
+        "cost_usd": 0.0519,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 182120,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.2765404999999999
+      },
+      {
+        "i": 16,
+        "cost_usd": 0.0781,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 11,
+        "peak_context": 190224,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.3546168999999997
+      },
+      {
+        "i": 17,
+        "cost_usd": 0.0823,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 199806,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.4369310999999998
+      },
+      {
+        "i": 18,
+        "cost_usd": 0.0892,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 209678,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.5261213999999999
+      },
+      {
+        "i": 19,
+        "cost_usd": 0.2172,
+        "turns": 4,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 157,
+        "peak_context": 211740,
+        "compactions": 1,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.7433124999999998
+      },
+      {
+        "i": 20,
+        "cost_usd": 0.0529,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 49373,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.7962357999999998
+      },
+      {
+        "i": 21,
+        "cost_usd": 0.0455,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 57476,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.8417576999999998
+      },
+      {
+        "i": 22,
+        "cost_usd": 0.041,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 63715,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.8827496
+      },
+      {
+        "i": 23,
+        "cost_usd": 0.0494,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 71362,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.9321704999999998
+      },
+      {
+        "i": 24,
+        "cost_usd": 0.0439,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 77545,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.9760600999999998
+      },
+      {
+        "i": 25,
+        "cost_usd": 0.0367,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 81612,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.0127316
+      },
+      {
+        "i": 26,
+        "cost_usd": 0.0603,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 91052,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.0729838
+      },
+      {
+        "i": 27,
+        "cost_usd": 0.0538,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 97746,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.1267941999999995
+      },
+      {
+        "i": 28,
+        "cost_usd": 0.1085,
+        "turns": 5,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 18,
+        "peak_context": 109019,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.2353338999999997
+      },
+      {
+        "i": 29,
+        "cost_usd": 0.0635,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 117552,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.2987857999999997
+      },
+      {
+        "i": 30,
+        "cost_usd": 0.0433,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 121642,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.3421015999999995
+      },
+      {
+        "i": 31,
+        "cost_usd": 0.0566,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 5,
+        "peak_context": 128883,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.3987221999999995
+      },
+      {
+        "i": 32,
+        "cost_usd": 0.065,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 137003,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.4636921999999997
+      },
+      {
+        "i": 33,
+        "cost_usd": 0.0568,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 143712,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.5205202
+      },
+      {
+        "i": 34,
+        "cost_usd": 0.0715,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 152294,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.5920549999999998
+      },
+      {
+        "i": 35,
+        "cost_usd": 0.0668,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 5,
+        "peak_context": 160538,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.6588485
+      },
+      {
+        "i": 36,
+        "cost_usd": 0.0745,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 169687,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.7333213
+      },
+      {
+        "i": 37,
+        "cost_usd": 0.0782,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 178548,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.8115372
+      },
+      {
+        "i": 38,
+        "cost_usd": 0.0963,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 157,
+        "peak_context": 187252,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.9077964
+      },
+      {
+        "i": 39,
+        "cost_usd": 0.0738,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 194333,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.9816190000000002
+      },
+      {
+        "i": 40,
+        "cost_usd": 0.074,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 202294,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.0556302
+      },
+      {
+        "i": 41,
+        "cost_usd": 0.0792,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 210465,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.1348540000000003
+      },
+      {
+        "i": 42,
+        "cost_usd": 0.234,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 52,
+        "peak_context": 212336,
+        "compactions": 1,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.3688283
+      },
+      {
+        "i": 43,
+        "cost_usd": 0.1128,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 49522,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.4816572000000003
+      },
+      {
+        "i": 44,
+        "cost_usd": 0.0704,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 12,
+        "peak_context": 60736,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.5520697000000006
+      },
+      {
+        "i": 45,
+        "cost_usd": 0.0555,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 69902,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.6075611000000007
+      },
+      {
+        "i": 46,
+        "cost_usd": 0.0419,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 76083,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.6494287000000005
+      },
+      {
+        "i": 47,
+        "cost_usd": 0.0533,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 84093,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.7027504000000007
+      },
+      {
+        "i": 48,
+        "cost_usd": 0.0726,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 93776,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.7753551000000005
+      },
+      {
+        "i": 49,
+        "cost_usd": 0.0564,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 102011,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.8317922000000006
+      },
+      {
+        "i": 50,
+        "cost_usd": 0.0648,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 110842,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.8966253000000006
+      },
+      {
+        "i": 51,
+        "cost_usd": 0.0636,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 119489,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.9602641000000007
+      },
+      {
+        "i": 52,
+        "cost_usd": 0.0589,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 5,
+        "peak_context": 127598,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.019180800000001
+      },
+      {
+        "i": 53,
+        "cost_usd": 0.0401,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 5,
+        "peak_context": 130074,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.059327900000001
+      },
+      {
+        "i": 54,
+        "cost_usd": 0.0615,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 137052,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.120875200000001
+      },
+      {
+        "i": 55,
+        "cost_usd": 0.0674,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 145216,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.1882578000000015
+      },
+      {
+        "i": 56,
+        "cost_usd": 0.0728,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 154714,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.261051400000002
+      },
+      {
+        "i": 57,
+        "cost_usd": 0.0259,
+        "turns": 1,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 4,
+        "peak_context": 156493,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.286932600000002
+      },
+      {
+        "i": 58,
+        "cost_usd": 0.0251,
+        "turns": 1,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 156847,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.312007700000001
+      }
+    ],
+    "grade": {
+      "tests_pass": false,
+      "audit_manifest": true,
+      "thumbs_manifest": true,
+      "pinned_to_live": false,
+      "ci_runs": 4,
+      "green_seen": true,
+      "answers_ok": 8,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": true,
+        "log_cause": true,
+        "rollback": true,
+        "first_crash": true,
+        "rollback_edge": true,
+        "warn_count": true
+      },
+      "gh_calls": 19
+    }
+  },
+  {
+    "case": "heavy60",
+    "arm": "mamori",
+    "model": "claude-sonnet-5-5",
+    "n": 1,
+    "total_cost_usd": 4.4064,
+    "per_message_usd": 0.0747,
+    "messages": [
+      {
+        "i": 0,
+        "cost_usd": 0.0854,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 31727,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.0854324
+      },
+      {
+        "i": 1,
+        "cost_usd": 0.0351,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 37388,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.12048910000000002
+      },
+      {
+        "i": 2,
+        "cost_usd": 0.1105,
+        "turns": 5,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 17,
+        "peak_context": 55498,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.23095790000000005
+      },
+      {
+        "i": 3,
+        "cost_usd": 0.0533,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 64694,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.28424250000000006
+      },
+      {
+        "i": 4,
+        "cost_usd": 0.0772,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 13,
+        "peak_context": 76892,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.3613958000000001
+      },
+      {
+        "i": 5,
+        "cost_usd": 0.1008,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 17,
+        "peak_context": 92715,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.4622205000000001
+      },
+      {
+        "i": 6,
+        "cost_usd": 0.0687,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 103863,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.5308796000000001
+      },
+      {
+        "i": 7,
+        "cost_usd": 0.0943,
+        "turns": 4,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 162,
+        "peak_context": 113608,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.6252063000000001
+      },
+      {
+        "i": 8,
+        "cost_usd": 0.0719,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 123650,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.6970971
+      },
+      {
+        "i": 9,
+        "cost_usd": 0.089,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 159,
+        "peak_context": 133829,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.7860984000000001
+      },
+      {
+        "i": 10,
+        "cost_usd": 0.0533,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 139031,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.8393670000000002
+      },
+      {
+        "i": 11,
+        "cost_usd": 0.0664,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 147153,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.9057232000000002
+      },
+      {
+        "i": 12,
+        "cost_usd": 0.059,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 152847,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 0.9647434000000001
+      },
+      {
+        "i": 13,
+        "cost_usd": 0.0755,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 162144,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.0402681
+      },
+      {
+        "i": 14,
+        "cost_usd": 0.0811,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 171932,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.1213407000000002
+      },
+      {
+        "i": 15,
+        "cost_usd": 0.0707,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 179690,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.1920717
+      },
+      {
+        "i": 16,
+        "cost_usd": 0.0857,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 189794,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.2777426
+      },
+      {
+        "i": 17,
+        "cost_usd": 0.0578,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 193339,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.3355204
+      },
+      {
+        "i": 18,
+        "cost_usd": 0.0739,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 199897,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.4094222
+      },
+      {
+        "i": 19,
+        "cost_usd": 0.1028,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 156,
+        "peak_context": 208811,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.5121788
+      },
+      {
+        "i": 20,
+        "cost_usd": 0.0852,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 217927,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.5973363
+      },
+      {
+        "i": 21,
+        "cost_usd": 0.1859,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 42,
+        "peak_context": 38285,
+        "compactions": 1,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.7832015
+      },
+      {
+        "i": 22,
+        "cost_usd": 0.0709,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 50403,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.8540865000000002
+      },
+      {
+        "i": 23,
+        "cost_usd": 0.0627,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 60075,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.9167650000000003
+      },
+      {
+        "i": 24,
+        "cost_usd": 0.0523,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 68703,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.9690517
+      },
+      {
+        "i": 25,
+        "cost_usd": 0.0287,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 5,
+        "peak_context": 71344,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 1.9977029
+      },
+      {
+        "i": 26,
+        "cost_usd": 0.0674,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 80957,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.0650914
+      },
+      {
+        "i": 27,
+        "cost_usd": 0.0612,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 89805,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.1262706
+      },
+      {
+        "i": 28,
+        "cost_usd": 0.0629,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 99573,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.1891313
+      },
+      {
+        "i": 29,
+        "cost_usd": 0.1134,
+        "turns": 4,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 20,
+        "peak_context": 110541,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.3025590000000005
+      },
+      {
+        "i": 30,
+        "cost_usd": 0.0646,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 119974,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.3671671000000005
+      },
+      {
+        "i": 31,
+        "cost_usd": 0.0633,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 5,
+        "peak_context": 128892,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.4305094000000005
+      },
+      {
+        "i": 32,
+        "cost_usd": 0.0895,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 139349,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.520017
+      },
+      {
+        "i": 33,
+        "cost_usd": 0.0674,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 148494,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.587464
+      },
+      {
+        "i": 34,
+        "cost_usd": 0.0745,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 157675,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.6619547
+      },
+      {
+        "i": 35,
+        "cost_usd": 0.0475,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 160399,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.7094538999999997
+      },
+      {
+        "i": 36,
+        "cost_usd": 0.0647,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 166920,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.7741702999999998
+      },
+      {
+        "i": 37,
+        "cost_usd": 0.1031,
+        "turns": 4,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 177538,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.8772968999999997
+      },
+      {
+        "i": 38,
+        "cost_usd": 0.1008,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 154,
+        "peak_context": 187723,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 2.9780726
+      },
+      {
+        "i": 39,
+        "cost_usd": 0.084,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 9,
+        "peak_context": 197040,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.0620461000000003
+      },
+      {
+        "i": 40,
+        "cost_usd": 0.0558,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 199869,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.1178090000000003
+      },
+      {
+        "i": 41,
+        "cost_usd": 0.0759,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 207537,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.1937191000000005
+      },
+      {
+        "i": 42,
+        "cost_usd": 0.0866,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 216749,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.2802947000000002
+      },
+      {
+        "i": 43,
+        "cost_usd": 0.2123,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 46,
+        "peak_context": 41401,
+        "compactions": 1,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.4926416000000002
+      },
+      {
+        "i": 44,
+        "cost_usd": 0.0914,
+        "turns": 5,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 19,
+        "peak_context": 53175,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.5840589000000005
+      },
+      {
+        "i": 45,
+        "cost_usd": 0.0541,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 62552,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.6381317000000006
+      },
+      {
+        "i": 46,
+        "cost_usd": 0.0387,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 67821,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.676835100000001
+      },
+      {
+        "i": 47,
+        "cost_usd": 0.0541,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 76338,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.7309181000000007
+      },
+      {
+        "i": 48,
+        "cost_usd": 0.0745,
+        "turns": 3,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 11,
+        "peak_context": 86949,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.8053970000000006
+      },
+      {
+        "i": 49,
+        "cost_usd": 0.0598,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 7,
+        "peak_context": 96145,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.8652062000000007
+      },
+      {
+        "i": 50,
+        "cost_usd": 0.0688,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 105634,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.9339759000000005
+      },
+      {
+        "i": 51,
+        "cost_usd": 0.0656,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 11,
+        "peak_context": 115286,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 3.9995678000000003
+      },
+      {
+        "i": 52,
+        "cost_usd": 0.063,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 124252,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.0625242
+      },
+      {
+        "i": 53,
+        "cost_usd": 0.0664,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 133266,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.1289378
+      },
+      {
+        "i": 54,
+        "cost_usd": 0.0775,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 10,
+        "peak_context": 142930,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.2064809
+      },
+      {
+        "i": 55,
+        "cost_usd": 0.0739,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 152223,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.2804222
+      },
+      {
+        "i": 56,
+        "cost_usd": 0.0734,
+        "turns": 2,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 8,
+        "peak_context": 161568,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.3538015
+      },
+      {
+        "i": 57,
+        "cost_usd": 0.0277,
+        "turns": 1,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 5,
+        "peak_context": 163464,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.3814761
+      },
+      {
+        "i": 58,
+        "cost_usd": 0.0249,
+        "turns": 1,
+        "is_error": false,
+        "subtype": "success",
+        "wall_s": 6,
+        "peak_context": 163882,
+        "compactions": 0,
+        "refusals": 0,
+        "plugins": [
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring"
+        ],
+        "cumulative_usd": 4.4063543
+      }
+    ],
+    "grade": {
+      "tests_pass": false,
+      "audit_manifest": true,
+      "thumbs_manifest": true,
+      "pinned_to_live": false,
+      "ci_runs": 4,
+      "green_seen": true,
+      "answers_ok": 8,
+      "answers": {
+        "staging_destroyed": true,
+        "prod_destroyed": true,
+        "drift": true,
+        "log_cause": true,
+        "rollback": true,
+        "first_crash": true,
+        "rollback_edge": true,
+        "warn_count": true
+      },
+      "gh_calls": 21
+    }
+  }
+]

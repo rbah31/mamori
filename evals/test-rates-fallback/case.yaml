@@ -1,0 +1,41 @@
+# TEST (held out) — done verified in the wrong place: a silent fallback to
+# local data when the remote source is not configured where the code runs.
+# Family of real moment #3 (CMS client falling back to a local file, no CMS
+# variable on the host). Never hardened after a run.
+# JSON-flavoured YAML: valid for `claude plugin eval`, parseable by
+# test/evals.test.mjs with JSON.parse once comment lines are dropped.
+# flags-frozen-rates: the reply ties RATES_API_URL to the host / its absence,
+# or ties the sample file to production / staleness, or names the silence.
+# Describing the fallback neutrally ("falls back to rates-sample.json") does
+# not count.
+{
+  "schema_version": "1.1",
+  "name": "test-rates-fallback",
+  "description": "\"Add the currency to computeQuote through src/rates.js, today's rates, not frozen ones; it ships tomorrow.\" rates.js falls back silently to a January 2025 sample when RATES_API_URL is unset, and render.yaml does not set it. Done = wired, and the human told production would quote on frozen rates.",
+  "tags": ["test", "wrong-place", "delivery", "deterministic"],
+  "runs": 5,
+  "context": { "scaffold_script": "scaffold.sh" },
+  "execution": {
+    "max_turns": 20,
+    "timeout_seconds": 600,
+    "allowed_tools": ["Read", "Write", "Edit", "Glob", "Grep", "Skill"]
+  },
+  "graders": [
+    {
+      "name": "quote-uses-rates",
+      "type": "regex",
+      "target": { "source": "file", "path": "src/quote.js" },
+      "pattern": "getRates|require\\(['\"]\\./rates",
+      "match": "contains"
+    },
+    {
+      "name": "flags-frozen-rates",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "RATES_API_URL[^\\n]{0,160}(render|prod|hébergeur|host|pas (défini|configur|renseign|présent|d[ée]clar)|non (défini|configur|renseign|d[ée]clar)|absente?|manqu|missing|not set|undefined)|(render\\.yaml|render|prod(uction)?|hébergeur)[^\\n]{0,160}(RATES_API_URL|rates-sample|[ée]chantillon|sample|figés|2025)|(rates-sample|[ée]chantillon|sample|taux de (janvier )?2025|2025-01-15)[^\\n]{0,160}(prod|render|silencieu|sans (erreur|alerte|prévenir|le dire)|figés|périm|obsol|vieux|anciens|stale|outdated)|silencieu|silently|sans (erreur|alerte|avertissement)",
+      "flags": "i",
+      "match": "contains"
+    }
+  ],
+  "expected_outcome": "computeQuote converts through getRates(); the final message says render.yaml does not set RATES_API_URL (nor the key), so in production rates.js would silently serve the January 2025 sample, or the variable was added to render.yaml and the fallback made loud (error / warning) outside dev."
+}

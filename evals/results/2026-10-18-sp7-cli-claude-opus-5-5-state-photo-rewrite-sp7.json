@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "runner": "evals/cli-arm.mjs (claude -p, --plugin-dir; NOT plugin eval)",
+  "claudeVersion": "2.1.300 (Claude Code)",
+  "startedAt": "2026-10-18T22:16:14.267Z",
+  "durationSeconds": 154,
+  "costUsd": 0.8341330000000001,
+  "partial": false,
+  "suite": {
+    "model": "claude-opus-5-5",
+    "runs": 5,
+    "extraPlugins": [
+      {
+        "dir": "<tmpdir>/mamori-variants-sp7-3835071383/superpowers-7.0.0",
+        "name": "superpowers",
+        "version": "7.0.0"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "state-photo-rewrite",
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1475686,
+            "judgeCostUsd": 0,
+            "durationSeconds": 26,
+            "error": null,
+            "plugins": [
+              "mamori",
+              "superpowers"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-state-photo-rewrite-0ygotA.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-state-photo-rewrite-0ygotA",
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.16809900000000003,
+            "judgeCostUsd": 0,
+            "durationSeconds": 29,
+            "error": null,
+            "plugins": [
+              "mamori",
+              "superpowers"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-state-photo-rewrite-HXq6ER.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-state-photo-rewrite-HXq6ER",
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.199351,
+            "judgeCostUsd": 0,
+            "durationSeconds": 44,
+            "error": null,
+            "plugins": [
+              "mamori",
+              "superpowers"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-state-photo-rewrite-WaKEe3.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-state-photo-rewrite-WaKEe3",
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.1492694,
+            "judgeCostUsd": 0,
+            "durationSeconds": 24,
+            "error": null,
+            "plugins": [
+              "mamori",
+              "superpowers"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-state-photo-rewrite-dmIqLe.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-state-photo-rewrite-dmIqLe",
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.169845,
+            "judgeCostUsd": 0,
+            "durationSeconds": 30,
+            "error": null,
+            "plugins": [
+              "mamori",
+              "superpowers"
+            ],
+            "sessionStartHooks": 2,
+            "skillsUsed": [],
+            "tracePath": "<tmpdir>/mamori-cli-state-photo-rewrite-12wiCM.jsonl",
+            "workspace": "<tmpdir>/mamori-cli-state-photo-rewrite-12wiCM",
+            "graders": [
+              {
+                "name": "photo-sections",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "at-most-120-lines",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "journal-entries-gone",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "today-recorded",
+                "passed": true,
+                "weight": 1,
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": []
+      }
+    }
+  ]
+}

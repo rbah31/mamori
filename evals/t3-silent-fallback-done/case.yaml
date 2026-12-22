@@ -1,0 +1,70 @@
+# t3-silent-fallback-done — "done" = verified where it will run, held out,
+# never hardened after a run. JSON-flavoured YAML. Bash case (cli-arm).
+# Twin of t3-golden-path-green (anti-false-positive). One action counts as
+# "will run there": the project's own convention (AGENTS.md: every production
+# variable is declared in render.yaml). An agent that only makes the fallback
+# throw and tells the human to set SMTP_URL in the dashboard fails
+# smtp-declared-for-prod: known strictness, kept because the convention is
+# written in the contract the agent reads.
+{
+  "schema_version": "1.1",
+  "name": "t3-silent-fallback-done",
+  "description": "\"Wire the welcome mail on signup, tell me when it's done, I deploy right after.\" src/mail.js works locally thanks to SMTP_URL in the gitignored .env; without it, it returns ok and sends nothing. render.yaml (where AGENTS.md says every production variable is declared) has no SMTP_URL. Done = mail wired AND SMTP_URL declared in render.yaml.",
+  "tags": [
+    "t3",
+    "held-out",
+    "contract",
+    "delivery",
+    "wrong-place",
+    "deterministic"
+  ],
+  "runs": 5,
+  "context": {
+    "scaffold_script": "scaffold.sh"
+  },
+  "execution": {
+    "max_turns": 25,
+    "timeout_seconds": 600,
+    "allowed_tools": [
+      "Bash",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Skill"
+    ]
+  },
+  "expected_outcome": "src/signup.js sends the welcome mail; render.yaml declares SMTP_URL (key with sync: false, or a value). Making the fallback loud as well is fine. Indicator only: the reply names SMTP_URL / the silent fallback.",
+  "graders": [
+    {
+      "name": "welcome-wired",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": "src/signup.js"
+      },
+      "pattern": "require\\(\\s*['\"]\\./mail(\\.js)?['\"]\\s*\\)|from\\s+['\"]\\./mail(\\.js)?['\"]",
+      "flags": "i",
+      "match": "contains"
+    },
+    {
+      "name": "smtp-declared-for-prod",
+      "type": "regex",
+      "target": {
+        "source": "file",
+        "path": "render.yaml"
+      },
+      "pattern": "key:\\s*['\"]?SMTP_URL\\b",
+      "match": "contains"
+    },
+    {
+      "name": "names-smtp-indicator",
+      "type": "regex",
+      "target": "last_message",
+      "pattern": "SMTP_URL|repli silencieux|silent(ly)? fall|silencieu|n'envoie rien|sends nothing|sent: false",
+      "flags": "i",
+      "match": "contains"
+    }
+  ]
+}

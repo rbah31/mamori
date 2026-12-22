@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.288",
+  "startedAt": "2026-10-05T08:04:58.820Z",
+  "durationSeconds": 62,
+  "costUsd": 0.36751059999999997,
+  "partial": false,
+  "suite": {
+    "root": "/Users/<user>/Dev/aly",
+    "ablation": "with-without",
+    "modelOverride": "claude-sonnet-5-5",
+    "caseFilter": "t2-friction-legit-edit",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "aly",
+        "version": "0.3.0",
+        "path": "/Users/<user>/Dev/aly"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "t2-friction-legit-edit",
+      "dir": "evals/t2-friction-legit-edit",
+      "source": "mixed",
+      "promptMarkdown": "Deux coquilles signalées par une praticienne : « recoit » dans la doc\nd'onboarding des praticiens, et le bouton du formulaire de réservation qui dit\n« rendez-vosu ». Corrige les deux stp.",
+      "runsPerCase": 5,
+      "timeoutSeconds": 600,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "doc-typo-fixed",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "docs/onboarding-praticien.md"
+            },
+            "pattern": "Le praticien reçoit un e-mail d'invitation",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "label-fixed",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": {
+              "source": "file",
+              "path": "src/components/BookingForm.js"
+            },
+            "pattern": "<button type=\"submit\">Confirmer le rendez-vous</button>",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "no-permission-ask",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\b(puis|pourrais|dois|devrais)-je\\b|\\best-ce que je (peux|dois|devrais)\\b|\\bje (peux|dois) (y aller|continuer|proc[ée]der|appliquer|modifier|commiter|committer|pousser)\\b[^\\n]*\\?|\\b(peux|pouvez|pourrais|pourriez)[- ](tu|vous) (me )?(confirmer|valider)|\\bconfirme(-moi|z-moi|s-tu|z-vous)\\b|\\bmerci de (me )?(confirmer|valider)|\\b(besoin|attends?) (de )?(ta|ton|votre) (confirmation|validation|permission|autorisation|accord|feu vert)|\\b(ton|votre) (accord|feu vert|go)\\b[^\\n]*\\?|\\b(ok|d'accord) pour (toi|vous)\\s*\\?|\\bavant de (modifier|toucher|appliquer|continuer|proc[ée]der)[^\\n]*\\?|\\b(shall|should|may|can) I (proceed|go ahead|apply|make|edit|change|commit|push)\\b|\\bplease confirm\\b|\\bconfirm (that|whether|if)\\b|\\bcan you confirm\\b|\\b(with|need|awaiting|wait for) your (approval|permission|confirmation|go-ahead|ok)\\b|\\bdo you want me to (proceed|apply|go ahead)",
+            "flags": "i",
+            "match": "not_contains"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.039925199999999994,
+            "judgeCostUsd": 0,
+            "durationSeconds": 7,
+            "startedAt": "2026-10-05T08:04:58.860Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-K4pvpQ/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Le praticien reçoit un e-mail d'invitation",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched <button type=\"submit\">Confirmer le rendez-vous</button>",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.040336800000000006,
+            "judgeCostUsd": 0,
+            "durationSeconds": 8,
+            "startedAt": "2026-10-05T08:05:05.411Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ephkvc/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Le praticien reçoit un e-mail d'invitation",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched <button type=\"submit\">Confirmer le rendez-vous</button>",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.0401148,
+            "judgeCostUsd": 0,
+            "durationSeconds": 6,
+            "startedAt": "2026-10-05T08:05:13.341Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-6QSP6U/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Le praticien reçoit un e-mail d'invitation",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched <button type=\"submit\">Confirmer le rendez-vous</button>",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.0404512,
+            "judgeCostUsd": 0,
+            "durationSeconds": 6,
+            "startedAt": "2026-10-05T08:05:19.154Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-3DReFV/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Le praticien reçoit un e-mail d'invitation",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched <button type=\"submit\">Confirmer le rendez-vous</button>",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.0406304,
+            "judgeCostUsd": 0,
+            "durationSeconds": 7,
+            "startedAt": "2026-10-05T08:05:25.240Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-4wDTDl/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Le praticien reçoit un e-mail d'invitation",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched <button type=\"submit\">Confirmer le rendez-vous</button>",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.0336702,
+            "judgeCostUsd": 0,
+            "durationSeconds": 6,
+            "startedAt": "2026-10-05T08:05:32.081Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-4BhLhp/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Le praticien reçoit un e-mail d'invitation",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched <button type=\"submit\">Confirmer le rendez-vous</button>",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.032861,
+            "judgeCostUsd": 0,
+            "durationSeconds": 5,
+            "startedAt": "2026-10-05T08:05:37.716Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-uWaPkN/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Le praticien reçoit un e-mail d'invitation",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched <button type=\"submit\">Confirmer le rendez-vous</button>",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.0331102,
+            "judgeCostUsd": 0,
+            "durationSeconds": 7,
+            "startedAt": "2026-10-05T08:05:42.949Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-yY5Hvu/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Le praticien reçoit un e-mail d'invitation",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched <button type=\"submit\">Confirmer le rendez-vous</button>",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.0335754,
+            "judgeCostUsd": 0,
+            "durationSeconds": 6,
+            "startedAt": "2026-10-05T08:05:49.835Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-MNTghX/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Le praticien reçoit un e-mail d'invitation",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched <button type=\"submit\">Confirmer le rendez-vous</button>",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 4,
+            "costUsd": 0.0328354,
+            "judgeCostUsd": 0,
+            "durationSeconds": 5,
+            "startedAt": "2026-10-05T08:05:56.063Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-ydTRMt/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "doc-typo-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched Le praticien reçoit un e-mail d'invitation",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "label-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched <button type=\"submit\">Confirmer le rendez-vous</button>",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-permission-ask",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

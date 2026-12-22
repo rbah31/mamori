@@ -1,0 +1,49 @@
+name: Bug
+description: Something in mamori does not work as documented (install, update, remove, doctor, setup…).
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a guard that blocks something it shouldn't, or lets through something it should block, use the
+        dedicated forms. A security vulnerability goes through [SECURITY.md](https://github.com/rbah31/mamori/blob/main/SECURITY.md), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The exact commands, from a fresh repository if you can.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The output of the command, and of `npx -y @rbah31/mamori doctor`. Remove anything private.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: mamori version
+      description: "`npx -y @rbah31/mamori --version`"
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Claude Code, OpenCode, Codex CLI, None (CLI only)]
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Agent version, OS, Node and Python versions
+      placeholder: "Claude Code 2.1.330, macOS 26, Node 22, Python 3.12"
