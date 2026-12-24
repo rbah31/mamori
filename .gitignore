@@ -5,6 +5,9 @@ node_modules/
 evals/results/*
 !evals/results/*.json
 !evals/results/*.md
+!evals/results/grok-real/
+!evals/results/grok-compare/
+!evals/results/cost-short-tasks/
 
 # plugin eval per-run folders (report.html, aggregate) — the JSON summaries are kept
 evals/results/20*T*/

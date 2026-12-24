@@ -6,7 +6,7 @@ Report it privately through GitHub:
 [Security → Report a vulnerability](https://github.com/rbah31/mamori/security/advisories/new).
 Please do not open a public issue for it.
 
-Say which version (`npx -y @rbah31/mamori --version`), which agent (Claude Code, Codex or OpenCode) and its version, your
+Say which version (`npx -y @rbah31/mamori --version`), which agent (Claude Code, Codex, OpenCode or Grok Build) and its version, your
 OS, and the exact command or tool call. Once a fix is released, the advisory is published with credit to you, unless you
 prefer otherwise.
 
@@ -17,6 +17,7 @@ One rule, the same in [CONTRIBUTING.md](CONTRIBUTING.md) and the issue forms:
 - **Already listed** in an agent's `LIMITS.md` (installed in your repository as `.mamori/LIMITS.md`; the sources:
   [Claude Code](https://github.com/rbah31/mamori/blob/main/templates/harness/claude/LIMITS.md),
   [OpenCode](https://github.com/rbah31/mamori/blob/main/templates/harness/opencode/LIMITS.md),
+  [Grok Build](https://github.com/rbah31/mamori/blob/main/templates/harness/grok/LIMITS.md),
   [Codex](https://github.com/rbah31/mamori/blob/main/templates/harness/codex/LIMITS.md)): it is known, discuss it in
   a [public issue](https://github.com/rbah31/mamori/issues/new/choose).
 - **Not listed there**: report it privately, as above. Once it is fixed or added to the list, it can be discussed

@@ -6,7 +6,7 @@
     {
       "name": "mamori",
       "description": "Guardrails that block, a delivery cycle (spec, gate, ship) and two-scale memory skills.",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "source": "./",
       "author": { "name": "Rayan Bah" }
     }

@@ -14,4 +14,8 @@ adapter wires what its harness can enforce and writes the rest in its
   core (`guard-core.mjs`), which run the Claude guard scripts (shell, writes,
   merge, waits, working zones), `opencode.json` (the `mamori_review` ask),
   `LIMITS.md`.
+- `grok/` — Grok Build: one hook (`hook.py`) that runs the Claude guard scripts
+  for the terminal (`hooks.json`) and the desktop app (`cursor-hooks.json`),
+  `config.toml` (deny rules, MCP output cap), `LIMITS.md`. A harness with its own
+  event format is one entry of `DIALECTS` in `hook.py`.
 - `foundry/` — `LIMITS.md` only (skills in preview, no hooks).

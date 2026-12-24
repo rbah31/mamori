@@ -259,6 +259,8 @@ def main() -> int:
         return 0
     name = event.get("tool_name") or ""
     parts = name.split("__")
+    if len(parts) == 2:
+        parts.insert(0, "mcp")  # Grok Build's terminal: <server>__<tool>
     if len(parts) < 3 or parts[0] != "mcp":
         return 0
     server, tool = parts[1], parts[-1]
@@ -277,6 +279,8 @@ def main() -> int:
         return 0
 
     inp = event.get("tool_input") or {}
+    if inp.get("tool_name") == name and isinstance(inp.get("tool_input"), dict):
+        inp = inp["tool_input"]  # Grok Build wraps an MCP call's arguments
     calls = [(tool, inp)]
     if tool == "browser_batch":
         calls = [(str(a.get("name", "")).split("__")[-1], a.get("input") or {})

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Regenerates templates/history.json: every version of the templates that
 // `mamori update` merges into a user's file (AGENTS.md, .claude/CLAUDE.md, their
-// short versions for the light profile, .claude/settings.json), taken from git
+// short versions for the light profile, .claude/settings.json, opencode.json, .cursor/hooks.json), taken from git
 // history plus the working tree.
 // `update` finds the base of a three-way merge by the hash .mamori.json recorded.
 // Run after changing one of those templates; test/lifecycle.test.mjs fails
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(REPO, 'templates', 'history.json');
-const SRCS = ['AGENTS.md', 'AGENTS.short.md', 'harness/claude/CLAUDE.md', 'harness/claude/CLAUDE.short.md', 'harness/claude/settings.json', 'harness/opencode/opencode.json'];
+const SRCS = ['AGENTS.md', 'AGENTS.short.md', 'harness/claude/CLAUDE.md', 'harness/claude/CLAUDE.short.md', 'harness/claude/settings.json', 'harness/opencode/opencode.json', 'harness/grok/cursor-hooks.json'];
 const git = (...a) => execFileSync('git', a, { cwd: REPO, encoding: 'utf8', maxBuffer: 1 << 26 });
 
 const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};

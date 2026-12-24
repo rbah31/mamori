@@ -35,7 +35,7 @@ test('both manifests expose every skill the CLI installs', () => {
 test('plugin hooks point at the shipped guard scripts, through CLAUDE_PLUGIN_ROOT', () => {
   const hooks = json('hooks/hooks.json').hooks;
   const commands = Object.values(hooks).flat().flatMap((m) => m.hooks.map((h) => h.command));
-  assert.equal(commands.length, 10); // guard_merge runs on Bash too (gh / glab merges, 12/10); guard_wait (cost layer, 0.5); guard_zone (opt-in, 0.5)
+  assert.equal(commands.length, 11); // guard_write on Delete too (Grok Build runs a Claude plugin's hooks, 22/12); guard_merge runs on Bash too (gh / glab merges, 12/10); guard_wait (cost layer, 0.5); guard_zone (opt-in, 0.5)
   for (const cmd of commands) {
     const rel = cmd.match(/\$\{CLAUDE_PLUGIN_ROOT\}\/([^"]+)"/)?.[1];
     assert.ok(rel, `absolute via CLAUDE_PLUGIN_ROOT: ${cmd}`);

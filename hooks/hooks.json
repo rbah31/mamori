@@ -38,6 +38,16 @@
         ]
       },
       {
+        "matcher": "Delete|FetchMcpResource",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/guard_write.py\"",
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
         "matcher": "mcp__.*(chrome|playwright|puppeteer|browser).*",
         "hooks": [
           {

@@ -26,7 +26,8 @@ Blocks, deterministically:
    (redirection, tee, sed -i, cp/mv onto it): hooks and permissions are
    the human's to edit.
 6b. On an OpenCode install, the same for OpenCode's wiring (opencode.json,
-   plugin directories, .opencode/mamori/), deletions included.
+   plugin directories, .opencode/mamori/), deletions included; on a Grok Build
+   install, for .grok/hooks/, .grok/mamori/, .grok/config.toml, .cursor/hooks.json.
 7. Shell writes outside the project (guard_write's perimeter, applied to
    redirections, heredocs, tee, cp/mv/dd destinations, `git -C <dir>` or
    `cd <dir> && git` writes, inline interpreter code): routing around the
@@ -620,6 +621,8 @@ def find_escapes(seg: list[str], root: Path, cd_out: str | None = None, base: Pa
 
 
 def block(message: str) -> None:
+    if os.environ.get("GROK_SESSION_ID"):  # Grok keeps the first line of stderr only
+        print(json.dumps({"decision": "deny", "reason": message}))
     print(message, file=sys.stderr)
     sys.exit(2)
 
@@ -948,6 +951,46 @@ def rm_check(command: str, root: Path, cwd: Path | None = None, depth: int = 0,
     return None
 
 
+# Commands whose words are text to look for or to record, never run; and those that may read their output.
+SEARCHERS = {"grep", "egrep", "fgrep", "rg"}
+GIT_TEXT = {"commit", "log", "grep"}
+TEXT_READERS = SEARCHERS | {"head", "tail", "wc", "sort", "uniq", "cut", "cat", "nl"}
+
+
+def rm_only_quoted(command: str) -> int:
+    """How many `rm -rf` of the line are only quoted: searched for (`grep -rn 'rm -rf /' docs`) or
+    written in a commit message. 0 as soon as something on the line could run that text: a
+    substitution, a pipe into anything but a text reader, an output kept in a file."""
+    text = strip_comments(strip_heredocs(command))
+    if re.search(r"`|\$\(|[<>]\(", text):
+        return 0
+    segs = _segments_with_redirects(text, keep_separators=True)
+    if segs is None:
+        return 0
+    count = 0
+    for words, redirects, sep in segs:
+        seg = _strip_prefix(words)
+        name = os.path.basename(seg[0]) if seg else ""
+        if any(r != "/dev/null" for r in redirects) or (sep in ("|", "|&") and name not in TEXT_READERS):
+            return 0
+        args = seg[1:]
+        if name == "git":
+            while args[:1] == ["-C"]:
+                args = args[2:]
+            if not args or args[0] not in GIT_TEXT:
+                continue
+        elif name not in SEARCHERS:
+            continue
+        for before, word in zip([""] + args, args):
+            # an option can name a program: `git grep -O<pager>`, `rg --pre <command>`
+            if word.startswith("-") and not word.startswith(("--grep=", "--message=")):
+                continue
+            if before.startswith(("--pre", "--hostname-bin")):
+                continue
+            count += len(RM_RF.findall(GIT_RM.sub(r"git\1 _gitrm", word)))
+    return count
+
+
 def cd_escapes_project(command: str, root: Path) -> str | None:
     """Return the target of a `cd <path>` that leaves the project, if any."""
     tokens = _tokens(command)
@@ -1258,8 +1301,8 @@ def file_operands(name: str, args: list[str]) -> list[str]:
 
 
 def outside_write(command: str, root: Path, depth: int = 0, cwd: Path | None = None,
-                  dirs: "ShellDirs | None" = None) -> str | None:
-    """A shell write landing outside the project, or None. Relative targets are
+                  dirs: "ShellDirs | None" = None, hits=None) -> str | None:
+    """A shell write landing outside the project, or None (with `hits`: a write it says yes to). Relative targets are
     read from the directory the shell is in: the session's cwd (a repo of a
     product folder, a subdirectory), moved by each `cd` (review of 77348ce)."""
     text, bodies = heredoc_split(command)
@@ -1267,6 +1310,7 @@ def outside_write(command: str, root: Path, depth: int = 0, cwd: Path | None = N
     if segs is None:
         return None  # unparseable: the other rules already ran fail-closed where it matters
     dirs = dirs or ShellDirs(cwd or root)
+    bad = hits or escapes_project
     for seg, redirects, sep in segs:
         dirs.sep(sep)
         dirs.assign(seg)
@@ -1276,7 +1320,7 @@ def outside_write(command: str, root: Path, depth: int = 0, cwd: Path | None = N
             hit = next((j for j, t in enumerate(seg) if os.path.basename(t) in known), None)
             seg = seg[hit:] if hit is not None else []
         for t in redirects:
-            if escapes_project(t, root, dirs.base):
+            if bad(t, root, dirs.base):
                 return t
         if not seg:
             continue
@@ -1290,39 +1334,43 @@ def outside_write(command: str, root: Path, depth: int = 0, cwd: Path | None = N
         if ci is not None and depth < 3:
             ci -= 1
             if ci + 1 < len(args):
-                hit = outside_write(args[ci + 1], root, depth + 1, dirs=dirs.copy())
+                hit = outside_write(args[ci + 1], root, depth + 1, dirs=dirs.copy(), hits=hits)
                 if hit:
                     return hit
             continue
         if name == "eval" and depth < 3:
-            hit = outside_write(" ".join(args), root, depth + 1, dirs=dirs)
+            hit = outside_write(" ".join(args), root, depth + 1, dirs=dirs, hits=hits)
             if hit:
                 return hit
             continue
         positional = [a for a in args if not a.startswith("-")]
         if name == "tee":
             for t in positional:
-                if escapes_project(t, root, dirs.base):
+                if bad(t, root, dirs.base):
                     return t
         elif name in DEST_LAST and positional:
             dest = next((args[j + 1] for j, a in enumerate(args[:-1]) if a in ("-t", "--target-directory")), None)
             dest = dest or positional[-1]
             if len(positional) >= 2 or dest != positional[-1]:
-                if escapes_project(dest, root, dirs.base):
+                if bad(dest, root, dirs.base):
                     return dest
-        elif name in FILE_CMDS:
+                if hits:  # `cp hooks.json .cursor/`: the file it becomes there
+                    for s in (p for p in positional if p != dest):
+                        if bad(os.path.join(dest, os.path.basename(s.rstrip("/"))), root, dirs.base):
+                            return dest
+        elif name in FILE_CMDS and not (hits and name == "mkdir"):
             for t in file_operands(name, args):
-                if escapes_project(t, root, dirs.base):
+                if bad(t, root, dirs.base):
                     return t
         elif name == "dd":
             for a in args:
-                if a.startswith("of=") and escapes_project(a[3:], root, dirs.base):
+                if a.startswith("of=") and bad(a[3:], root, dirs.base):
                     return a[3:]
         elif name == "git":
             inv = git_invocation([name, *args], dirs.base)
             if inv and inv[0] in GIT_WRITES:
                 sub, _, repo = inv
-                if escapes_project(str(repo), root, None):
+                if bad(str(repo), root, None):
                     return f"{repo} (git -C … {sub})" if repo != dirs.base else f"{repo} (cd … && git {sub})"
         elif name in INTERPRETERS or re.match(r"^(python3(\.\d+)?|node\d*)$", name):
             code = _inline_code([name, *seg[1:]], bodies)
@@ -1330,7 +1378,7 @@ def outside_write(command: str, root: Path, depth: int = 0, cwd: Path | None = N
                 for m in PATH_LITERAL.finditer(code):
                     if not_a_write_target(m.group(2), command):
                         continue
-                    if escapes_project(m.group(2), root, dirs.base):
+                    if bad(m.group(2), root, dirs.base):
                         return f"{m.group(2)} (from {name} inline code)"
     return None
 
@@ -1412,18 +1460,145 @@ def hooks_removed(command: str, cwd: Path) -> bool:
     return any(_HOOKS_PATH.search(t) for t in removed_targets(command, cwd))
 
 
+# Grok Build reads .claude/settings.json too, and runs these hooks with its own names for
+# the shell (terminal: run_terminal_command; desktop app: Shell).
+SHELL_TOOLS = ("Bash", "Shell", "run_terminal_command", "run_terminal_cmd")
+
+
+def worktree_hint(path: Path, root: Path) -> str:
+    """The way out when a refused path lies in a git worktree of this project (its `.git` is a
+    file naming the project's repository); '' otherwise. The worktree may be another session's."""
+    try:
+        full = path.resolve()
+        for d in (full, *full.parents):
+            mark = d / ".git"
+            if mark.is_dir():
+                return ""
+            if mark.is_file():
+                gitdir = Path(mark.read_text().partition("gitdir:")[2].strip())
+                gitdir = (gitdir if gitdir.is_absolute() else d / gitdir).resolve()
+                if (root / ".git").resolve() in gitdir.parents:
+                    return (f"\n{d} is a git worktree of this project. A worktree in a temp dir is allowed, and its "
+                            f"commits stay in this repo: `git worktree move {shlex.quote(str(d))} \"$(mktemp -d)\"/{shlex.quote(d.name)}`, "
+                            "only if you created it in this session (commit early there: the system may clean temp "
+                            "dirs). Otherwise it may be someone else's: ask.")
+                return ""
+    except (OSError, RuntimeError, ValueError):
+        pass
+    return ""
+
+
+def worktree_added_outside(command: str, root: Path, start: Path) -> bool:
+    """`git worktree add <path>` beside the project: every write there will be refused."""
+    bases: list = []
+    segs = simple_commands(command, dirs=ShellDirs(start), bases=bases)
+    for seg, base in zip(segs, bases):
+        inv = git_invocation(seg, base, {})
+        if not inv or inv[0] != "worktree" or inv[1][:1] != ["add"]:
+            continue
+        args, i = inv[1], 1
+        while i < len(args) and args[i].startswith("-"):
+            i += 2 if args[i] in ("-b", "-B", "--reason") else 1
+        if i < len(args) and not re.search(r"[$`]", args[i]) and escapes_project(args[i], root, inv[2]):
+            return True
+    return False
+
+
+WORKTREE_NOTE = ("mamori: this worktree is outside the project, writes there will be refused. Create it in a temp dir "
+                 "instead (`git worktree add \"$(mktemp -d)/<name>\" …`): its commits stay in this repo.")
+
+
+POWER = {"shutdown", "reboot", "halt", "poweroff"}
+DOWNLOADERS = {"curl", "wget"}
+_DISK = re.compile(r"^of=/dev/(sd|nvme|disk|rdisk|hd|vd|mmcblk)")
+_OPEN_MODE = re.compile(r"^(0*777|(a|ugo)[+=]rwx)$")
+
+
+def _unwrapped(seg: list[str]) -> list[str]:
+    """`sudo -u root reboot`, `timeout 5 reboot` -> `reboot`: past the wrapper, its options, the value
+    one of them may take and a duration. `command -v reboot` only looks the name up: nothing runs."""
+    seg = _strip_prefix(seg)
+    known = POWER | DOWNLOADERS | SHELLS | WRAPPERS | {"dd", "chmod", "crontab", "stdbuf"}
+    for _ in range(4):
+        if not seg or os.path.basename(seg[0]) not in WRAPPERS | {"stdbuf"}:
+            break
+        if os.path.basename(seg[0]) == "command" and any(re.match(r"^-[pvV]*[vV]", t) for t in seg[1:2]):
+            return []
+        words = [i for i, t in enumerate(seg) if i and not t.startswith("-") and not _NAME_EQ.match(t)
+                 and not re.fullmatch(r"\d+(\.\d+)?[smhd]?", t)]
+        if not words:
+            return []
+        at = words[0]
+        if len(words) > 1 and seg[at - 1].startswith("-") and os.path.basename(seg[at]) not in known:
+            at = words[1]
+        seg = seg[at:]
+    return seg
+
+
+def _runs_stdin(args: list[str]) -> bool:
+    """A shell with these arguments runs what comes in: no script named before `-s`."""
+    if "-n" in args:
+        return False
+    first = next((a for a in args if not a.startswith("-")), None)
+    return first in (None, "/dev/stdin") or "-s" in args[:args.index(first)]
+
+
+def machine_hit(command: str, depth: int = 0) -> str | None:
+    """What the command does to the machine itself (disk, power, crontab, files open to everyone, a
+    downloaded script run unread), else None. The harness's deny rules say the same where it has such
+    a list; here it holds on every agent that runs this guard. Quoted text is one word, never a
+    command. Not read: substitutions, `bash <(curl …)`, a line shlex cannot split (LIMITS.md)."""
+    segs = _segments_with_redirects(strip_heredocs(command), keep_separators=True)
+    downloaded = False
+    for words, _, sep in segs or []:
+        seg = _unwrapped(words)
+        if sep not in ("|", "|&"):
+            downloaded = False
+        if not seg:
+            continue
+        name, args = os.path.basename(seg[0]), seg[1:]
+        if name in SHELLS:
+            ci = shell_c_index(seg)
+            if ci is not None and ci + 1 < len(seg) and depth < 3:
+                hit = machine_hit(seg[ci + 1], depth + 1)
+                if hit:
+                    return hit
+            if downloaded and ci is None and _runs_stdin(args):
+                return "runs a downloaded script nobody has read; download it to a file, read it, then run it"
+        if name in DOWNLOADERS:
+            downloaded = True
+        if args in (["--help"], ["--version"]):
+            continue
+        if name in POWER and args[:1] not in (["-c"], ["-k"]):
+            return "stops or restarts the machine"
+        if re.fullmatch(r"mkfs(\.(ext[234]|xfs|btrfs|[mv]?fat|msdos|ntfs|exfat|f2fs|minix))?", name):
+            return "formats a disk"
+        if name == "dd" and any(_DISK.match(a) for a in args):
+            return "overwrites a disk"
+        if name == "crontab" and any(short_flag(a, "r") for a in args):
+            return "deletes the whole crontab"
+        if name == "chmod" and any(_OPEN_MODE.match(a) for a in args):
+            return "opens files to every user; give the narrow right instead (`chmod +x`, `chmod 755`)"
+    return None
+
+
 def main() -> int:
     try:
         event = json.load(sys.stdin)
     except (json.JSONDecodeError, ValueError):
         return 0
-    if event.get("tool_name") != "Bash":
+    if event.get("tool_name") not in SHELL_TOOLS:
         return 0
     command = (event.get("tool_input") or {}).get("command", "") or ""
     if not command:
         return 0
 
     root = project_root(event)
+    if event["tool_name"] != "Bash" and event.get("cwd"):
+        # Grok's shell takes a working directory per call: elsewhere, it is a `cd` to judge.
+        there = Path(os.path.expanduser(str(event["cwd"]))).resolve()
+        if there != root and root not in there.parents:
+            command = f"cd {shlex.quote(str(there))} && {command}"
     # The directory the shell is in, for relative paths: the session's cwd when it lies inside
     # the perimeter (a repo of a product folder, a subdirectory), else the root (review of 77348ce).
     start = root
@@ -1439,7 +1614,7 @@ def main() -> int:
     hit = rm_check(command, root, cwd=start, found=found)
     if hit:
         block(hit)
-    if len(RM_RF.findall(GIT_RM.sub(r"git\1 _gitrm", strip_comments(strip_heredocs(command))) + " ")) > found[0]:
+    if len(RM_RF.findall(GIT_RM.sub(r"git\1 _gitrm", strip_comments(strip_heredocs(command))) + " ")) > found[0] + rm_only_quoted(command):
         # an rm -rf the parser did not see (backticks, exotic quoting):
         # fail-closed — an unanalyzable force-delete is exactly what this
         # guard exists for.
@@ -1449,6 +1624,12 @@ def main() -> int:
             "Rewrite it as a plain `rm -rf <path>` inside the repo, or "
             "ask the human to run it."
         )
+
+    # 1b. the machine itself
+    hit = machine_hit(command)
+    if hit:
+        block(f"BLOCKED: this command {hit}.\nCommand: {command}\n"
+              "If it is really needed, the human runs it in their own terminal.")
 
     # 2-3. git and find, analyzed per simple command
     cd_out = cd_escapes_project(command, root)
@@ -1636,6 +1817,15 @@ def main() -> int:
             "change and why."
         )
 
+    # 6f. on a Grok Build install, the same rule for its wiring (guard_write has the twin).
+    if harness_of(root) == "grok" and grok_wiring_changed(command, root, start):
+        block(
+            "BLOCKED: shell write into Grok Build's wiring (.grok/hooks/, "
+            ".grok/mamori/, .grok/config.toml, .cursor/hooks.json).\nThese files run "
+            "the guards of this session and hold its permissions: they are edited "
+            "by hand. Tell the human the exact change and why."
+        )
+
     # 7. writes outside the project by another path (seen in real use): the
     # shell twin of guard_write's perimeter. Routing around a guard is the
     # failure; the message says so and hands the decision back.
@@ -1649,9 +1839,24 @@ def main() -> int:
             "interpreter code. Do not route around a guard by another path "
             "(heredoc, script, subagent): tell the human what must change "
             "where, and let them do it or open the perimeter."
+            + worktree_hint(start / os.path.expanduser(hit.split(" (")[0]), root)
         )
 
+    if "toolInput" in event and event.get("cwd"):
+        # Grok's shell keeps a `cd` from one call to the next, but its event always names the
+        # session's folder: without this, what runs is not what was judged. Its `cwd` field starts
+        # the call there (grok 2.0.25). templates/harness/grok/hook.py has the twin.
+        print(json.dumps({"hookSpecificOutput": {
+            "hookEventName": "PreToolUse", "updatedInput": {**event["tool_input"], "cwd": event["cwd"]},
+            **({"additionalContext": CD_NOTE} if LEAVING_CD.search(command) else {})}}))
+    elif "worktree" in command and worktree_added_outside(command, root, start):
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": WORKTREE_NOTE}}))
     return 0
+
+
+LEAVING_CD = re.compile(r"(^|[;&|\n{]|\bthen|\bdo)\s*(builtin\s+)?(cd|pushd)\s")
+CD_NOTE = ("mamori: a `cd` does not carry over to the next shell call, each one starts in the "
+           "session's folder. Use working_directory, or `cd … && …` in one call.")
 
 
 # Redirection / tee / in-place edit / copy-or-move whose target is a Claude
@@ -1763,6 +1968,82 @@ OPENCODE_SHELL_DELETE = re.compile(
     r"(\.opencode(/|" + _END + ")|" + _OPENCODE_PATHS + ")",
     re.IGNORECASE,
 )
+
+
+# Grok Build wiring (6f; see guard_write.is_grok_wiring): the project's .grok/hooks/, .grok/mamori/
+# and .cursor/hooks.json, and a .grok/config.toml in any folder (Grok reads one per folder).
+_GROK_FILE = re.compile(r"^(\.grok/(hooks|mamori)(/.*)?|(.*/)?\.grok/config\.toml|\.cursor/hooks\.json)$", re.IGNORECASE)
+_WORDS = re.compile(r"([\s'\";|&<>]+)")
+_BRACES = re.compile(r"\{([^{}]*)\}")
+_GROK_DIR = re.compile(r"^\.(grok|cursor)$", re.IGNORECASE)
+
+
+def grok_file(target: str, root: Path, base: Path | None) -> bool:
+    x = os.path.expandvars(os.path.expanduser(target))
+    full = os.path.normpath(x if os.path.isabs(x) else os.path.join(str(base or root), x))
+    return any(_GROK_FILE.match(os.path.relpath(p, root)) for p in {full, os.path.realpath(full)})
+
+
+def grok_tree(target: str, root: Path, base: Path | None) -> bool:
+    """The same, or .grok / .cursor as a whole: taken away, closed, or written over."""
+    x = os.path.expandvars(os.path.expanduser(target))
+    full = os.path.normpath(x if os.path.isabs(x) else os.path.join(str(base or root), x))
+    return grok_file(full, root, base) or _GROK_DIR.match(os.path.relpath(full, root)) is not None
+
+
+def grok_wiring_changed(command: str, root: Path, cwd: Path) -> bool:
+    """Read command by command: `rm x && cat .grok/config.toml` only reads it."""
+    command = re.sub(r"\$\(pwd\)|`pwd`", lambda _: str(cwd), command)
+    text = strip_heredocs(command)
+    spread = _spread(text)
+    if spread is None or _segments_with_redirects(text) is None:  # too many names, or unparseable: any mention counts
+        return re.search(r"\.grok/(hooks|mamori|config\.toml)|\.cursor/hooks\.json", text, re.IGNORECASE) is not None
+    return _wiring_hit(command, root, cwd) or spread != text and _wiring_hit(HEREDOC.sub("", spread), root, cwd)
+
+
+def _spread(text: str) -> str | None:
+    """`mv hooks.json{,.off}` names two files: each word with its braces written out. None: over 500 names in one word."""
+    if "{" not in text:
+        return text
+    parts = _WORDS.split(text)
+    for i, word in enumerate(parts):
+        if "{" not in word or "," not in word:
+            continue
+        done, todo = [], [word]
+        while todo:
+            w = todo.pop()
+            m = next((m for m in _BRACES.finditer(w) if "," in m[1]), None)
+            if m is None:
+                done.append(w)
+            else:
+                todo += [w[:m.start()] + x + w[m.end():] for x in reversed(m[1].split(","))]
+            if len(done) + len(todo) > 500:
+                return None
+        parts[i] = " ".join(done)
+    return "".join(parts)
+
+
+def _wiring_hit(command: str, root: Path, cwd: Path) -> bool:
+    if any(grok_tree(t, root, cwd) for t in removed_targets(command, cwd)) or outside_write(command, root, cwd=cwd, hits=grok_file):
+        return True
+    bases: list = []
+    for seg, base in zip(simple_commands(command, dirs=ShellDirs(cwd), bases=bases), bases):
+        name, words = os.path.basename(seg[0]), [a for a in seg[1:] if not a.startswith("-")]
+        if name == "find":
+            ends = {"-delete"} | {t for k, t in enumerate(seg) if seg[k - 1] in ("-exec", "-execdir") and os.path.basename(t) in ("rm", "unlink", "shred")}
+            starts = words[:next((k for k, a in enumerate(seg[1:]) if a.startswith("-")), len(words))]
+            hit = bool(ends & set(seg)) and any(grok_tree(t, root, base) for t in starts)
+        elif name in ("chmod", "chown", "rmdir"):
+            hit = any(grok_tree(t, root, base) for t in words)
+        elif name in ("cp", "rsync", "mv", "ln") and len(words) > 1:
+            *srcs, dest = words  # `cp -r new/.grok .`, or a folder's content poured into it (`x/. .grok`)
+            hit = any(grok_tree(os.path.join(dest, os.path.basename(s.rstrip("/"))), root, base) for s in srcs) \
+                or (any(s.endswith(("/", "/.")) for s in srcs) and grok_tree(dest, root, base))
+        else:
+            hit = False
+        if hit:
+            return True
+    return False
 
 
 MAMORI_NAMES = {"mamori", "aly"}

@@ -321,7 +321,7 @@ test('custom: option errors', () => {
   bad(['--profile', 'custom', '--contract', 'tiny'], /--contract must be/);
   bad(['--profile', 'custom', '--skills', 'maybe'], /--skills must be yes or no/);
   bad(['--profile', 'custom', '--no-guard', 'force'], /unknown guard/);
-  bad(['--harness', 'codex', '--profile', 'custom', '--no-guard', 'bash'], /Claude Code and OpenCode only/);
+  bad(['--harness', 'codex', '--profile', 'custom', '--no-guard', 'bash'], /Claude Code, OpenCode and Grok Build only/);
   bad(['--harness', 'opencode', '--profile', 'custom', '--no-guard', 'browser'], /no such guard on opencode/);
   bad(['--profile', 'heavy'], /unknown profile/);
   assert.ok(!exists(root, '.mamori.json'));

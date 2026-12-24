@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I .grok/mamori/hook.py",
+            "timeout": 20,
+            "failClosed": true
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I .grok/mamori/hook.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

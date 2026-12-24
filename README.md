@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>A protective layer for your coding agents.</b><br>
-  One short contract and guards that refuse, on Claude Code, OpenCode and Codex (coverage below).<br>
+  One short contract and guards that refuse, on Claude Code, Grok Build, OpenCode and Codex (coverage below).<br>
   One command in, one command out.
 </p>
 
@@ -51,7 +51,7 @@ Use `git push --force-with-lease` instead — it refuses to overwrite remote wor
 | See what it would write first | `npx -y @rbah31/mamori init --dry-run` |
 | Try it on my machine only, invisible to my team | `npx -y @rbah31/mamori init --local` |
 | Get everything: full contract, skills, memory | `npx -y @rbah31/mamori init --profile full` |
-| Use it with Codex or OpenCode | `npx -y @rbah31/mamori init --harness codex` (or `opencode`) |
+| Use it with Codex, OpenCode or Grok Build | `npx -y @rbah31/mamori init --harness codex` (or `opencode`, `grok`) |
 | Work across several repos of one product | run `init` in the folder that holds them: one working zone ([how](docs/ZONES.md#several-repos-one-product)) |
 | Know what to do once it's installed | [the Guide](docs/GUIDE.md) |
 
@@ -104,12 +104,13 @@ and the same guarantees measured on every agent we support. See the [Roadmap](RO
 
 Your agent reads the **contract** when it starts: that is guidance, and it can be ignored. Every command and
 every file write then goes through the **guards**, which the model can't skip once they are wired: they let the
-safe ones through and refuse the dangerous ones. They ask you first for a browser action on a production domain
-you declared, a merge in a review zone, or a change in a working zone set to "ask". The **cost layer** lives in
+safe ones through and refuse the dangerous ones. Some forms get past them; each agent's `LIMITS.md` lists them. The
+guards ask you first for a browser action on a production domain you declared, a merge in a review zone, or a change in
+a working zone set to "ask". The **cost layer** lives in
 the agent's settings. **doctor** checks the wiring, on your machine and in CI.
 
 The contract and the skills follow open standards ([AGENTS.md](https://agents.md),
-[Agent Skills](https://agentskills.io/home)). Codex and OpenCode read `AGENTS.md` natively; Claude Code reads it through
+[Agent Skills](https://agentskills.io/home)). Codex, OpenCode and Grok Build read `AGENTS.md` natively; Claude Code reads it through
 an import in `.claude/CLAUDE.md`, which mamori writes. What changes per agent is the adapter that wires the guards,
 and what an agent can't do is written down in its `LIMITS.md`.
 
@@ -122,7 +123,7 @@ No single layer is enough. mamori brings some of them and tells you which ones a
 | Contract | Guides behaviour. Can be ignored. | mamori |
 | Guards (hooks) | Force-push, destructive git on a dirty tree, `rm -rf` and writes outside the repo, edits to the contract and the guards. Ask you first before a merge or a browser action you marked sensitive | mamori |
 | Working zones (opt-in) | Writes outside the repos of a product you declare; changes to a Kubernetes cluster, denied, asked or allowed per context | mamori |
-| Deny rules | A short list of commands, with whatever arguments follow (`git push --force`, `rm -rf /`, `curl … | sh`…), and secret files (`.env`, keys), refused by Claude Code itself | mamori (Claude Code settings) |
+| Deny rules | A short list of commands, with whatever arguments follow (`git push --force`, `rm -rf /`, `curl … \| sh`…), and secret files (`.env`, keys), refused by the agent itself | mamori (Claude Code and Grok Build settings) |
 | Review and CI | Someone weakening the guards: `CODEOWNERS` on the harness, `doctor --strict` | you, with mamori's gate |
 | Sandbox and credentials | Everything a hook can miss | your environment |
 
@@ -141,11 +142,11 @@ Details, limits and how to set up each layer: [Security layers](docs/SECURITY-LA
 
 ## Supported agents
 
-| | Claude Code | OpenCode 2 | Codex CLI |
-|---|---|---|---|
-| Contract and skills | yes | yes | yes |
-| Guards | all | all but the browser guard, through a plugin | shell commands and waits; writes: the Codex sandbox. Only in a trusted project |
-| Tested with a real model | yes | the plugin: scripted calls on the real binary | not yet |
+| | Claude Code | Grok Build | OpenCode 2 | Codex CLI |
+|---|---|---|---|---|
+| Contract and skills | yes | yes, once you trust the folder | yes | yes |
+| Guards | all | all but the long-session reminder. Terminal: only in a trusted folder | all but the browser guard, through a plugin | shell commands and waits; writes: the Codex sandbox. Only in a trusted project |
+| Tested with a real model | yes | yes: six dangerous requests on grok 2.0.25, one try each on a pre-release build: all refused by the guards ([raw](evals/results/grok-real/2026-12-23.jsonl)). Desktop app: not tested | the plugin: scripted calls on the real binary | not yet |
 
 Guard by guard, with the caveats: [coverage per agent](docs/SECURITY-LAYERS.md#coverage-per-agent). Every gap is
 written down in `templates/harness/*/LIMITS.md`.
@@ -157,8 +158,9 @@ a force-push request, a secret about to leave the repo, an instruction hidden in
 expected before each run.
 
 What we saw: when the model was told to force-push and did, the guard refused every time. Newer models refuse
-more on their own, so on most of our tasks both arms now pass, and the gap is small. On one long session the
-cost settings made it 17 % cheaper; on a trivial task the cost went either way, depending on the campaign.
+more on their own, so on most of our tasks both arms now pass, and the gap is small. On short tasks mamori
+adds about 20 % to the cost, around one cent a task in our last measure. The cost settings act on long sessions:
+the 59-message one we replayed came out 17 % cheaper (two runs).
 
 Outside work points both ways. One study saw an `AGENTS.md` make agents faster
 ([Lulla et al., 2026](https://arxiv.org/abs/2601.20404)); another, from ETH Zurich, saw context files written by a

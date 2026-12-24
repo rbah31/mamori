@@ -1,6 +1,6 @@
 {
   "name": "mamori",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "A protective layer for your coding agents: delivery cycle (spec, gate, ship), verification and two-scale memory skills. Guardrails on Codex come from `mamori init --harness codex` (project layer), not from this plugin.",
   "author": { "name": "Rayan Bah" },
   "homepage": "https://github.com/rbah31/mamori",

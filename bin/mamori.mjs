@@ -11,7 +11,7 @@ import * as path from 'node:path';
 import * as readline from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 
-const CLI_VERSION = '0.5.2';
+const CLI_VERSION = '0.5.3';
 const NPM_NAME = '@rbah31/mamori'; // the package; the command stays `mamori`
 // How the human runs mamori again (UX test 2026-12-01): after `npx …` there is no
 // `mamori` command, so every hint the CLI prints repeats the exact npx form.
@@ -84,7 +84,7 @@ const NEW = '.mamori-new'; // suffix of a proposal written next to a file mamori
 const OLD_STATE_FILE = '.aly.json';
 const OLD_STATE_DIR = '.aly';
 const OLD_NEW = '.aly-new';
-const HARNESSES = ['claude', 'codex', 'opencode'];
+const HARNESSES = ['claude', 'codex', 'opencode', 'grok'];
 const MODULES = ['delivery', 'memory'];
 // Modules mamori no longer offers (superpowers, retired in 0.5): dropped from an install's state on load, with a notice.
 const RETIRED_MODULES = {
@@ -122,11 +122,19 @@ const GUARD_NAMES = Object.keys(GUARDS);
 const OPENCODE_GUARDS = ['bash', 'write', 'merge', 'wait', 'zone'];
 const OPENCODE_COST = '.opencode/plugins/mamori-cost.js';
 const OPENCODE_LOCAL = '.opencode/mamori/local.json';
-const guardsOf = (harness) => (harness === 'claude' ? GUARD_NAMES : harness === 'opencode' ? OPENCODE_GUARDS : []);
+// Grok Build runs them through one hook of mamori's, .grok/mamori/hook.py: the terminal
+// from .grok/hooks/, the desktop app (ex-Cursor) from .cursor/hooks.json. session-age has
+// no way to reach the model there (LIMITS.md).
+const GROK_GUARDS = ['bash', 'write', 'browser', 'merge', 'warn-ignored', 'wait', 'zone'];
+const GROK_HOOK = '.grok/mamori/hook.py';
+const GROK_RUN = `python3 -I ${GROK_HOOK}`;
+const GROK_WIRING = '.grok/hooks/mamori.json';
+const GROK_DESKTOP = '.cursor/hooks.json';
+const guardsOf = (harness) => ({ claude: GUARD_NAMES, opencode: OPENCODE_GUARDS, grok: GROK_GUARDS })[harness] || [];
 const OPENCODE_PLUGIN = '.opencode/plugins/mamori-guard.js';
 // The files that guard the agent (hooks, their wiring, the OpenCode guard core and
 // plugin): doctor --strict fails on any drift of theirs (review of 07c4a83).
-const isGuardFile = (dest) => /^\.claude\/hooks\/|^\.codex\/(hooks\/|hooks\.json$)|^\.opencode\/(mamori\/(?!local\.json$)|plugins?\/mamori)/.test(dest);
+const isGuardFile = (dest) => /^\.claude\/hooks\/|^\.codex\/(hooks\/|hooks\.json$)|^\.opencode\/(mamori\/(?!local\.json$)|plugins?\/mamori)|^\.grok\/(mamori\/|hooks\/mamori\.json$)/.test(dest);
 const OPENCODE_HOOKS = '.opencode/mamori/hooks';
 const OPENCODE_ASK = 'mamori_review';
 
@@ -215,6 +223,18 @@ function corePlan(harness, sel) {
     plan.push(['harness/opencode/mamori-cost.js', OPENCODE_COST, 'mamori']);
     if (on.includes('wait')) plan.push(['bin/wait.sh', WAIT_SH, 'mamori']);
     plan.push(['harness/opencode/LIMITS.md', '.mamori/LIMITS.md', 'mamori']);
+  }
+  if (harness === 'grok') {
+    const on = GROK_GUARDS.filter((g) => !sel.guardsOff.includes(g));
+    if (on.length) {
+      plan.push(['harness/grok/hook.py', GROK_HOOK, 'mamori']);
+      for (const g of on) plan.push([`harness/claude/hooks/${GUARDS[g][0]}`, `.grok/mamori/hooks/${GUARDS[g][0]}`, 'mamori']);
+      plan.push(['harness/grok/hooks.json', GROK_WIRING, 'mamori']);
+      plan.push(['harness/grok/cursor-hooks.json', GROK_DESKTOP, 'user']);
+    }
+    plan.push(['harness/grok/config.toml', '.grok/config.toml', 'user']);
+    if (on.includes('wait')) plan.push(['bin/wait.sh', WAIT_SH, 'mamori']);
+    plan.push(['harness/grok/LIMITS.md', '.mamori/LIMITS.md', 'mamori']);
   }
   return plan;
 }
@@ -310,6 +330,8 @@ function renderText(src, text, sel, era = 'current') {
   if (src === 'harness/claude/settings.json' && guardsOff.length) text = unwireGuards(text, guardsOff);
   if (src === 'harness/opencode/mamori-guard.js')
     text = text.replace(/^const GUARDS = .*$/m, `const GUARDS = ${JSON.stringify(OPENCODE_GUARDS.filter((g) => !guardsOff.includes(g)))};`);
+  if (src === 'harness/grok/hook.py')
+    text = text.replace(/^GUARDS = .*$/m, `GUARDS = [${GROK_GUARDS.filter((g) => !guardsOff.includes(g)).map((g) => `"${g}"`).join(', ')}]`);
   return text;
 }
 
@@ -522,7 +544,7 @@ function legacyOwners(blockLines, cos, blocks = [], common = '') {
 }
 const realOr = (p) => { try { return fs.realpathSync(p); } catch { return path.resolve(p); } };
 // The first segment of a path mamori installs (relative to the install's directory).
-const INSTALL_HEAD = /^(\.claude|\.codex|\.opencode|\.agents|\.mamori|\.aly|AGENTS\.md|CLAUDE\.md|CLAUDE\.local\.md|opencode\.jsonc?)(\.|$)/;
+const INSTALL_HEAD = /^(\.claude|\.codex|\.opencode|\.grok|\.cursor|\.agents|\.mamori|\.aly|AGENTS\.md|CLAUDE\.md|CLAUDE\.local\.md|opencode\.jsonc?)(\.|$)/;
 // The directory of the install a block belongs to, inside its checkout: its [dir] mark, or
 // for a legacy block, read from its lines — what comes before the first segment mamori
 // installs (review of 44d8ce9: a sub-directory's block holding only
@@ -1006,6 +1028,7 @@ const MERGEABLE = {
   'harness/claude/CLAUDE.md': 'md', 'harness/claude/CLAUDE.short.md': 'md',
   'harness/claude/settings.json': 'json',
   'harness/opencode/opencode.json': 'json',
+  'harness/grok/cursor-hooks.json': 'json',
 };
 let HISTORY = null;
 // sels: the selections the recorded file may have been rendered for (the
@@ -1330,9 +1353,37 @@ function mergeOpencode(baseText, userText, nextText, keepYours = false) {
   }
   return { text: JSON.stringify(U, null, 2) + '\n', changes };
 }
-const JSON_MERGE = { 'harness/claude/settings.json': mergeSettings, 'harness/opencode/opencode.json': mergeOpencode };
+// .cursor/hooks.json: { version, hooks: { step: [entry, …] } }, each step's entries taken
+// as a set. The desktop app refuses a file that mixes its own entries with Claude-style
+// groups (an entry with a "hooks" list): not merged then, a proposal is written.
+function mergeCursorHooks(baseText, userText, nextText, keepYours = false) {
+  let B, U, N;
+  try { B = JSON.parse(baseText); U = JSON.parse(userText); N = JSON.parse(nextText); } catch { return null; }
+  if (![B, U, N].every(isObj) || (U.hooks !== undefined && !isObj(U.hooks))) return null;
+  const changes = [];
+  if (!threeWayKeys(B, U, N, new Set([...Object.keys(B), ...Object.keys(N)].filter((k) => k !== 'hooks')), '', changes, keepYours)) return null;
+  const uh = U.hooks || {};
+  if (Object.values(uh).some((l) => !Array.isArray(l) || l.some((e) => !isObj(e) || 'hooks' in e))) return null;
+  let added = 0, removed = 0;
+  for (const step of new Set([...Object.keys(B.hooks || {}), ...Object.keys(N.hooks || {})])) {
+    const key = (e) => JSON.stringify(e);
+    const b = (B.hooks?.[step] || []).map(key), n = (N.hooks?.[step] || []).map(key), u = (uh[step] || []).map(key);
+    const ours = (k) => JSON.parse(k).command === GROK_RUN;
+    const add = n.filter((k) => !b.includes(k) && !u.includes(k));
+    // taking mamori's back (remove): an entry you changed (a longer timeout) runs a script that is gone
+    const del = u.filter((k) => !n.includes(k) && (b.includes(k) || (keepYours && ours(k))));
+    if (!add.length && !del.length) continue;
+    uh[step] = u.filter((k) => !del.includes(k)).concat(add).map((k) => JSON.parse(k));
+    if (!uh[step].length) delete uh[step];
+    added += add.length; removed += del.length;
+  }
+  if (added || removed) changes.push(`hooks (+${added} -${removed})`);
+  if (Object.keys(uh).length || N.hooks !== undefined) U.hooks = uh; else delete U.hooks;
+  return { text: JSON.stringify(U, null, 2) + '\n', changes };
+}
+const JSON_MERGE = { 'harness/claude/settings.json': mergeSettings, 'harness/opencode/opencode.json': mergeOpencode, 'harness/grok/cursor-hooks.json': mergeCursorHooks };
 // The project files mamori merges into at init when they already exist.
-const MERGED_AT_INIT = { '.claude/settings.json': 'harness/claude/settings.json', 'opencode.json': 'harness/opencode/opencode.json' };
+const MERGED_AT_INIT = { '.claude/settings.json': 'harness/claude/settings.json', 'opencode.json': 'harness/opencode/opencode.json', [GROK_DESKTOP]: 'harness/grok/cursor-hooks.json' };
 
 // On remove, a settings.json mamori merged into at init (0.5): take back what
 // mamori added (three-way: base = the template recorded, next = the copy made
@@ -1368,27 +1419,56 @@ function restoreSettings(root, f, state, results) {
 // On remove: unwire the hook commands that point at an mamori hook no longer on
 // disk. Such a line is not inert: python3 exits 2 on a missing script, and
 // Claude Code reads exit 2 as "block" — every Bash call would be refused.
-const HOOK_RE = /\.claude\/hooks\/(guard_bash|guard_write|guard_browser|guard_merge|session_age|warn_ignored|guard_wait|guard_zone)\.py|\.codex\/hooks\/(guard-bash|guard-wait|bound-output|session-age)\.sh/;
-function unwireDeadHooks(root, text) {
+const HOOK_RE = /\.claude\/hooks\/(guard_bash|guard_write|guard_browser|guard_merge|session_age|warn_ignored|guard_wait|guard_zone)\.py|\.codex\/hooks\/(guard-bash|guard-wait|bound-output|session-age)\.sh|\.grok\/mamori\/hook\.py/;
+// Grok's one hook also refuses every call when a guard it runs is gone (`whole`: count that as gone).
+function hookGone(root, rel, whole = false) {
+  const t = readOr(path.join(root, rel));
+  if (!fs.existsSync(path.join(root, rel))) return true;
+  if (!whole || rel !== GROK_HOOK) return false;
+  try { return JSON.parse(t.match(/^GUARDS = (\[.*\])$/m)[1]).some((g) => !fs.existsSync(path.join(root, '.grok/mamori/hooks', GUARDS[g][0]))); } catch { return false; }
+}
+function unwireDeadHooks(root, text, whole = false) {
   let S;
   try { S = JSON.parse(text); } catch { return null; }
   if (!isObj(S) || !isObj(S.hooks)) return { text, count: 0 };
   let count = 0;
   for (const [ev, groups] of Object.entries(S.hooks)) {
     if (!Array.isArray(groups)) continue;
-    for (const g of groups) {
-      if (!Array.isArray(g?.hooks)) continue;
-      g.hooks = g.hooks.filter((h) => {
-        const m = typeof h?.command === 'string' && h.command.match(HOOK_RE);
-        if (!m || fs.existsSync(path.join(root, m[0]))) return true;
-        count++; return false;
-      });
-    }
-    S.hooks[ev] = groups.filter((g) => !Array.isArray(g?.hooks) || g.hooks.length);
+    const alive = (h) => {
+      const m = typeof h?.command === 'string' && h.command.match(HOOK_RE);
+      if (!m || !hookGone(root, m[0], whole)) return true;
+      count++; return false;
+    };
+    const before = count;
+    for (const g of groups) if (Array.isArray(g?.hooks)) g.hooks = g.hooks.filter(alive);
+    // .cursor/hooks.json: the entries themselves, no group
+    S.hooks[ev] = groups.filter((g) => (Array.isArray(g?.hooks) ? g.hooks.length || before === count : alive(g)));
     if (!S.hooks[ev].length) delete S.hooks[ev];
   }
   if (!Object.keys(S.hooks).length) delete S.hooks;
   return count ? { text: JSON.stringify(S, null, 2) + '\n', count } : { text, count: 0 };
+}
+
+// After a script went (remove, profile, update): no file a harness reads may still run it, whoever
+// edited that file and whatever .mamori.json says of it. Your own entries stay.
+const WIRINGS = ['.claude/settings.json', '.codex/hooks.json', GROK_WIRING, GROK_DESKTOP];
+function unwireGone(root, results, whole = false) {
+  for (const dest of WIRINGS) {
+    const p = path.join(root, dest), text = readOr(p);
+    if (!HOOK_RE.test(text)) continue;
+    if (isLink(p) || !insideRoot(root, dest)) {
+      if (unwireDeadHooks(root, text, whole)?.count !== 0) results.kept.push(`${dest}: a symbolic link, left as it is — it still runs mamori hooks whose script is gone: remove those lines by hand, or the calls they match may be refused`);
+      continue;
+    }
+    const u = unwireDeadHooks(root, text, whole);
+    if (u === null) { results.kept.push(`${dest}: unparsable — remove the lines that run mamori's hooks (.claude/hooks/guard_*.py, ${GROK_HOOK}…) by hand, or every call they match is blocked`); continue; }
+    if (!u.count) continue;
+    if (dest !== '.claude/settings.json' && Object.keys(JSON.parse(u.text)).every((k) => k === 'version' || k === 'description')) {
+      fs.rmSync(p); pruneEmptyDirs(root, path.dirname(dest));
+      results.kept = results.kept.filter((x) => !x.startsWith(`${dest}: `));
+      results.removed.push(`${dest} (only mamori's entries were left)`);
+    } else { fs.writeFileSync(p, u.text); results.updated.push(`${dest} (unwired ${u.count} mamori hook command(s) whose script is gone)`); }
+  }
 }
 
 const newResults = () => ({ written: [], skipped: [], conflicts: [], updated: [], removed: [], kept: [] });
@@ -1562,7 +1642,7 @@ async function pickCustom(args, harness, base, q, quiet) {
     const off = args['no-guard'].flatMap(parseModules);
     const bad = off.filter((g) => !GUARD_NAMES.includes(g));
     if (bad.length) return `unknown guard(s): ${bad.join(', ')} — guards: ${GUARD_NAMES.join(', ')}`;
-    if (harness === 'codex') return `--no-guard: guards are chosen one by one on Claude Code and OpenCode only (codex has its own fixed layer, see its LIMITS.md)`;
+    if (harness === 'codex') return `--no-guard: guards are chosen one by one on Claude Code, OpenCode and Grok Build only (codex has its own fixed layer, see its LIMITS.md)`;
     const absent = off.filter((g) => !guardsOf(harness).includes(g));
     if (absent.length) return `--no-guard ${absent.join(', ')}: no such guard on ${harness} (guards: ${guardsOf(harness).join(', ')}; see its LIMITS.md)`;
     sel.guardsOff = guardsOf(harness).filter((g) => off.includes(g));
@@ -1677,7 +1757,7 @@ function printCoverage(state) {
 function detectHarness(root) {
   const ex = (r) => fs.existsSync(path.join(root, r));
   const marks = [ex('.opencode') || ex('opencode.json') || ex('opencode.jsonc') ? 'opencode' : null, ex('.codex') ? 'codex' : null,
-    ex('.claude') || ex('CLAUDE.md') ? 'claude' : null].filter(Boolean);
+    ex('.grok') ? 'grok' : null, ex('.claude') || ex('CLAUDE.md') ? 'claude' : null].filter(Boolean);
   const marker = marks.length === 1 ? marks[0] : null;
   const bins = HARNESSES.filter((h) => has(h));
   return { marker, def: marker || (bins.length === 1 ? bins[0] : 'claude') };
@@ -2061,7 +2141,7 @@ async function cmdInit(args) {
   const wsFound = loadState(root) ? [] : reposUnder(root);
   let wsYes = true;
   if (wsFound.length >= 2 && !quiet) {
-    const a = (await q.ask(`This folder holds ${wsFound.length} repos (${wsFound.slice(0, 6).join(', ')}${wsFound.length > 6 ? ', …' : ''}). Make them one working zone — the agent works in all of them, wherever you start it? [Y/n] `)).trim().toLowerCase();
+    const a = (await q.ask(`This folder holds ${wsFound.length} repos (${wsFound.slice(0, 6).join(', ')}${wsFound.length > 6 ? ', …' : ''}). Make them one working zone — the agent works in all of them, ${harness === 'claude' ? 'wherever you start it' : 'started from this folder'}? [Y/n] `)).trim().toLowerCase();
     wsYes = a === '' || a === 'y' || a === 'yes';
   }
   const r = await resolveSelection(args, harness, { base: profileSelection('full'), ask: q, quiet });
@@ -2079,7 +2159,7 @@ async function cmdInit(args) {
   const workspace = wsFound.length >= 2 && wsYes;
   const wsRepos = workspace ? wsFound : [];
   if (workspace) sel.workspace = true;
-  if (workspace) console.log(`${c.green('i')} product folder: ${wsRepos.length} repos (${wsRepos.slice(0, 6).join(', ')}${wsRepos.length > 6 ? ', …' : ''}) — one working zone; start your agent here or inside one of them (edit repos in ${ZONES_FILE}).`);
+  if (workspace) console.log(`${c.green('i')} product folder: ${wsRepos.length} repos (${wsRepos.slice(0, 6).join(', ')}${wsRepos.length > 6 ? ', …' : ''}) — one working zone; ${harness === 'claude' ? 'start your agent here or inside one of them' : 'start your agent in this folder: inside one of the repos, no guard runs'} (edit repos in ${ZONES_FILE}).`);
 
   if (cache !== undefined && !CACHE_TTLS.includes(cache)) { console.error(c.red(`--cache ${cache}: expected ${CACHE_TTLS.join(', ')}`)); return 1; }
   if (cache !== undefined && !CACHE_FILE[harness]) { console.error(c.red(`--cache: Claude Code and OpenCode only (${harness}: no cache duration setting, see .mamori/LIMITS.md)`)); return 1; }
@@ -2205,11 +2285,11 @@ async function cmdInit(args) {
   if (canSetup && chain) {
     console.log('');
     const code = await cmdSetup({ dir: root, asker: q });
-    printNextSteps(harness, sel, { setupDone: code === 0, skills: sel.skills || sel.modules.length > 0 });
+    printNextSteps(root, harness, sel, { setupDone: code === 0, skills: sel.skills || sel.modules.length > 0 });
     return 0;
   }
   if (chain) q.close();
-  printNextSteps(harness, sel, { setupDone: false, canSetup, skills: sel.skills || sel.modules.length > 0 });
+  printNextSteps(root, harness, sel, { setupDone: false, canSetup, skills: sel.skills || sel.modules.length > 0 });
   if (AGENT_INIT) printAgentNote(sel, noImport);
   return 0;
 }
@@ -2227,7 +2307,7 @@ function printAgentNote(sel, noImport) {
   console.log(c.dim(`  From now on update, remove, profile, add and retire are the human's: they refuse to run without a terminal. Agent: pass these lines on as they are.`));
 }
 
-function printNextSteps(harness, sel, { setupDone = false, canSetup = true, skills = false } = {}) {
+function printNextSteps(root, harness, sel, { setupDone = false, canSetup = true, skills = false } = {}) {
   console.log(`\n${c.bold('Next:')}`);
   let n = 1;
   if (sel.contract !== 'none' && !setupDone)
@@ -2244,6 +2324,13 @@ function printNextSteps(harness, sel, { setupDone = false, canSetup = true, skil
     console.log(sel.guardsOff.length < OPENCODE_GUARDS.length
       ? `  ${n++}. OpenCode: the guards run as a plugin (${OPENCODE_PLUGIN}), which needs python3. What they do not cover: .mamori/LIMITS.md.`
       : `  ${n++}. OpenCode: every guard left out — no plugin installed. Read .mamori/LIMITS.md.`);
+  if (harness === 'grok') {
+    const top = spawnSync('git', ['-C', root, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' });
+    if (top.status === 0 && realOr(top.stdout.trim()) !== realOr(root))
+      console.log(`  ${n++}. ${c.yellow('Not the repository\'s root')} (${top.stdout.trim()}): Grok runs project hooks from the root, where mamori's script is not, and refuses every call. \`${MC('remove')}\` here, then install at the root.`);
+    console.log(`  ${n++}. ${c.bold('Trust this folder in Grok')}, or its terminal runs WITHOUT the guards and the contract: \`/hooks-trust\` in a session, or \`grok --trust\` once, from the repository's root. That is your decision (it also allows the repo's MCP servers and skills): mamori never makes it for you.`);
+    console.log(`  ${n++}. The desktop app reads .cursor/hooks.json by itself. That side is written from its docs, not tested in the app: .mamori/LIMITS.md. Both need python3.`);
+  }
   console.log(`  ${n++}. Start your agent as usual. A guard that refuses something says why; ${c.bold(MC('doctor'))} checks the install, ${c.bold(MC('remove'))} undoes it.`);
   if (skills) console.log(TRUST_GATE_NOTE);
   console.log(c.dim(`\n${c.bold(MC('profile'))} shows what this install covers; ${c.bold(MC('update'))} after upgrading mamori.`));
@@ -2524,12 +2611,8 @@ function syncPass(root, state, results, { prevSel = null, why = 'no longer shipp
   if (state.harness === 'claude') rewireGuards(root, state, results);
   // A settings file must not wire a mamori hook whose script is gone (python3
   // exits 2 = every matching call blocked): the template change above unwires
-  // it in the usual case, this catches a settings file that could not merge.
-  const sp = path.join(root, '.claude/settings.json');
-  if (state.harness === 'claude' && fs.existsSync(sp) && !isLink(sp) && !pendingNew(sp)) {
-    const u = unwireDeadHooks(root, fs.readFileSync(sp, 'utf8'));
-    if (u && u.count) { fs.writeFileSync(sp, u.text); results.updated.push(`.claude/settings.json (unwired ${u.count} mamori hook command(s) whose script is gone)`); }
-  }
+  // it in the usual case, this catches a file you edited, or that could not merge.
+  unwireGone(root, results);
 }
 
 async function cmdUpdate(args) {
@@ -2682,7 +2765,7 @@ async function cmdRemove(args) {
     // Rehearsal on a copy of mamori's own files (review 2026-11-30: `remove --dry-run --yes`
     // used to remove for real): same decisions, nothing touched in the project.
     const tmp = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'mamori-remove-'));
-    const rels = new Set([STATE_FILE, OLD_STATE_FILE, SETUP_AGENT, `${STATE_DIR}/wiki-review.lock`, `${OLD_STATE_DIR}/wiki-review.lock`]);
+    const rels = new Set([STATE_FILE, OLD_STATE_FILE, SETUP_AGENT, ...WIRINGS, `${STATE_DIR}/wiki-review.lock`, `${OLD_STATE_DIR}/wiki-review.lock`]);
     for (const f of (state.files || []).filter((x) => !unsafeEntry(x))) for (const x of [f.dest, f.dest + NEW, f.dest + OLD_NEW, f.dest + BEFORE, f.backup]) if (x) rels.add(x);
     if (state.cacheFile?.dest) rels.add(state.cacheFile.dest);
     for (const r of rels) {
@@ -2768,13 +2851,10 @@ function removeIn(root, state, { dry }) {
     }
   }
   // A kept settings file must not wire hooks that are gone (exit 2 = block).
+  unwireGone(root, results, true);
   for (const dest of keptUser) {
     const p = path.join(root, dest);
-    if (dest.endsWith('settings.json')) {
-      const u = unwireDeadHooks(root, fs.readFileSync(p, 'utf8'));
-      if (u === null) results.kept.push(`${dest}: unparsable — remove the mamori hook lines (.claude/hooks/guard_*.py…) by hand, or every call they match is blocked`);
-      else if (u.count) { fs.writeFileSync(p, u.text); results.updated.push(`${dest} (unwired ${u.count} mamori hook command(s) whose script is gone)`); }
-    } else if (dest === 'opencode.json') {
+    if (dest === 'opencode.json') {
       if (fs.readFileSync(p, 'utf8').includes(OPENCODE_ASK))
         results.kept.push(`${dest}: still declares the "${OPENCODE_ASK}" rule (inert without mamori's plugin) — delete that line if you keep the file`);
     } else if (/\.md$/.test(dest)) {
@@ -2925,6 +3005,45 @@ function doctorOpencode(root, state, broken, drift, info) {
   else info.push(`opencode ${v}: to see OpenCode load it, run \`opencode plugin list\` here (mamori.guard should be listed; it starts OpenCode's service).`);
 }
 
+// Grok Build: the wiring of its two surfaces, and what only the human can do (trust).
+const grokEntries = (H) => Object.entries((isObj(H) && H.hooks) || {}).flatMap(([ev, l]) => (Array.isArray(l) ? l : []).map((e) => [ev, e]));
+// true / false / null (cannot tell). Read only: mamori never writes Grok's trust store.
+function grokTrusted(root) {
+  if (process.env.GROK_FOLDER_TRUST === '0') return true;
+  const store = readOr(path.join(process.env.GROK_HOME || path.join(os.homedir(), '.grok'), 'trusted_folders.toml'));
+  let folder = null;
+  const trusted = new Set();
+  for (const l of store.split('\n')) {
+    const h = l.match(/^\s*\[folders\.("(?:[^"\\]|\\.)*"|'[^']*')\]/);
+    if (h) { try { folder = h[1][0] === '"' ? JSON.parse(h[1]) : h[1].slice(1, -1); } catch { folder = null; } } else if (/^\s*\[/.test(l)) folder = null;
+    else if (folder && /^\s*trusted\s*=\s*true\b/.test(l)) trusted.add(realOr(folder));
+  }
+  if (trusted.has(realOr(root))) return true;
+  // Trust given to the main checkout covers its linked worktrees (seen on 2.0.25).
+  const git = spawnSync('git', ['-C', root, 'rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8' });
+  if (git.status === 0 && path.basename(git.stdout.trim()) === '.git' && trusted.has(realOr(path.dirname(git.stdout.trim())))) return true;
+  return has('grok') ? false : null;
+}
+function doctorGrok(root, state, broken, drift, todo, info) {
+  if (state.guardsOff.length) info.push(`guards left out by this selection: ${state.guardsOff.join(', ')} (\`${MC('profile')}\` shows what that leaves uncovered).`);
+  const wired = [GROK_WIRING, GROK_DESKTOP].filter((f) => readOr(path.join(root, f)).includes(GROK_HOOK));
+  if (wired.length && hookGone(root, GROK_HOOK, true))
+    broken.push(`${wired.join(', ')}: runs ${GROK_HOOK}, which is gone or lacks one of its guards — Grok refuses every call it checks. \`${MC('update')}\`, or delete those entries by hand`);
+  if (GROK_GUARDS.every((g) => state.guardsOff.includes(g))) { info.push('Grok Build: every guard left out — no hook, the guards are prose in AGENTS.md only.'); return; }
+  if (!has('python3')) broken.push('python3 not found on PATH — the Grok hook cannot run: every call it checks is refused (failClosed)');
+  const top = spawnSync('git', ['-C', root, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' });
+  if (top.status === 0 && realOr(top.stdout.trim()) !== realOr(root))
+    broken.push(`not the repository's root (${top.stdout.trim()}) — Grok runs project hooks from the root, where ${GROK_HOOK} is not: it refuses every call. Install mamori at the root`);
+  const trust = grokTrusted(root);
+  if (trust === false) todo.push('this folder is not trusted in Grok: its terminal ignores the guards, the permissions and the contract. Run `/hooks-trust` in a session here, or `grok --trust` once (yours to decide; mamori does not do it)');
+  else info.push(trust ? 'Grok terminal: this folder is trusted. `/hooks` or `grok inspect` shows mamori\'s hooks loaded.' : 'Grok\'s terminal runs project hooks only in a trusted folder (`/hooks-trust`, or `grok --trust` once).');
+  if (/guard_(bash|write)\.py/.test(readOr(path.join(root, '.claude/settings.json'))))
+    drift.push('.claude/settings.json wires mamori\'s Claude Code guards too: Grok reads both files, so each guard runs twice (same verdicts; the wait guard counts a poll twice). Keep one install: the Claude Code one also works in Grok');
+  if (workspaceRepos(root).length) info.push('product folder: start Grok in this folder. Inside one of its repos, no guard runs.');
+  info.push(`Grok desktop app: ${GROK_DESKTOP} is written from its docs, not tested in the app (LIMITS.md).`);
+  info.push('cost: compaction and shell output bounds are personal in Grok (~/.grok/config.toml), a project cannot set them; LIMITS.md gives the lines.');
+}
+
 // What makes the guards run, read from disk and compared with this version's own
 // templates, whatever .mamori.json says about ownership or conflicts.
 function activationCheck(root, state) {
@@ -2975,6 +3094,17 @@ function activationCheck(root, state) {
           guardDrift = true;
         }
       }
+    }
+  }
+  if (state.harness === 'grok' && GROK_GUARDS.some((g) => !state.guardsOff.includes(g))) {
+    // The desktop app's file is yours, merged into: every entry of mamori's, as mamori writes it.
+    // A timeout of yours is fine: failClosed refuses the call when it runs out.
+    const got = grokEntries(readJsonOr(path.join(root, GROK_DESKTOP)));
+    const missing = grokEntries(readJsonOr(path.join(TPL, 'harness/grok/cursor-hooks.json'))).filter(([ev, w]) =>
+      !got.some(([gev, e]) => gev === ev && e?.command === w.command && e.failClosed === true && (!e.matcher || e.matcher === w.matcher)));
+    if (missing.length) {
+      drift.push(`${GROK_DESKTOP}: ${missing.map(([ev]) => ev).join(', ')} not wired as mamori ${CLI_VERSION} wires it — the desktop app runs without that guard (\`${MC('update')}\`, or merge ${GROK_DESKTOP}${NEW})`);
+      guardDrift = true;
     }
   }
   if (state.harness === 'codex') {
@@ -3187,6 +3317,7 @@ async function cmdDoctor(args) {
   }
 
   if (state.harness === 'opencode') doctorOpencode(root, state, broken, drift, info);
+  if (state.harness === 'grok') doctorGrok(root, state, broken, drift, todo, info);
   // Working zones (0.5.2): the perimeter, the zones files in effect, a recorded one gone.
   for (const l of zonesReport(root, state)) if (l.startsWith('TO DO ')) todo.push(l.slice(6)); else (/GONE/.test(l) ? broken : info).push(l);
   if (state.harness === 'claude') for (const [k, v] of syncLinks(root, state, { dry: true })) if (k === 'info') info.push(v); else if (k !== 'removed') drift.push(k === 'kept' ? v : `${v.replace(/ \(.*$/, '')}: missing or outdated — \`${MC('update')}\` writes it`);
@@ -3230,7 +3361,7 @@ async function cmdDoctor(args) {
   for (const t of todo) console.log(`  ${c.yellow('◦ TO DO')}   ${t}`);
   for (const d of drift) console.log(`  ${c.yellow('~ DRIFT')}   ${d}`);
   for (const i of info) console.log(`  ${c.dim('· info')}    ${i}`);
-  if (!broken.length && !drift.length) console.log(`  ${c.green('✓')} core is healthy${todo.length ? ` (the guards run; the contract waits for \`${MC('setup')}\`)` : ''}.`);
+  if (!broken.length && !drift.length) console.log(`  ${c.green('✓')} core is healthy${state.harness === 'grok' && grokTrusted(root) === false ? ' (installed, but Grok\'s terminal ignores it until you trust the folder: above)' : todo.length ? ` (the guards run; the contract waits for \`${MC('setup')}\`)` : ''}.`);
   console.log('');
   if (checkFailed) console.log(`  ${c.yellow('!')} ${c.bold(MC('setup --check'))} fails on AGENTS.md (above)${args.strict ? ': --strict exits 1, as it does' : ''}.`);
   if (guardDrift) console.log(`  ${c.yellow('!')} a guard file drifted (above)${args.strict ? ': --strict exits 1 — in CI, this is the line that catches a rewritten guard' : ''}.`);
@@ -3605,7 +3736,7 @@ async function cmdSetup(args) {
     fs.mkdirSync(path.join(root, STATE_DIR), { recursive: true });
     writeOwn(path.join(root, SETUP_AGENT), agentDirective(cli, d), false);
     syncExclude(root, state); // off git status: it is the agent's working note, with your paths
-    console.log(`Wrote ${SETUP_AGENT}. In your agent (Claude Code, Codex, OpenCode), say:\n`);
+    console.log(`Wrote ${SETUP_AGENT}. In your agent (Claude Code, Codex, OpenCode, Grok Build), say:\n`);
     console.log(`  ${c.bold(`Read ${SETUP_AGENT} and follow it.`)}\n`);
     console.log(c.dim(`It fills the slots with you, shows the diff, then runs \`${cli} setup --check\` (exit 0 = done). Delete the file afterwards, or \`${MC('remove')}\` does.`));
     return 0;
@@ -3717,7 +3848,7 @@ function parseArgs(argv) {
 
 const USAGE = `${c.bold('mamori')} — a protective layer for your coding agents (v${CLI_VERSION})
 ${ME === 'mamori' ? '' : `\n  Installed through npx: type ${c.bold(ME)} where this help says mamori.\n`}
-  mamori init [--yes] [--dry-run] [--local] [--replace] [--harness claude|codex|opencode] [--profile light|full|custom] [--modules …] [--dir path]
+  mamori init [--yes] [--dry-run] [--local] [--replace] [--harness claude|codex|opencode|grok] [--profile light|full|custom] [--modules …] [--dir path]
       Install. Interactive by default (a few questions, then setup); --yes = claude, profile light.
       --dry-run  list what would be written, write nothing
       --local    a trial for you only: mamori's files go in .git/info/exclude (off git status, off your team's repo)
@@ -3728,7 +3859,7 @@ ${ME === 'mamori' ? '' : `\n  Installed through npx: type ${c.bold(ME)} where th
              + modules (default delivery,memory)
       light  guardrails + doctor + LIMITS + the short contract; no skill, no module
       custom piece by piece: --contract full|short|none --skills yes|no
-             --modules … --no-guard <${GUARD_NAMES.join('|')}> (repeatable, Claude Code; OpenCode: ${OPENCODE_GUARDS.join(', ')})
+             --modules … --no-guard <${GUARD_NAMES.join('|')}> (repeatable, Claude Code; OpenCode: ${OPENCODE_GUARDS.join(', ')}; Grok Build: ${GROK_GUARDS.join(', ')})
       --cache 5m|1h  prompt cache duration, Claude Code (.claude/settings.local.json) or OpenCode (.opencode/mamori/local.json), yours, not committed:
              1h if you run several sessions in parallel and come back after 5-15 min breaks; asked if not --yes
   mamori setup [--yes] [--dry-run] [--critical a/,b/] [--prod-url URL] [--test-cmd CMD]
@@ -3799,13 +3930,14 @@ function installTraces(root) {
     if (fs.existsSync(path.join(d, '.git')) || path.dirname(d) === d) break;
   }
   for (const rel of ['.mamori', '.aly', '.claude/hooks/guard_bash.py', '.claude/hooks/guard_write.py', '.codex/hooks/guard-bash.sh',
-    OPENCODE_PLUGIN, '.opencode/plugin/mamori-guard.js', '.opencode/mamori', 'AGENTS.md' + NEW]) if (ex(rel)) out.push(rel);
-  for (const dir of ['', '.claude', '.codex', '.opencode']) {
+    OPENCODE_PLUGIN, '.opencode/plugin/mamori-guard.js', '.opencode/mamori', '.grok/mamori', GROK_WIRING, 'AGENTS.md' + NEW]) if (ex(rel)) out.push(rel);
+  for (const dir of ['', '.claude', '.codex', '.opencode', '.grok', '.cursor']) {
     let names = []; try { names = fs.readdirSync(path.join(root, dir)); } catch { /* none */ }
     for (const n of names.sort()) if (n.endsWith(BEFORE)) out.push(path.join(dir, n));
   }
   if (has('.claude/settings.json', /\.claude\/hooks\/guard_/)) out.push('.claude/settings.json (mamori\'s hooks wired)');
   if (has('.codex/hooks.json', /\.codex\/hooks\/guard-|mamori/)) out.push('.codex/hooks.json (mamori\'s hooks wired)');
+  if (has(GROK_DESKTOP, /\.grok\/mamori/)) out.push(`${GROK_DESKTOP} (mamori's entries)`);
   for (const f of ['opencode.json', 'opencode.jsonc']) if (has(f, new RegExp(`${OPENCODE_ASK}|mamori-guard|\\.opencode/mamori`))) out.push(`${f} (mamori's entries)`);
   // Copies in the clone's git dir: this directory's only (their name starts with its path in
   // the checkout; another sub-directory's install is not this one's). Under a --dir not
@@ -3814,7 +3946,7 @@ function installTraces(root) {
   if (gm) {
     const enc = gm.enc + path.relative(base, path.resolve(root)).split(path.sep).filter(Boolean).map((x) => x + '__').join('');
     let names = []; try { names = fs.readdirSync(gm.dir); } catch { /* none */ }
-    const mine = names.filter((n) => n.startsWith(enc) && /^(\.claude__|\.codex__|\.opencode__|\.mamori|opencode\.jsonc?\.|AGENTS\.md\.)/.test(n.slice(enc.length)));
+    const mine = names.filter((n) => n.startsWith(enc) && /^(\.claude__|\.codex__|\.opencode__|\.grok__|\.cursor__|\.mamori|opencode\.jsonc?\.|AGENTS\.md\.)/.test(n.slice(enc.length)));
     if (mine.length) out.push(`${path.relative(me, path.join(gm.dir, mine[0]))} (a copy of your file, kept by mamori)`);
   }
   const g = gitExcludePath(base);

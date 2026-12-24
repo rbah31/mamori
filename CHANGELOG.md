@@ -1,6 +1,35 @@
 # Changelog
 
-What changes for you in each version. Release notes: [0.5.2](docs/RELEASE-NOTES-0.5.2.md).
+What changes for you in each version. Release notes: [0.5.3](docs/RELEASE-NOTES-0.5.3.md), [0.5.2](docs/RELEASE-NOTES-0.5.2.md).
+
+## 0.5.3 — Grok Build (2026-12-24)
+
+### Changed
+
+- **The shell guard refuses what hits the machine itself**: formatting or overwriting a disk, stopping the machine,
+  deleting the crontab, `chmod 777`, a download piped to a shell. It also reads the `sudo`, `timeout` and `bash -c` forms.
+  What it does not read: `.mamori/LIMITS.md`.
+- **A git worktree created beside the project**: writes there are still refused, now with the way out (a temp dir). On
+  Claude Code the agent is told at `git worktree add` already.
+- `.claude/CLAUDE.md` of the light profile is the import line alone.
+
+### Added
+
+- **Grok Build.** `mamori init --harness grok` guards its terminal (`grok`) and, from its docs only, its desktop app
+  (ex-Cursor), with the same guard scripts. The terminal reads them once you trust the folder, which stays your
+  decision. What is tested and what isn't: `.mamori/LIMITS.md`.
+
+### Fixed
+
+- **A repo installed for Claude Code and opened in Grok had an inert shell guard** (it did not know Grok's tool names):
+  `rm -rf` or a write outside the repo, `git push origin +main` and `git reset --hard` on a dirty tree went through.
+  For shell commands only the deny rules applied (`git push --force`, `chmod 777`), with the wait guard. File edits were guarded;
+  file deletions, and MCP resources saved to a file, were not checked. All are guarded after `mamori update`.
+- **`remove` and `profile` no longer leave a hook wired to a script that is gone** when you had edited the wiring file:
+  the agent would then have refused every call. Your own entries stay.
+- **On every agent, a plain search or commit message that quotes `rm -rf /` is no longer refused**
+  (`grep -rn 'rm -rf /' docs`, `git commit -m "…"`). Still refused: a line that could run that text (a pipe into a
+  shell, a substitution, an output kept in a file), and commands the guard does not know as readers (`echo`, `gh`, `awk`…).
 
 ## 0.5.2 — working zones (2026-12-22)
 

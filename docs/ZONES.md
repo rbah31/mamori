@@ -25,7 +25,7 @@ npx -y @rbah31/mamori init        # finds the 3 repos, asks whether to make them
 | write in another project, outside `my-product/` | refused |
 | force-push, in any of the repos | refused |
 
-On Claude Code, start it in the folder or inside any of the repos. On OpenCode and Codex, start it in the folder.
+On Claude Code, start it in the folder or inside any of the repos. On OpenCode, Codex and Grok Build, start it in the folder.
 
 To add a repo later, list it in `.mamori/zones.toml`, then run `npx -y @rbah31/mamori update`:
 
@@ -36,7 +36,7 @@ repos = ["api", "front", "infra"]
 
 ## Kubernetes clusters
 
-Off until you ask for it. Works on Claude Code and OpenCode 2, not on Codex yet.
+Off until you ask for it. Works on Claude Code, OpenCode 2 and Grok Build, not on Codex yet.
 
 **1. Say which clusters are which**, in `.mamori/zones.toml` (create the file if it isn't there). The names are
 matched against your kube contexts:
@@ -76,7 +76,7 @@ Show the human the command and its effect; the change goes through the team's ow
 
 ## Good to know
 
-- **The zones file is yours.** The agent's edits to it are refused on Claude Code and OpenCode.
+- **The zones file is yours.** The agent's edits to it are refused on Claude Code, OpenCode and Grok Build.
 - **For all your projects at once**, put your Kubernetes zones in `~/.config/mamori/zones.toml`. When two files
   disagree, the strictest rule wins.
 - **It catches mistakes; it is not access control.** Give your agent a kubeconfig with no rights on production.

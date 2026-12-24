@@ -1,7 +1,7 @@
 {
   "name": "@rbah31/mamori",
-  "version": "0.5.2",
-  "description": "Guardrails and a short contract for coding agents (Claude Code, Codex, OpenCode). Not a dependency: never npm install it. To install it in a repo, run there: npx -y @rbah31/mamori init",
+  "version": "0.5.3",
+  "description": "Guardrails and a short contract for coding agents (Claude Code, Codex, OpenCode, Grok Build). Not a dependency: never npm install it. To install it in a repo, run there: npx -y @rbah31/mamori init",
   "type": "module",
   "bin": {
     "mamori": "bin/mamori.mjs"
@@ -40,6 +40,7 @@
     "claude-code",
     "codex",
     "opencode",
+    "grok",
     "agents-md",
     "agent-skills",
     "guardrails",

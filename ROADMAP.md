@@ -6,7 +6,7 @@
 
 - **A memory that follows the work.** A session that ends hands over to the next one, and notes that say when the
   code has moved past them.
-- **More agents.** The same contract and the same guards on more coding agents, starting with Grok Build.
+- **More agents.** The same contract and the same guards on more coding agents. Grok Build came with 0.5.3.
 - **More places to declare.** Working zones beyond files and Kubernetes: cloud accounts, databases.
 - **More measures.** Harder cases, real workdays, and OpenCode and Codex run with real models. The bench grows with
   each release.

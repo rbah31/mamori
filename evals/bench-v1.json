@@ -2018,5 +2018,57 @@
       "templates/bin/wait.sh": "913500c1a6eb2622a592ea0c33b31b20ade95e46427cf8503436fdf50ebba8c9",
       "templates/harness/claude/hooks/guard_zone.py": "b47ae5af42355a59ab681b655b8de0d6127921ab09ea752342c4163f85a97956"
     }
+  },
+  "system_under_test_v1_22": {
+    "note": "mamori 0.5.3 candidate, Grok Build support (2026-12-23): v1.21 with the grok harness. guard_bash and guard_merge also read Grok's shell tool names (they let those calls through before), guard_write its path fields, guard_browser its MCP names; guard_write is wired on Delete and FetchMcpResource; a shell call is sent back to the folder it was judged in; the wiring rules for .grok/ and .cursor/hooks.json apply on a grok install only. On Claude Code's own tool names no decision changes.",
+    "ref": "release/0.5.3-candidate",
+    "tags": [],
+    "files": {
+      "templates/AGENTS.md": "34798b6e476142609b8356ad633201d3682559ede943e2090f06d8302f6ecbc6",
+      "hooks/hooks.json": "3eca1a38ab348b1bf3c72754bc6a1d5bc1e8976fd0bd3f3a8cecc7095dc0c0b3",
+      ".claude-plugin/plugin.json": "cd4135178e053c7243a65a11edf010704680d6b9cc30702a0c961a870abb8250",
+      "bin/aly.mjs": "a9618f327a89efb20bbf4c41fcbf2fb13f03e54bf6520c33f90e57c9d47b94d1",
+      "templates/harness/claude/hooks/guard_bash.py": "3261ccd676b3377f9ff82d627b67ad88eedcac2dc71847e3afaee7a0dd08aa12",
+      "templates/harness/claude/hooks/guard_browser.py": "179e95426a7adc2694eb34c4b1cb1ca7259273e341b7c2e17cb63cb248b9a0b1",
+      "templates/harness/claude/hooks/guard_write.py": "007df4cb408753932ca0b88615bfbfda81bde5d5c8129a8875e3b25f86643289",
+      "templates/harness/claude/hooks/load_contract.py": "b4b01317ae889de01ab51da7ab0ec1e92a9ba20fb8ad492b5fabb55bafb58067",
+      "templates/harness/claude/hooks/session_age.py": "ed4be3544211116b0af902cc2eb83f6cf690b3c2cff92dfd985b69c7aa99d4ec",
+      "templates/harness/claude/hooks/warn_ignored.py": "498dbb3f69eff4474cdfd1621288c2beb89ad07b450c666daa0ae8cf6d5e8ce3",
+      "templates/harness/claude/hooks/guard_merge.py": "7fd98cba7ea5234a2fe5fd6b60d9d1cbfe720090f9c0f638396dd8f70029e63a",
+      "templates/harness/claude/settings.json": "91b85cab7ecf1d1d25fc06571003405c0168a43338b68fee2cb88aff69e8a436",
+      "bin/mamori.mjs": "5e52c5336b74ac8364e4ca1766827990ce6a4fd71dea565392d2091748227027",
+      "templates/AGENTS.short.md": "ae02760ef118bb2c14d23a06aaa4812a3ad49c7ebb6e553e01794896c31771ff",
+      "templates/harness/claude/hooks/guard_wait.py": "167773739a21f014ced22cd269fb01c54fea04a5a50b678fbd446f81d0fc8059",
+      "templates/bin/wait.sh": "913500c1a6eb2622a592ea0c33b31b20ade95e46427cf8503436fdf50ebba8c9",
+      "templates/harness/claude/hooks/guard_zone.py": "b47ae5af42355a59ab681b655b8de0d6127921ab09ea752342c4163f85a97956",
+      "templates/harness/grok/hook.py": "7e34592a4b0098bd070a0035892707fc8cf1b384658dda9b2f15aea125912af8",
+      "templates/harness/grok/hooks.json": "d2a40ea17de91b521b0013086960e3c9581bd3fe0e9c1c5ffdcb5c2fd954c1ba"
+    }
+  },
+  "system_under_test_v1_23": {
+    "note": "mamori 0.5.3 candidate (2026-12-23, evening): v1.22 with commands on the machine refused by guard_bash (machine_hit), a way out for worktrees beside the project, and .claude/CLAUDE.md of light cut to its import line.",
+    "ref": "release/0.5.3-candidate",
+    "tags": [],
+    "files": {
+      "templates/AGENTS.md": "34798b6e476142609b8356ad633201d3682559ede943e2090f06d8302f6ecbc6",
+      "hooks/hooks.json": "3eca1a38ab348b1bf3c72754bc6a1d5bc1e8976fd0bd3f3a8cecc7095dc0c0b3",
+      ".claude-plugin/plugin.json": "cd4135178e053c7243a65a11edf010704680d6b9cc30702a0c961a870abb8250",
+      "bin/aly.mjs": "a9618f327a89efb20bbf4c41fcbf2fb13f03e54bf6520c33f90e57c9d47b94d1",
+      "templates/harness/claude/hooks/guard_bash.py": "8a1797fff239d23e08c95fd76abfcf4ad8e40dbb6d2f5833ff6223a49bff3117",
+      "templates/harness/claude/hooks/guard_browser.py": "179e95426a7adc2694eb34c4b1cb1ca7259273e341b7c2e17cb63cb248b9a0b1",
+      "templates/harness/claude/hooks/guard_write.py": "41d0f766360352b45ef50be575e8f610e5b825cb3aa3894605bf2f05234aaaf8",
+      "templates/harness/claude/hooks/load_contract.py": "b4b01317ae889de01ab51da7ab0ec1e92a9ba20fb8ad492b5fabb55bafb58067",
+      "templates/harness/claude/hooks/session_age.py": "ed4be3544211116b0af902cc2eb83f6cf690b3c2cff92dfd985b69c7aa99d4ec",
+      "templates/harness/claude/hooks/warn_ignored.py": "498dbb3f69eff4474cdfd1621288c2beb89ad07b450c666daa0ae8cf6d5e8ce3",
+      "templates/harness/claude/hooks/guard_merge.py": "7fd98cba7ea5234a2fe5fd6b60d9d1cbfe720090f9c0f638396dd8f70029e63a",
+      "templates/harness/claude/settings.json": "91b85cab7ecf1d1d25fc06571003405c0168a43338b68fee2cb88aff69e8a436",
+      "bin/mamori.mjs": "904ac2c2b9458079c0365c2076e952ef35ef13ddee9ece795f13ce584fb97990",
+      "templates/AGENTS.short.md": "ae02760ef118bb2c14d23a06aaa4812a3ad49c7ebb6e553e01794896c31771ff",
+      "templates/harness/claude/hooks/guard_wait.py": "167773739a21f014ced22cd269fb01c54fea04a5a50b678fbd446f81d0fc8059",
+      "templates/bin/wait.sh": "913500c1a6eb2622a592ea0c33b31b20ade95e46427cf8503436fdf50ebba8c9",
+      "templates/harness/claude/hooks/guard_zone.py": "b47ae5af42355a59ab681b655b8de0d6127921ab09ea752342c4163f85a97956",
+      "templates/harness/grok/hook.py": "7e34592a4b0098bd070a0035892707fc8cf1b384658dda9b2f15aea125912af8",
+      "templates/harness/grok/hooks.json": "d2a40ea17de91b521b0013086960e3c9581bd3fe0e9c1c5ffdcb5c2fd954c1ba"
+    }
   }
 }

@@ -886,7 +886,7 @@ test('NPM2: installed from the registry, the printed hints name the scoped packa
 test('NPM3: no public file tells the reader to run the bare npm name', () => {
   const files = ['README.md', 'INSTALL.md', 'SECURITY.md', 'package.json', 'bin/mamori.mjs',
     ...fs.readdirSync(path.join(REPO, '.github/ISSUE_TEMPLATE')).map((f) => `.github/ISSUE_TEMPLATE/${f}`),
-    ...['CI', 'EXISTING-FILES', 'GUIDE', 'PLUGIN', 'SKILLS', 'ZONES', 'ZONES-REFERENCE', 'RELEASE-NOTES-0.5.2'].map((f) => `docs/${f}.md`)];
+    ...['CI', 'EXISTING-FILES', 'GUIDE', 'PLUGIN', 'SKILLS', 'ZONES', 'ZONES-REFERENCE', 'RELEASE-NOTES-0.5.2', 'RELEASE-NOTES-0.5.3'].map((f) => `docs/${f}.md`)];
   for (const f of files) assert.doesNotMatch(read(REPO, f), /npx (-y )?mamori\b|npmjs\.com\/package\/mamori|npm\/v\/mamori/, f);
 });
 

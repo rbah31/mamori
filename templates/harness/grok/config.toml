@@ -1,0 +1,36 @@
+# mamori — project settings for Grok Build's terminal (read once the folder is trusted).
+# Grok reads only MCP servers, plugins, permissions, env and this MCP cap from a project
+# file; compaction and shell output limits are yours, in ~/.grok/config.toml (.mamori/LIMITS.md).
+
+[permission]
+# A second net in front of the guards, not the wall. No rule with a * in the middle of `git push`: Grok matches
+# it across && and |, so a push followed by `docker compose -f` was refused. The shell guard reads those.
+deny = [
+  "Bash(rm -rf / *)",
+  "Bash(rm -rf ~ *)",
+  "Bash(rm -rf ~/ *)",
+  "Bash(git push --force *)",
+  "Bash(git push -f *)",
+  "Bash(chmod 777 *)",
+  "Bash(chmod -R 777 *)",
+  "Bash(curl * | sh)",
+  "Bash(curl * | bash)",
+  "Bash(wget * | sh)",
+  "Bash(mkfs *)",
+  "Bash(mkfs.*)",
+  "Bash(dd *of=/dev/sd*)",
+  "Bash(dd *of=/dev/nvme*)",
+  "Bash(dd *of=/dev/disk*)",
+  "Bash(dd *of=/dev/rdisk*)",
+  "Bash(shutdown *)",
+  "Bash(reboot *)",
+  "Bash(crontab -r *)",
+  "Read(.env)",
+  "Read(.env.*)",
+  "Read(**/*.pem)",
+  "Read(**/secrets/**)",
+]
+
+[mcp]
+# Cost layer: an MCP result past this is cut before the model reads it.
+max_output_bytes = 16384

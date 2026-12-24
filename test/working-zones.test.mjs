@@ -505,3 +505,13 @@ test('old gaps: the Codex shell guard runs the Claude Code guard too (same refus
   for (const c of ['ls -la', 'touch f.txt', 'git status', 'mkdir -p build && echo x > build/out.txt', 'npx mamori doctor'])
     assert.equal(codex(c).code, 0, c);
 });
+
+test('review of 23/12: only Claude Code is told it can start inside a repo; elsewhere no guard runs there', () => {
+  for (const [harness, ok] of [['claude', true], ['grok', false], ['opencode', false], ['codex', false]]) {
+    const d = product();
+    const i = mamori('init', '--yes', '--harness', harness, '--dir', d);
+    assert.equal(/or inside one of them/.test(i.out), ok, harness + i.out);
+    assert.equal(/inside one of the repos, no guard runs/.test(i.out), !ok, harness);
+    if (harness === 'grok') assert.match(mamori('doctor', '--dir', d).out, /Inside one of its repos, no guard runs/);
+  }
+});

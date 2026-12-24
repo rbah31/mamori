@@ -59,6 +59,10 @@ says why):
 | History rewriting | `git reflog expire --expire=now`, `git update-ref -d`, `git filter-branch` | Rare in agent sessions; not covered by the guard |
 | Self-disarming through an interpreter | `python3 -c "open('.claude/settings.json','w')..."`, `node -e`, a script | The plain forms are refused (above); interpreters and indirection are not read, same reason as above |
 | Writes outside the project in other forms | targets in variables (`> "$OUT"`), scripts (`./sync.sh`, `python3 tool.py`), paths built in code (`os.path.join(home, …)`), `curl -o`/`git worktree add` outside, a relay through temp | The plain forms are refused (above); these need the shell or the code to run first. The contract says it: a blocked guard means ask, never route around it |
+| Commands on the machine, other forms | `echo "$(crontab -r)"`, `bash <(curl …)`, `bash -c "$(curl …)"`, `(curl …) \| bash`, a line with quoting the guard cannot split | The plain forms are refused, also behind `sudo`, `timeout` or `bash -c`; substitutions, `systemctl reboot`, a download piped to `python3` or `node` are not read. The deny rules catch some of them |
+| Files outside, other forms | `rm ../other/x` without `-r` or `-f`, `mv ../other/x .`, `unlink`, a path through a symbolic link of the repo | Not read yet; the Write and Edit tools do follow links |
+| `.env.example`, code under `secrets/` | `cat .env.example` | Refused like the real ones by the `Read` deny rules: open it yourself |
+| Commands run by the `Monitor` tool | `Monitor` with a shell command | The shell guard is wired on `Bash` only: the deny rules apply there, not the guard |
 | `git -C <path>` inside the project | `git -C sub reset --hard` | The dirty-tree check reads the repository at that path; if it cannot read one, the guard lets the command pass. `git -C` to a path outside the project is refused as a write outside |
 
 For real containment, pair the guard with the Claude Code sandbox and

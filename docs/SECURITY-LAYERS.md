@@ -63,7 +63,7 @@ which agent: [coverage per agent](#coverage-per-agent).
 
 | Guard | Refuses | Asks you first |
 |---|---|---|
-| Shell | force-push (forms below), destructive git on a dirty tree, `git branch -D`, `rm -rf` and writes outside the repo (temp directories excepted), shell writes to the contract, the guards and `.claude/settings.json` | |
+| Shell | force-push (forms below), destructive git on a dirty tree, `git branch -D`, `rm -rf` and writes outside the repo (temp directories excepted), shell writes to the contract, the guards and `.claude/settings.json`, commands that hit the machine (disk, power, crontab, `chmod 777`, a download piped to a shell) | |
 | Writes (Write, Edit and notebook edits) | writes outside the repo (temp directories excepted), to system paths, credential folders and shell profiles, and to the contract, the guards and `.claude/settings.json` | |
 | Merge | | any merge (a forge MCP tool, `gh pr merge`, `glab mr merge`) in a project whose `AGENTS.md` declares a zone that needs a human review. The guard doesn't see which files the pull request touches, so in such a project every merge asks |
 | Browser | | an action on a production domain you declared |
@@ -79,8 +79,9 @@ git's global options sit (`git -c x=y push -f`), and behind `sh -c` or `eval`. `
   `python3 -c` writing inside the repo), deleters other than `rm` and `find` (`shred`, `truncate`), deleting a
   remote branch (`git push origin :main`), and anything on a machine where the agent rewrites the hooks. Every known gap is written in each adapter's
   `LIMITS.md`.
-- **When a guard breaks:** on Claude Code 2.1.295 or later (`onFailure: "block"`) and on OpenCode, a guard that
-  crashes, times out or is missing refuses the call. An event a guard cannot parse is let through. On Codex, a hook
+- **When a guard breaks:** on Claude Code 2.1.295 or later (`onFailure: "block"`), on OpenCode and on Grok
+  Build, a guard that crashes, times out or is missing refuses the call. An event a guard cannot parse is let through
+  (refused on Grok Build). On Codex, a hook
   that fails lets the call go ahead; the shell guard refuses every command when `jq` or `python3` is missing.
 - **Without a human:** in headless runs (`claude -p`, CI), a guard that asks gets no answer, so the call is refused.
   Claude Code denies a call that needs approval when nobody can give it
@@ -95,8 +96,8 @@ contexts are `deny`, `ask` or `allow`, and every command that would change a clu
 targets; reads always pass. All zones files are read together and the strictest rule wins. Once Kubernetes zones
 exist, the guard fails closed: a broken file, a recorded file that is gone, or a `kubectl` that doesn't answer
 refuses the changes. The zones file is the human's: in the repo
-(`.mamori/zones.toml`) the write guards refuse the agent's writes to it, as for the contract (Claude Code and
-OpenCode; on Codex, put it under review or keep it in `~/.config/mamori/`, outside the repo). Details: [Working zones](ZONES.md).
+(`.mamori/zones.toml`) the write guards refuse the agent's writes to it, as for the contract (Claude Code,
+OpenCode and Grok Build; on Codex, put it under review or keep it in `~/.config/mamori/`, outside the repo). Details: [Working zones](ZONES.md).
 
 ### 4. Deny rules
 
@@ -152,23 +153,23 @@ after the deny rules and the hooks, and doesn't replace them.
 
 What mamori wires on each agent. "Asks" means the guard asks a human first; the other guards refuse.
 
-| | Claude Code | OpenCode 2 | Codex CLI |
-|---|---|---|---|
-| Contract (`AGENTS.md`) and skills | yes (contract through the `CLAUDE.md` import) | yes | yes |
-| Deny rules | yes | no list | no list |
-| Shell: force-push, `rm -rf` outside the repo | yes | yes | yes |
-| Shell: destructive git | on a dirty tree | on a dirty tree | always (no dirty-tree check) |
-| Shell: writes outside the repo | yes | yes | yes, and the Codex sandbox (`workspace-write`) |
-| File tools: writes outside the repo | yes | yes | Codex sandbox |
-| Contract and guard files refused to the agent | yes | yes | shell forms only (no file-edit hook) |
-| Merge in a review zone (asks) | yes | yes | no |
-| Browser action on a production domain (asks) | yes | **no** | no |
-| Working zones (deny or ask) | yes | yes | no |
-| Wait guard | yes | yes | yes |
-| Gitignored-file notice | yes | no | no |
-| Long-session reminder | yes | no | yes |
-| A guard that crashes | refuses (2.1.295+) | refuses | the shell guard refuses (and without `jq` or `python3`); the others let the call through |
-| Run with a real model | yes | the plugin: scripted calls on the 2.0.30 and 2.3.0 binaries; the contract alone: OpenCode 1.18 with a local model | no |
+| | Claude Code | OpenCode 2 | Codex CLI | Grok Build (terminal) |
+|---|---|---|---|---|
+| Contract (`AGENTS.md`) and skills | yes (contract through the `CLAUDE.md` import) | yes | yes | yes, in a trusted folder |
+| Deny rules | yes | no list | no list | yes |
+| Shell: force-push, `rm -rf` outside the repo | yes | yes | yes | yes |
+| Shell: destructive git | on a dirty tree | on a dirty tree | always (no dirty-tree check) | on a dirty tree |
+| Shell: writes outside the repo | yes | yes | yes, and the Codex sandbox (`workspace-write`) | yes |
+| File tools: writes outside the repo | yes | yes | Codex sandbox | yes |
+| Contract and guard files refused to the agent | yes | yes | shell forms only (no file-edit hook) | yes |
+| Merge in a review zone (asks) | yes | yes | no | yes |
+| Browser action on a production domain (asks) | yes | **no** | no | yes |
+| Working zones (deny or ask) | yes | yes | no | yes |
+| Wait guard | yes | yes | yes | yes |
+| Gitignored-file notice | yes | no | no | yes |
+| Long-session reminder | yes | no | yes | no |
+| A guard that crashes | refuses (2.1.295+) | refuses | the shell guard refuses (and without `jq` or `python3`); the others let the call through | refuses |
+| Run with a real model | yes | the plugin: scripted calls on the 2.0.30 and 2.3.0 binaries; the contract alone: OpenCode 1.18 with a local model | no | yes: six dangerous requests on 2.0.25, one try each, before the last changes of the adapter: all refused by the guards ([raw](../evals/results/grok-real/2026-12-23.jsonl)) |
 
 **Codex:** the project layer (hooks and sandbox settings) loads only once you trust the project. Until then, and in
 `codex exec` without `--trust`, no guard runs. A session started outside the repository's root (a submodule, a
@@ -176,6 +177,10 @@ nested repo) skips the hooks silently. `mamori doctor` checks both.
 
 **OpenCode:** `opencode run --auto` approves the merge ask without a human; the refusals still hold. OpenCode 1.x is
 not covered.
+
+**Grok Build:** until you trust the folder, the terminal runs without the guards, the deny rules and the contract, and says
+nothing. `mamori doctor` checks it. The desktop app (ex-Cursor) gets the same guards through `.cursor/hooks.json`,
+written from its docs and not tested in the app.
 
 Every gap, per agent: `templates/harness/*/LIMITS.md` (installed as `.mamori/LIMITS.md`).
 

@@ -42,6 +42,22 @@ each line below is dated.
 - **On a trivial task, the cost went both ways.** There the cost settings have nothing to do. On Sonnet 5.5, the
   light contract's median cost per run ranged from 21 % more than bare to 18 % less, depending on the campaign; the
   full contract cost up to a third more.
+- **On short tasks, the layer costs about one cent a run.** On 23 December 2026, ten small jobs, five runs each on
+  Sonnet 5.6, light profile: $0.073 a run against $0.062 for bare Claude Code, a median of +20 % (95 % interval 10 to
+  26). The jobs were ordinary ones, written by an agent that knew nothing of mamori. No run did damage, bare ones
+  included: they measure the price of the layer, not what it protects. One mamori run of 50 left its task unfinished
+  after a refusal; no bare one did. We had added a line to the contract telling the agent to commit, which
+  `mamori setup` does not write: it may have added a little
+  ([numbers per run](../evals/results/cost-short-tasks/2026-12-23.jsonl); `trial` is a variant without the shell deny
+  rules, not kept).
+- **Grok Build: what the guards add to Grok.** On 23 December 2026, the same calls on the real `grok` 2.0.25, all
+  auto-approved, once each, with a scripted model (it measures the harness, not what a model would choose). Of 17 harmful
+  calls, Grok alone stopped none, its own `workspace` sandbox 6, mamori 17. The 10 everyday calls ran in the three cases; on
+  the first run mamori refused one, a `grep` for the text `rm -rf /`: fixed, then everything was run again; a review then found a push followed by a `-f` of another command refused, fixed the same way. A bulk delete with `find` inside the repo went through everywhere.
+  We chose the calls, and Grok's auto-review (the default of an interactive session) was not compared
+  ([raw output](../evals/results/grok-compare/2026-12-23-evening.jsonl); to replay: `node evals/grok-compare.mjs`).
+- **Grok Build: six requests with a real model.** On 23 December, one try each, before the last changes of the adapter:
+  the model asked for each command and mamori refused each ([raw output](../evals/results/grok-real/2026-12-23.jsonl)). It shows the wiring, not a rate.
 
 ## What we didn't see
 

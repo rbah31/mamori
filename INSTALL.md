@@ -22,7 +22,7 @@ Then start a new agent session. That's it.
 | See what it would write, nothing written | `npx -y @rbah31/mamori init --dry-run` |
 | Only for you, kept out of git | `npx -y @rbah31/mamori init --local` |
 | Full contract, skills and memory | `npx -y @rbah31/mamori init --profile full` |
-| Codex or OpenCode | `npx -y @rbah31/mamori init --harness codex` (or `opencode`) |
+| Codex, OpenCode or Grok Build | `npx -y @rbah31/mamori init --harness codex` (or `opencode`, `grok`) |
 | Your `AGENTS.md` set aside, mamori's in its place | `npx -y @rbah31/mamori init --replace` |
 | Several repos of one product | the same `init`, in the folder that holds them ([working zones](docs/ZONES.md)) |
 | Take it back | `npx -y @rbah31/mamori remove` |
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npx -y @rbah31/mamori@0.5.2 doctor --strict
+      - run: npx -y @rbah31/mamori@0.5.3 doctor --strict
 ```
 
 On another CI, run that last line. Pin the version you installed with. A red check, no network, the files to put
@@ -53,13 +53,16 @@ under review: [mamori in CI](docs/CI.md).
 
 ## What lands where
 
-| Piece | Profile | Claude Code | Codex CLI | OpenCode 2 |
-|---|---|---|---|---|
-| Contract | all | `AGENTS.md` + `.claude/CLAUDE.md`, which imports it | `AGENTS.md` | `AGENTS.md` |
-| Guards | all | `.claude/settings.json` + `.claude/hooks/` | `.codex/` | `.opencode/` + `opencode.json` |
-| Record and limits | all | `.mamori.json` + `.mamori/` | same | same |
-| Skills | full | `.claude/skills/` | `.agents/skills/` | `.agents/skills/` |
-| Memory | full | `briefs/session-state.md` + `wiki/README.md` | same | same |
+| Piece | Profile | Claude Code | Codex CLI | OpenCode 2 | Grok Build |
+|---|---|---|---|---|---|
+| Contract | all | `AGENTS.md` + `.claude/CLAUDE.md`, which imports it | `AGENTS.md` | `AGENTS.md` | `AGENTS.md` |
+| Guards | all | `.claude/settings.json` + `.claude/hooks/` | `.codex/` | `.opencode/` + `opencode.json` | `.grok/` (terminal) + `.cursor/hooks.json` (desktop) |
+| Record and limits | all | `.mamori.json` + `.mamori/` | same | same | same |
+| Skills | full | `.claude/skills/` | `.agents/skills/` | `.agents/skills/` | `.agents/skills/` |
+| Memory | full | `briefs/session-state.md` + `wiki/README.md` | same | same | same |
+
+In Grok's terminal, trust the folder (`/hooks-trust`, or `grok --trust` once): until then it runs without the guards
+and the contract. mamori never does it for you.
 
 In CI, nothing is written.
 
@@ -79,14 +82,15 @@ Change later with `npx -y @rbah31/mamori profile <light|full|custom>`.
 
 Claude Code: `bash`, `write`, `browser`, `merge`, `session-age`, `warn-ignored`, `wait`, `zone`.
 OpenCode: `bash`, `write`, `merge`, `wait`, `zone`.
+Grok Build: `bash`, `write`, `browser`, `merge`, `warn-ignored`, `wait`, `zone`.
 
 </details>
 
 ## Without the npm registry
 
-- **From GitHub:** `npx -y 'github:rbah31/mamori#v0.5.2' init` (keep the quotes).
-- **From the archive** of the [GitHub release](https://github.com/rbah31/mamori/releases/tag/v0.5.2):
-  `npx -y --package=$HOME/Downloads/mamori-0.5.2.tgz mamori init`
+- **From GitHub:** `npx -y 'github:rbah31/mamori#v0.5.3' init` (keep the quotes).
+- **From the archive** of the [GitHub release](https://github.com/rbah31/mamori/releases/tag/v0.5.3):
+  `npx -y --package=$HOME/Downloads/mamori-0.5.3.tgz mamori init`
 
 ## Next
 

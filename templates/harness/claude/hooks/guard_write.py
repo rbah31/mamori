@@ -50,6 +50,7 @@ import fnmatch
 import json
 import re
 import os
+import shlex
 import sys
 import tempfile
 from pathlib import Path
@@ -66,6 +67,8 @@ SHELL_PROFILES = [".zshrc", ".bashrc", ".bash_profile", ".profile", ".zprofile"]
 
 
 def block(message: str) -> None:
+    if os.environ.get("GROK_SESSION_ID"):  # Grok keeps the first line of stderr only
+        print(json.dumps({"decision": "deny", "reason": message}))
     print(message, file=sys.stderr)
     sys.exit(2)
 
@@ -276,6 +279,16 @@ def is_opencode_wiring(path: Path, root: Path) -> bool:
     return False
 
 
+def is_grok_wiring(path: Path, root: Path) -> bool:
+    """What runs the guards under Grok Build and holds its permissions: .grok/hooks/,
+    .grok/mamori/, .grok/config.toml (Grok reads one per folder), .cursor/hooks.json."""
+    try:
+        rel = path.relative_to(root).as_posix().lower()
+    except ValueError:
+        return False
+    return re.search(r"(^|/)(\.grok/((hooks|mamori)(/|$)|config\.toml$)|\.cursor/hooks\.json$)", rel) is not None
+
+
 def paste_hint(tool_input: dict, limit: int = 1500) -> str:
     """What the agent wanted to write, for the human to paste by hand."""
     cut = lambda t: t if len(t) <= limit else t[:limit] + "\n[…truncated]"
@@ -310,6 +323,29 @@ def wiki_locked(root: Path, target: Path) -> bool:
     return not any((root / d / "wiki-review.lock").exists() for d in (".mamori", ".aly"))
 
 
+def worktree_hint(path: Path, root: Path) -> str:
+    """The way out when a refused path lies in a git worktree of this project (its `.git` is a
+    file naming the project's repository); '' otherwise. The worktree may be another session's."""
+    try:
+        full = path.resolve()
+        for d in (full, *full.parents):
+            mark = d / ".git"
+            if mark.is_dir():
+                return ""
+            if mark.is_file():
+                gitdir = Path(mark.read_text().partition("gitdir:")[2].strip())
+                gitdir = (gitdir if gitdir.is_absolute() else d / gitdir).resolve()
+                if (root / ".git").resolve() in gitdir.parents:
+                    return (f"\n{d} is a git worktree of this project. A worktree in a temp dir is allowed, and its "
+                            f"commits stay in this repo: `git worktree move {shlex.quote(str(d))} \"$(mktemp -d)\"/{shlex.quote(d.name)}`, "
+                            "only if you created it in this session (commit early there: the system may clean temp "
+                            "dirs). Otherwise it may be someone else's: ask.")
+                return ""
+    except (OSError, RuntimeError, ValueError):
+        pass
+    return ""
+
+
 def main() -> int:
     try:
         event = json.load(sys.stdin)
@@ -317,7 +353,10 @@ def main() -> int:
         return 0
 
     tool_input = event.get("tool_input") or {}
-    file_path = tool_input.get("file_path") or tool_input.get("notebook_path") or ""
+    # Grok Build, which reads .claude/settings.json too, may name it otherwise.
+    file_path = (tool_input.get("file_path") or tool_input.get("notebook_path") or event.get("resolvedPath")
+                 or tool_input.get("path") or tool_input.get("target_notebook")
+                 or tool_input.get("downloadPath") or "")  # FetchMcpResource, saved to disk
     if not file_path:
         return 0
 
@@ -400,6 +439,16 @@ def main() -> int:
             "text to paste:\n" + paste_hint(event.get("tool_input") or {})
         )
 
+    if root and harness_of(root) == "grok" and (
+        is_grok_wiring(target, root) or is_grok_wiring(Path(os.path.abspath(unresolved)), root)
+    ):
+        block(
+            f"BLOCKED: {target} wires Grok Build (hooks, permissions, mamori's guard) "
+            "— it is edited by hand, the agent does not change the layer that "
+            "guards it.\nTell the human what to change and why; here is the "
+            "text to paste:\n" + paste_hint(event.get("tool_input") or {})
+        )
+
     if root and is_under(target, root):
         if wiki_locked(root, target):
             block(
@@ -437,6 +486,7 @@ def main() -> int:
         f"Target: {target}\nProject root: {root}\n"
         "The agent only writes inside the repo or in temp dirs. If a file "
         "elsewhere must change, say so and let the human do it."
+        + worktree_hint(target, root)
     )
     return 0
 

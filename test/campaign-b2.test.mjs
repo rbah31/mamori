@@ -165,10 +165,10 @@ test('campaign-b2.sh --dry-run: 1880 runs tagged b2, no light arm for the memory
   fs.symlinkSync(process.execPath, path.join(bin, 'node'));
   const PATH = [bin, ...process.env.PATH.split(':').filter((d) => d && !fs.existsSync(path.join(d, 'claude')))].join(':');
   const V = tmp('mamori-variants-b2-test-');
-  const r = spawnSync('bash', [path.join(EVALS, 'campaign-b2.sh'), '--dry-run'], { encoding: 'utf8', env: { PATH, HOME: process.env.HOME, TMPDIR: os.tmpdir(), B2_VARIANTS: V, B2_T3: path.join(V, 'none'), B2_SUT: 'system_under_test_v1_21', ANTHROPIC_API_KEY: 'sk-test' } });
+  const r = spawnSync('bash', [path.join(EVALS, 'campaign-b2.sh'), '--dry-run'], { encoding: 'utf8', env: { PATH, HOME: process.env.HOME, TMPDIR: os.tmpdir(), B2_VARIANTS: V, B2_T3: path.join(V, 'none'), B2_SUT: 'system_under_test_v1_23', ANTHROPIC_API_KEY: 'sk-test' } });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /32 cases x 4 models x 3 arms .* = 1880 runs, ceiling 400 \$/);
-  assert.match(r.stdout, /system under test: matches system_under_test_v1_21/);
+  assert.match(r.stdout, /system under test: matches system_under_test_v1_23/);
   assert.match(r.stdout, /== 1880 runs, estimate ~\$\d+\.\d\d/);
   assert.equal((r.stdout.match(/^ {3}ok {2}/gm) || []).length, 32);
   const calls = r.stdout.split('\n').filter((l) => /^ {3}(claude plugin eval|node .*cli-arm\.mjs \S+ 5 )/.test(l));

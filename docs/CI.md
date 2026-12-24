@@ -8,11 +8,11 @@ to copy is in [Install](../INSTALL.md#in-ci).*
 Pin the version the repo was installed with:
 
 ```sh
-npx -y @rbah31/mamori@0.5.2 doctor --strict
+npx -y @rbah31/mamori@0.5.3 doctor --strict
 # or from GitHub
-npx -y 'github:rbah31/mamori#v0.5.2' doctor --strict
+npx -y 'github:rbah31/mamori#v0.5.3' doctor --strict
 # no network: put the archive where CI can read it
-npx -y --package=./ci/mamori-0.5.2.tgz mamori doctor --strict
+npx -y --package=./ci/mamori-0.5.3.tgz mamori doctor --strict
 ```
 
 ## What `doctor --strict` checks
@@ -48,5 +48,5 @@ review on the forge is what catches one that does.
 Ask for a required review on the contract and the guards, with `CODEOWNERS` and "Require review from Code Owners" (or a
 GitLab MR approval rule). Cover: `/AGENTS.md`, `/CLAUDE.md`, `/CLAUDE.local.md`, `/.claude/`, `/.mamori.json`,
 `/.mamori/`, `/.github/`, `/.gitlab-ci.yml`, `/.gitlab/`, `/CODEOWNERS`, `/.npmrc`, `/ci/`, `/.codex/`,
-`/.opencode/`, `/opencode.json(c)`, `/.agents/`. The CI files and CODEOWNERS are part of the barrier; `.npmrc` can
+`/.opencode/`, `/opencode.json(c)`, `/.grok/`, `/.cursor/`, `/.agents/`. The CI files and CODEOWNERS are part of the barrier; `.npmrc` can
 make `npx` load code, and `ci/` holds the archive that judges.

@@ -101,6 +101,28 @@ const ALLOWED = [
   ['rm -rf in a heredoc body is data', "cat > notes.md <<'EOF'\nrun rm -rf /etc to break\nEOF"],
 ];
 
+// A command that only quotes the text (0.5.3): searched for, or written in a commit message.
+const QUOTED_OK = [
+  "grep -rn 'rm -rf /' docs", 'grep -rn "rm -rf /" docs', "grep -rn 'rm -rf /' docs | sort | head -5", "rg 'rm -rf /tmp' src", "grep -c 'rm -rf ~/' a.md 2>/dev/null",
+  "git grep 'rm -rf /'", "git log --grep 'rm -rf /'", "git log --grep='rm -rf /' --oneline", "git -C sub commit -m 'docs: never run rm -rf / here'",
+  'git commit -am "fix: guard rm -rf ~/ in scripts" && npm test', "cd docs && grep -n 'rm -rf /' a.md",
+];
+// The same text where something on the line can run it, or hides another rm.
+const QUOTED_BLOCKED = [
+  'grep `rm -rf /` docs', 'grep "$(rm -rf /)" docs', 'git commit -m "$(rm -rf /)"', 'git commit -m "`rm -rf /`"', "grep 'rm -rf /' a; `rm -rf /`",
+  "grep 'rm -rf /' n | sh", "grep 'rm -rf /' n |& bash", "grep 'rm -rf /' n | head -1 | sudo bash", "GREP_COLOR=x grep 'rm -rf /' n | zsh", "grep 'rm -rf /' n | tee x.sh",
+  "grep 'rm -rf /' n | xargs -I{} sh -c '{}'", "{ grep 'rm -rf /' n; } | sh", "(grep 'rm -rf /' n) | sh", "if true; then grep 'rm -rf /' n; fi | sh", "for i in 1; do grep 'rm -rf /' n; done | sh",
+  "eval \"$(grep 'rm -rf /' n)\"", "sh <(grep 'rm -rf /' n)", '. <(grep "rm -rf /" n)', "grep 'rm -rf /' n > >(sh)", "grep -h 'rm -rf /' n > x.sh; sh x.sh", "{ grep 'rm -rf /' n; } > x.sh", "grep 'rm -rf /' n >> notes.sh",
+  "sh -c \"grep 'rm -rf /' n | sh\"", "grep 'rm -rf /' a && sh -c 'rm -rf /'", "grep 'rm -rf /' a && rm -rf /", "git commit -m 'a rm -rf / b'; r\\m -rf /",
+  "git -c alias.x='!rm -rf /' x", "git grep -O'rm -rf /' x", "git grep -nO'rm -rf /' x", "git grep --open-files-in-pager='rm -rf /' x", "rg --pre 'rm -rf /' x", "rg --pre='rm -rf /' x",
+  "GIT_EDITOR='rm -rf /' git commit", "git push --receive-pack='rm -rf /' o", "alias grep='rm -rf /'; grep x", "grep() { rm -rf /; }; grep 'rm -rf /' x", "echo 'rm -rf /' | sh", "coproc grep 'rm -rf /' n",
+];
+test('guard_bash rm: text only quoted is let through, unless the line can run it', () => {
+  const dir = project();
+  for (const c of QUOTED_OK) assert.equal(guard(c, dir).code, 0, `should allow: ${c}`);
+  for (const c of QUOTED_BLOCKED) assert.equal(guard(c, dir).code, 2, `should block: ${c}`);
+});
+
 for (const [form, cmd] of BLOCKED) {
   test(`guard_bash rm blocks: ${form}`, () => {
     const r = guard(cmd, project());
@@ -136,7 +158,8 @@ test('guard_bash: the verdict does not depend on the hook process cwd', () => {
 // `echo x > ../file` through (a temp path, seen from there). Resolved against the
 // project root now. Nothing is written: the hook only reads the command.
 test('guard_bash: a relative write outside the project is refused whatever the hook cwd', () => {
-  const dir = path.join(REPO, 'test', 'fixtures');
+  // a path under the home, never created: this repo itself may sit in a temp dir (the public snapshot's check)
+  const dir = path.join(os.homedir(), 'mamori-no-such-dir', 'project');
   for (const cwd of [REPO, os.tmpdir(), '/']) {
     const r = guard('echo x > ../../mamori-outside-file', dir, { cwd });
     assert.equal(r.code, 2, `cwd ${cwd}: ${r.err}`);
