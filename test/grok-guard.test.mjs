@@ -278,7 +278,7 @@ test('a Claude Code install opened in Grok: its guards read Grok\'s names', () =
     input: JSON.stringify({ hook_event_name: 'PreToolUse', session_id: 's', cwd: root, tool_name: tool, tool_input: input, ...extra }), encoding: 'utf8', cwd: root, env: { ...process.env, CLAUDE_PROJECT_DIR: root } });
   for (const tool of ['Bash', 'run_terminal_command', 'Shell'])
     assert.equal(g('guard_bash.py', tool, { command: 'git push --force' }).status, 2, tool);
-  assert.equal(g('guard_bash.py', 'run_terminal_command', { command: 'rm -rf build' }, { cwd: path.join(os.homedir(), 'Dev') }).status, 2);
+  assert.equal(g('guard_bash.py', 'run_terminal_command', { command: 'rm -rf build' }, { cwd: os.homedir() }).status, 2);
   assert.equal(g('guard_write.py', 'Delete', { path: 'AGENTS.md' }).status, 2);
   assert.equal(g('guard_write.py', 'FetchMcpResource', { server: 's', uri: 'u', downloadPath: '.claude/hooks/guard_bash.py' }).status, 2);
   assert.equal(g('guard_write.py', 'FetchMcpResource', { server: 's', uri: 'u' }).status, 0);

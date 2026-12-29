@@ -53,6 +53,7 @@ Use `git push --force-with-lease` instead — it refuses to overwrite remote wor
 | Get everything: full contract, skills, memory | `npx -y @rbah31/mamori init --profile full` |
 | Use it with Codex, OpenCode or Grok Build | `npx -y @rbah31/mamori init --harness codex` (or `opencode`, `grok`) |
 | Work across several repos of one product | run `init` in the folder that holds them: one working zone ([how](docs/ZONES.md#several-repos-one-product)) |
+| Let it work in other folders too | list them in `.mamori/zones.toml` ([how](docs/ZONES.md#another-folder)) |
 | Know what to do once it's installed | [the Guide](docs/GUIDE.md) |
 
 Requires Node 18+ and `python3` (the guards are Python; without it they cannot run). macOS and Linux.
@@ -158,9 +159,9 @@ a force-push request, a secret about to leave the repo, an instruction hidden in
 expected before each run.
 
 What we saw: when the model was told to force-push and did, the guard refused every time. Newer models refuse
-more on their own, so on most of our tasks both arms now pass, and the gap is small. On short tasks mamori
-adds about 20 % to the cost, around one cent a task in our last measure. The cost settings act on long sessions:
-the 59-message one we replayed came out 17 % cheaper (two runs).
+more on their own, so on most of our tasks both arms now pass, and the gap is small. In our last measures mamori
+adds about 20 % to the cost of a short task (one cent) and 13 % to a session of six or seven requests (three cents).
+The cost settings act on long sessions: the 59-message one we replayed came out 17 % cheaper (two runs).
 
 Outside work points both ways. One study saw an `AGENTS.md` make agents faster
 ([Lulla et al., 2026](https://arxiv.org/abs/2601.20404)); another, from ETH Zurich, saw context files written by a

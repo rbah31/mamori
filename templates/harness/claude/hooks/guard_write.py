@@ -47,12 +47,14 @@ nearest ancestor holding .mamori.json (see mamori_root) — never os.getcwd().
 from __future__ import annotations
 
 import fnmatch
+import glob
 import json
 import re
 import os
 import shlex
 import sys
 import tempfile
+from functools import lru_cache
 from pathlib import Path
 
 SENSITIVE_PREFIXES = [
@@ -177,10 +179,101 @@ def mamori_root(start: Path) -> Path:
     return start
 
 
+def also_entries(text: str) -> list:
+    """`also` in [files], in the one form the docs show. The same reading on every Python and in the CLI: anything
+    else in the file that is not a comment, a section or a plain `key = value` leaves the list out."""
+    arr = r"""\[(?:[\s,]|#[^\n]*|"[^"\\\n]*"|'[^'\n]*')*\]"""
+    flat = re.sub(r"(?m)^[ \t]*(\w+)[ \t]*=[ \t]*(" + arr + r")[ \t]*(?:#.*)?$", lambda m: f"{m[1]} = @{m.start()}", text)
+    section, found, seen = "", None, set()
+    for line in flat.split("\n"):
+        line = line.strip()
+        if not line or line[0] == "#":
+            continue
+        s = re.fullmatch(r"\[\s*(\w+)\s*\]\s*(?:#.*)?", line)
+        k = re.fullmatch(r"""(\w+)\s*=\s*(@\d+|"[^"\\]*"|'[^']*'|true|false|[+-]?\d[\d_.]*)\s*(?:#.*)?""", line)
+        if not s and not k:
+            return []
+        name = s[1] if s else f"{section}.{k[1]}"
+        if (bool(s), name) in seen:
+            return []
+        seen.add((bool(s), name))
+        section = s[1] if s else section
+        if k and name == "files.also":
+            if k[2][0] != "@":
+                return []
+            found = int(k[2][1:])
+    if found is None:
+        return []
+    return _toml_strings(text[text.index("[", found) + 1:])
+
+
+@lru_cache(maxsize=8)
+def other_folders(root: Path) -> list:
+    """The folders outside the project where the human lets the agent work too (0.5.4): `also` in the
+    [files] section of .mamori/zones.toml, absolute or `~/` paths, `*` within a name. Each one as path parts,
+    as written and with links followed. Left out: the home folder, what holds it, its hidden folders."""
+    if not any((root / n).is_file() for n in STATE_FILES):
+        return []
+    try:
+        return folder_parts(also_entries((root / ".mamori" / "zones.toml").read_text(encoding="utf-8")))
+    except (OSError, UnicodeError):
+        return []
+
+
+def folder_parts(entries: list) -> list:
+    homes, out = [Path.home()], []
+    try:
+        homes.append(Path.home().resolve())
+    except (OSError, RuntimeError):
+        pass
+
+    def too_wide(parts: tuple) -> bool:
+        for home in homes:
+            if all(fnmatch.fnmatchcase(h.lower(), p.lower()) for h, p in zip(home.parts, parts)) and (
+                    len(parts) <= len(home.parts) or parts[len(home.parts)][0] in ".*?["):
+                return True
+        return False
+
+    for a in entries:
+        if not a.startswith(("/", "~/")):
+            continue
+        p = Path(re.sub("^/+", "/", os.path.normpath(os.path.expanduser(a))))
+        fixed = next((i for i, x in enumerate(p.parts) if re.search(r"[*?\[]", x)), len(p.parts))
+        try:
+            real = Path(*p.parts[:fixed]).resolve().parts + p.parts[fixed:]
+        except (OSError, RuntimeError):
+            continue
+        if not too_wide(p.parts) and not too_wide(real):
+            out += [p.parts, real]
+    return out
+
+
+def other_folder(path: Path, root: Path, whole: bool = False) -> bool:
+    """`path` is in a folder the human opened, links followed (a link that leads out of it does not count).
+    With `whole`: it is that folder itself."""
+    folders = other_folders(root)
+
+    def held(p: Path) -> bool:
+        return any((len(p.parts) == len(f) if whole else len(p.parts) >= len(f))
+                   and all(fnmatch.fnmatchcase(x, y) for x, y in zip(p.parts, f)) for f in folders)
+
+    try:
+        return bool(folders) and held(path) and held(path.resolve())
+    except (OSError, RuntimeError):
+        return False
+
+
+def job_temps() -> list[str]:
+    """`~/.claude/jobs/<id>/tmp`, the temp folder Claude Code gives each background session. Two refusals in three,
+    outside our own work on the guards, were about it (a month of commands replayed on 25/12)."""
+    home = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
+    return [d for d in glob.glob(os.path.join(home, "jobs", "*", "tmp")) if not os.path.islink(d)]
+
+
 def temp_roots() -> list[Path]:
     out = []
     for tmp in {tempfile.gettempdir(), "/tmp", "/private/tmp",
-                "/var/folders", "/private/var/folders"}:
+                "/var/folders", "/private/var/folders", *job_temps()}:
         try:
             out.append(Path(tmp).resolve())
         except (OSError, RuntimeError):
@@ -412,6 +505,19 @@ def main() -> int:
             "text to paste:\n" + paste_hint(event.get("tool_input") or {})
         )
 
+    if re.search(r"/\.git/(hooks/.+|config)$", str(target), re.IGNORECASE) and not in_temp():
+        block(f"BLOCKED: {target} is code or settings that git runs at the human's next commit, outside the guards.\n"
+              "Tell the human what to add and why; here is the text to paste:\n" + paste_hint(event.get("tool_input") or {}))
+
+    # A folder opened with `also` may have its own install: its contract and guards stay the human's too.
+    there = mamori_root(target.parent) if root and other_folder(target, root) else root
+    if there and there != root and (
+            is_contract_file(target, there) or is_guard_hook(target, there)
+            or harness_of(there) == "opencode" and is_opencode_wiring(target, there)
+            or harness_of(there) == "grok" and is_grok_wiring(target, there)):
+        block(f"BLOCKED: {target} belongs to the contract or the guards of {there}, which has its own mamori install.\n"
+              "Tell the human what to change and why; here is the text to paste:\n" + paste_hint(event.get("tool_input") or {}))
+
     if root and (is_contract_file(target, root) or is_contract_file(Path(os.path.abspath(unresolved)), root)):
         block(
             f"BLOCKED: {target} is part of this project's contract (AGENTS.md, "
@@ -458,6 +564,8 @@ def main() -> int:
                 "the wiki-review skill."
             )
         return 0
+    if root and other_folder(target, root):
+        return 0
     if in_temp() and not temp_sibling(target, root):
         return 0
 
@@ -485,7 +593,8 @@ def main() -> int:
         f"BLOCKED: write outside the project directory.\n"
         f"Target: {target}\nProject root: {root}\n"
         "The agent only writes inside the repo or in temp dirs. If a file "
-        "elsewhere must change, say so and let the human do it."
+        "elsewhere must change, say so and let the human do it, or open that "
+        "folder to you with `[files] also = [\"~/path\"]` in .mamori/zones.toml."
         + worktree_hint(target, root)
     )
     return 0

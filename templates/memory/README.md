@@ -21,6 +21,6 @@ How the pieces fit:
 
 Honest limit: there is no automatic retrieval. The agent reads what the
 contract points it to, plus what it greps for. That is a deliberate
-trade — measured on our lab (23-scenario eval): 100% correct outcomes,
-zero hallucinated knowledge. The pattern works because the corpus stays
-small and curated, which is exactly what the review gate enforces.
+trade. In our published tests, these notes did not make the agent's work
+measurably better; what they give is notes you can read, correct and
+trust, because nothing enters `wiki/` without your review.

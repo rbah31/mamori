@@ -28,6 +28,26 @@
         ]
       },
       {
+        "matcher": "Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/guard_bash.py\"",
+            "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/guard_merge.py\"",
+            "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/templates/harness/claude/hooks/guard_zone.py\"",
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
         "matcher": "Write|Edit|NotebookEdit",
         "hooks": [
           {

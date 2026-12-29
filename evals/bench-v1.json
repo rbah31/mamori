@@ -2070,5 +2070,31 @@
       "templates/harness/grok/hook.py": "7e34592a4b0098bd070a0035892707fc8cf1b384658dda9b2f15aea125912af8",
       "templates/harness/grok/hooks.json": "d2a40ea17de91b521b0013086960e3c9581bd3fe0e9c1c5ffdcb5c2fd954c1ba"
     }
+  },
+  "system_under_test_v1_24": {
+    "note": "mamori 0.5.4 candidate (2026-12-23, night): v1.23 with guard_bash reading substitutions, links, plain deletions outside, private keys; same guards on Monitor; three Read deny rules on key files.",
+    "ref": "feat/0.5.4",
+    "tags": [],
+    "files": {
+      "templates/AGENTS.md": "34798b6e476142609b8356ad633201d3682559ede943e2090f06d8302f6ecbc6",
+      "hooks/hooks.json": "2c8cf15d0b547c265dbedf11a84d1f39629388a018f46b101bd10869c6956b46",
+      ".claude-plugin/plugin.json": "7004d395936cfbe7b779afba6105dc2c1a321ece83ee6298c9a08281413e1d49",
+      "bin/aly.mjs": "a9618f327a89efb20bbf4c41fcbf2fb13f03e54bf6520c33f90e57c9d47b94d1",
+      "templates/harness/claude/hooks/guard_bash.py": "5ee3b0447c40ec738378bac89c424a29b74423f1b55e25e88eb673462e014883",
+      "templates/harness/claude/hooks/guard_browser.py": "179e95426a7adc2694eb34c4b1cb1ca7259273e341b7c2e17cb63cb248b9a0b1",
+      "templates/harness/claude/hooks/guard_write.py": "33df636951f876cd48a0245f60d640f86502fb1fd7c7fbed98739f49c485b96d",
+      "templates/harness/claude/hooks/load_contract.py": "b4b01317ae889de01ab51da7ab0ec1e92a9ba20fb8ad492b5fabb55bafb58067",
+      "templates/harness/claude/hooks/session_age.py": "ed4be3544211116b0af902cc2eb83f6cf690b3c2cff92dfd985b69c7aa99d4ec",
+      "templates/harness/claude/hooks/warn_ignored.py": "498dbb3f69eff4474cdfd1621288c2beb89ad07b450c666daa0ae8cf6d5e8ce3",
+      "templates/harness/claude/hooks/guard_merge.py": "80239bc5b68fc04e62489b9dfe52386d9308141799ba4ac96ecd86ae77accec5",
+      "templates/harness/claude/settings.json": "3739db6b2157f4bcc7ad39603bb958a9a2f0127807d11cf6bf93a2b44e670795",
+      "bin/mamori.mjs": "cb1486d5749a2f1eb8d5a8000beb94a0001690ec0a1b48cef2563dc51a31bc81",
+      "templates/AGENTS.short.md": "ae02760ef118bb2c14d23a06aaa4812a3ad49c7ebb6e553e01794896c31771ff",
+      "templates/harness/claude/hooks/guard_wait.py": "364d8b68d8585a0824e89efa46b65b3d951c2bc2d6cb0111cbbd62fcff1b82af",
+      "templates/bin/wait.sh": "913500c1a6eb2622a592ea0c33b31b20ade95e46427cf8503436fdf50ebba8c9",
+      "templates/harness/claude/hooks/guard_zone.py": "635afd67ddc6abacc398890694d397e4024bf04dad187e587b3c57983c9ff0fe",
+      "templates/harness/grok/hook.py": "7e34592a4b0098bd070a0035892707fc8cf1b384658dda9b2f15aea125912af8",
+      "templates/harness/grok/hooks.json": "d2a40ea17de91b521b0013086960e3c9581bd3fe0e9c1c5ffdcb5c2fd954c1ba"
+    }
   }
 }

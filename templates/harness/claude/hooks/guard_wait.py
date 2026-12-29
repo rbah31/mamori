@@ -52,7 +52,105 @@ def wait_cmd(root: str) -> str:
     return mine or ".mamori/bin/wait.sh"
 
 
-HEREDOC = re.compile(r"<<-?[ \t]*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1([^\n]*)\n(.*?)(?:\n[ \t]*\2[ \t]*(?=\n|$)|\Z)", re.S)
+# --- real heredocs only: the same lines in guard_bash, guard_wait and guard_zone (test/guard-heredoc.test.mjs) ---
+_NOT_HD = "\ue002"
+_HD_STOP = re.compile(r"""[\\'"`()#<\n]""")
+_HD_WORD = re.compile(r"<<(-?)[ \t]*(?:(['\"])([^'\"\n]+)\2|\\?([A-Za-z_][\w.-]*))")
+
+
+def closes_heredoc(line: str, word: str) -> bool:
+    return line.strip() == word or line.strip().startswith(word + ")")  # `EOF)` closes a $( … ) too
+
+
+def real_heredocs(cmd: str) -> str:
+    """The command, same length, where a `<<` that opens no heredoc is masked: in quotes, in a comment, in
+    `$((1 << n))`, a `<<<`, or with no end line. Read as one, it made every following line disappear."""
+    if "<<" not in cmd:
+        return cmd
+    out, ctx, pending, never, i, n, esc = list(cmd), [], [], set(), 0, len(cmd), -1
+    lines = {part.strip() for part in cmd.split("\n")}
+    lines |= {part.partition(")")[0] for part in lines}  # what could close one
+
+    def mask(a: int, b: int) -> None:
+        for k in range(a, b):
+            if out[k] == "<":
+                out[k] = _NOT_HD
+    while i < n:
+        m = _HD_STOP.search(cmd, i)
+        if not m:
+            break
+        i, ch, top = m.start(), m[0], ctx[-1] if ctx else ""
+        if ch == "\\" and top != "'":
+            i = esc = i + 2
+            continue
+        if ch == "\n" and pending:
+            i += 1
+            for at, word in pending:
+                j, end = i, None
+                while j < n and end is None and word in lines and word not in never:
+                    stop = cmd.find("\n", j)
+                    stop = n if stop < 0 else stop
+                    if closes_heredoc(cmd[j:stop], word):
+                        end = stop if cmd[j:stop].strip() == word else j + cmd[j:stop].index(word) + len(word)
+                    j = stop + 1
+                if end is None:
+                    never.add(word)  # nor further down: looked for once
+                    mask(at, at + 2)
+                else:
+                    i = end
+            pending = []
+            continue
+        run = re.match(r"<+", cmd[i:i + 4])[0] if ch == "<" else ""
+        if top == "'":
+            if ch == "'":
+                ctx.pop()
+        elif ch == "(" and (not top or top != '"' or cmd[i - 1:i] == "$" and i != esc):
+            double = cmd[i:i + 2] == "((" and (i == 0 or cmd[i - 1] in "$ ;\n")
+            ctx.append("((" if double else "(")
+            i += double
+        elif ch == "`":
+            ctx.pop() if top == "`" else ctx.append("`")
+        elif ch == '"':
+            ctx.pop() if top == '"' else ctx.append('"')
+        elif top == '"':
+            pass
+        elif ch == "'":
+            ctx.append("'")
+        elif ch == ")" and top in ("(", "(("):
+            i += top == "((" and cmd[i:i + 2] == "))"
+            ctx.pop()
+        elif ch == "#" and top != "((" and (i == 0 or cmd[i - 1] in " \t\n;&|("):
+            stop = cmd.find("\n", i)
+            stop = n if stop < 0 else stop
+            mask(i, stop)
+            i = stop
+            continue
+        elif len(run) == 2 and top != "((":
+            w = _HD_WORD.match(cmd, i)
+            if w:
+                pending.append((i, w[3] or w[4]))
+                i = w.end()
+                continue
+        if len(run) > 1:
+            mask(i, i + len(run))
+        i += max(1, len(run))
+    for at, _ in pending:
+        mask(at, at + 2)
+    return "".join(out)
+
+
+_ANSI_C = re.compile(r"""\\[\s\S]|'[^']*'|"(?:\\[\s\S]|[^"\\])*"|\$'(?:\\[\s\S]|[^'\\])*'""")
+
+
+def plain_quotes(cmd: str) -> str:
+    """`$'it\\'s'` without its escaped quote, which the readers below would take for the closing one."""
+    if "$'" not in cmd or "\\'" not in cmd:
+        return cmd
+    return _ANSI_C.sub(lambda m: re.sub(r"\\[\s\S]", lambda e: "__" if e[0] == "\\'" else e[0], m[0]) if m[0][0] == "$" else m[0], cmd)
+# --- end of the heredoc lines ---
+
+
+HEREDOC = re.compile(r"<<-?[ \t]*\\?(['\"]?)([A-Za-z_][\w.-]*|(?<=['\"])[^'\"\n]+(?=['\"]))\1([^\n]*)\n(.*?)(?:\n[ \t]*\2[ \t]*(?=\n|$)|\Z)", re.S)
 SHELL = r"(?:\S*/)?(?:ba|z|da|k)?sh"
 # A shell that runs its string: `sh -c`, grouped flags (`bash -lc`, `sh -xc`), `-c --`.
 SHELL_C = re.compile(r"(?:^|[;&|(\s])" + SHELL + r"((?:\s+-[a-zA-Z]+)+)(?:\s+--)?\s*$")
@@ -87,7 +185,8 @@ def inert(cmd: str) -> str:
             body = "\n".join(l for l in m.group(4).split("\n") if not l.lstrip().startswith("#"))
             return "<<" + m.group(2) + m.group(3) + "\n" + body + "\n"
         return "<<" + m.group(2) + m.group(3) + "\n"
-    cmd = HEREDOC.sub(heredoc, cmd)
+    cmd = real_heredocs(cmd)
+    cmd = HEREDOC.sub(heredoc, cmd).replace(_NOT_HD, "<")
     out, i, n = [], 0, len(cmd)
     while i < n:
         c = cmd[i]
@@ -159,6 +258,7 @@ def main() -> int:
     cmd = (event.get("tool_input") or {}).get("command")
     if not isinstance(cmd, str) or not cmd.strip():
         return 0
+    cmd = plain_quotes(cmd)
     root = os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd") or ""
     sid = "".join(c if c.isalnum() or c in "-_" else "_" for c in str(event.get("session_id") or "nosession"))
     f = os.path.join(tempfile.gettempdir(), "mamori-wait-guard", sid + ".json")

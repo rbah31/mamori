@@ -54,7 +54,7 @@ continues without it — silently. `mamori doctor` checks the git root.
   level whatever the form. With `danger-full-access` or an approved escalation,
   only the plain shell forms are refused; the contract forbids routing around a
   guard.
-- **`wiki/` is not write-protected against file edits**: Codex has no per-path file-edit hook
+- **`wiki/` is not write-protected against file edits**: mamori does not guard Codex's file edits yet (its docs now describe a hook on `apply_patch`; not tested here)
   equivalent to Claude's Write|Edit matcher (plain shell writes are refused while the lock is closed). The rule lives in the contract
   (proposal + `wiki-review`): a wish the agent can ignore.
 - **Product folder (several repos, one zone)**: start Codex at the folder. A
@@ -88,7 +88,7 @@ From the Codex sources (openai/codex, `codex-rs`):
 - On Claude Code and OpenCode, the write guards refuse the agent any write to
   `AGENTS.md`, `.claude/CLAUDE.md`, `.mamori.json` and `*.before-mamori`. On Codex
   the shell guard refuses the plain shell writes, moves and deletes on them, but
-  Codex has no file-edit hook: an edit through its own patch tool is not seen. The real barrier on any harness is a review rule on these files
+  mamori does not hook Codex's file edits yet: an edit through its own patch tool is not seen. The real barrier on any harness is a review rule on these files
   and on `.codex/` (CODEOWNERS or a required MR review), plus
   `mamori doctor --strict` in CI: it compares `.codex/hooks/` and the
   `sandbox_mode` of `.codex/config.toml` with its own version's templates

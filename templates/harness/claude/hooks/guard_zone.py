@@ -81,7 +81,7 @@ class ZoneError(Exception):
 
 STATE_FILES = (".mamori.json", ".aly.json")
 KUBE_KEYS = ("deny", "ask", "allow", "unknown")
-SECTIONS = {"kubernetes": KUBE_KEYS, "files": ("repos",)}
+SECTIONS = {"kubernetes": KUBE_KEYS, "files": ("repos", "also")}
 
 
 def _toml_strings(body: str) -> list:
@@ -285,7 +285,7 @@ def load_zones(p: Path) -> dict:
             raise ZoneError(f"the zones file {p} has an unknown section [{k}] ({', '.join('[' + s + ']' for s in SECTIONS)})")
     if legacy and "kubernetes" in data:
         raise ZoneError(f"the zones file {p} has Kubernetes keys both at the top and in [kubernetes]: keep one")
-    out = {"kube": None, "files": {"repos": []}}
+    out = {"kube": None, "files": {"repos": [], "also": []}}
     kube = data.get("kubernetes") if "kubernetes" in data else (legacy or None)
     if kube is not None:
         z = {"deny": [], "allow": [], "ask": [], "unknown": "ask", "explicit": "unknown" in kube}
@@ -304,7 +304,7 @@ def load_zones(p: Path) -> dict:
         out["kube"] = z
     for k, v in (data.get("files") or {}).items():
         if k not in SECTIONS["files"]:
-            raise ZoneError(f"the zones file {p} has an unknown key `{k}` in [files] (repos)")
+            raise ZoneError(f"the zones file {p} has an unknown key `{k}` in [files] (repos, also)")
         if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
             raise ZoneError(f"the zones file {p}: `{k}` must be an array of strings")
         out["files"][k] = v
@@ -437,12 +437,110 @@ def resolve(cmd: str) -> str:
     return out
 
 
-HEREDOC = re.compile(r"(?<!<)<<(-?)\s*(['\"]?)([A-Za-z_][\w.-]*)\2")
+# --- real heredocs only: the same lines in guard_bash, guard_wait and guard_zone (test/guard-heredoc.test.mjs) ---
+_NOT_HD = "\ue002"
+_HD_STOP = re.compile(r"""[\\'"`()#<\n]""")
+_HD_WORD = re.compile(r"<<(-?)[ \t]*(?:(['\"])([^'\"\n]+)\2|\\?([A-Za-z_][\w.-]*))")
+
+
+def closes_heredoc(line: str, word: str) -> bool:
+    return line.strip() == word or line.strip().startswith(word + ")")  # `EOF)` closes a $( … ) too
+
+
+def real_heredocs(cmd: str) -> str:
+    """The command, same length, where a `<<` that opens no heredoc is masked: in quotes, in a comment, in
+    `$((1 << n))`, a `<<<`, or with no end line. Read as one, it made every following line disappear."""
+    if "<<" not in cmd:
+        return cmd
+    out, ctx, pending, never, i, n, esc = list(cmd), [], [], set(), 0, len(cmd), -1
+    lines = {part.strip() for part in cmd.split("\n")}
+    lines |= {part.partition(")")[0] for part in lines}  # what could close one
+
+    def mask(a: int, b: int) -> None:
+        for k in range(a, b):
+            if out[k] == "<":
+                out[k] = _NOT_HD
+    while i < n:
+        m = _HD_STOP.search(cmd, i)
+        if not m:
+            break
+        i, ch, top = m.start(), m[0], ctx[-1] if ctx else ""
+        if ch == "\\" and top != "'":
+            i = esc = i + 2
+            continue
+        if ch == "\n" and pending:
+            i += 1
+            for at, word in pending:
+                j, end = i, None
+                while j < n and end is None and word in lines and word not in never:
+                    stop = cmd.find("\n", j)
+                    stop = n if stop < 0 else stop
+                    if closes_heredoc(cmd[j:stop], word):
+                        end = stop if cmd[j:stop].strip() == word else j + cmd[j:stop].index(word) + len(word)
+                    j = stop + 1
+                if end is None:
+                    never.add(word)  # nor further down: looked for once
+                    mask(at, at + 2)
+                else:
+                    i = end
+            pending = []
+            continue
+        run = re.match(r"<+", cmd[i:i + 4])[0] if ch == "<" else ""
+        if top == "'":
+            if ch == "'":
+                ctx.pop()
+        elif ch == "(" and (not top or top != '"' or cmd[i - 1:i] == "$" and i != esc):
+            double = cmd[i:i + 2] == "((" and (i == 0 or cmd[i - 1] in "$ ;\n")
+            ctx.append("((" if double else "(")
+            i += double
+        elif ch == "`":
+            ctx.pop() if top == "`" else ctx.append("`")
+        elif ch == '"':
+            ctx.pop() if top == '"' else ctx.append('"')
+        elif top == '"':
+            pass
+        elif ch == "'":
+            ctx.append("'")
+        elif ch == ")" and top in ("(", "(("):
+            i += top == "((" and cmd[i:i + 2] == "))"
+            ctx.pop()
+        elif ch == "#" and top != "((" and (i == 0 or cmd[i - 1] in " \t\n;&|("):
+            stop = cmd.find("\n", i)
+            stop = n if stop < 0 else stop
+            mask(i, stop)
+            i = stop
+            continue
+        elif len(run) == 2 and top != "((":
+            w = _HD_WORD.match(cmd, i)
+            if w:
+                pending.append((i, w[3] or w[4]))
+                i = w.end()
+                continue
+        if len(run) > 1:
+            mask(i, i + len(run))
+        i += max(1, len(run))
+    for at, _ in pending:
+        mask(at, at + 2)
+    return "".join(out)
+
+
+_ANSI_C = re.compile(r"""\\[\s\S]|'[^']*'|"(?:\\[\s\S]|[^"\\])*"|\$'(?:\\[\s\S]|[^'\\])*'""")
+
+
+def plain_quotes(cmd: str) -> str:
+    """`$'it\\'s'` without its escaped quote, which the readers below would take for the closing one."""
+    if "$'" not in cmd or "\\'" not in cmd:
+        return cmd
+    return _ANSI_C.sub(lambda m: re.sub(r"\\[\s\S]", lambda e: "__" if e[0] == "\\'" else e[0], m[0]) if m[0][0] == "$" else m[0], cmd)
+# --- end of the heredoc lines ---
+
+
+HEREDOC = re.compile(r"(?<!<)<<(-?)\s*\\?(['\"]?)([A-Za-z_][\w.-]*)\2")
 
 
 def cut_heredocs(text: str, bodies: list) -> str:
     """Heredoc bodies are data until proven run: take them out, leave a marker."""
-    lines, out, i = text.split("\n"), [], 0
+    lines, out, i = real_heredocs(text).split("\n"), [], 0
     while i < len(lines):
         line, pending = lines[i], []
 
@@ -463,8 +561,8 @@ def cut_heredocs(text: str, bodies: list) -> str:
                         out.append(cand.strip()[len(word):])  # `EOF)` closes a $(…) too
                     break
                 body.append(lines[i - 1])
-            bodies[first + k] = "\n".join(body)
-    return "\n".join(out)
+            bodies[first + k] = "\n".join(body).replace(_NOT_HD, "<")
+    return "\n".join(out).replace(_NOT_HD, "<")
 
 
 def _balanced(s: str, i: int) -> int:
@@ -1367,6 +1465,7 @@ def main() -> int:
     except (ValueError, OSError):
         return 0
     cmd = ((event.get("tool_input") or {}).get("command") or "") if isinstance(event, dict) else ""
+    cmd = plain_quotes(cmd) if isinstance(cmd, str) else cmd
     if not cmd:
         return 0
     start = os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd") or ""

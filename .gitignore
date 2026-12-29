@@ -8,6 +8,7 @@ evals/results/*
 !evals/results/grok-real/
 !evals/results/grok-compare/
 !evals/results/cost-short-tasks/
+!evals/results/cost-sessions/
 
 # plugin eval per-run folders (report.html, aggregate) — the JSON summaries are kept
 evals/results/20*T*/

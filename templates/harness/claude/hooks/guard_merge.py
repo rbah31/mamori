@@ -236,7 +236,7 @@ def review_zones(agents_md: str) -> list[str]:
 
 # Grok Build reads .claude/settings.json too, and runs these hooks with its own names for
 # the shell (terminal: run_terminal_command; desktop app: Shell).
-SHELL_TOOLS = ("Bash", "Shell", "run_terminal_command", "run_terminal_cmd")
+SHELL_TOOLS = ("Bash", "Monitor", "Shell", "run_terminal_command", "run_terminal_cmd")
 
 
 def main() -> int:

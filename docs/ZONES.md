@@ -1,9 +1,10 @@
 # Working zones
 
-Tell your agent where it may act. You need this page in two cases:
+Tell your agent where it may act. You need this page in three cases:
 
 - **Your product spans several repos**, and the agent should work in all of them:
   [several repos, one product](#several-repos-one-product).
+- **Your agent also works in a folder elsewhere on your machine**: [another folder](#another-folder).
 - **Your agent can reach Kubernetes clusters**, and production must stay out of its hands:
   [Kubernetes clusters](#kubernetes-clusters).
 
@@ -33,6 +34,35 @@ To add a repo later, list it in `.mamori/zones.toml`, then run `npx -y @rbah31/m
 [files]
 repos = ["api", "front", "infra"]
 ```
+
+## Another folder
+
+You start your agent in one project, and during the session it also works in other folders: a second repo, a site, your notes.
+They can belong to the same product or have nothing in common. Nothing is installed in them. Write the list yourself in
+`.mamori/zones.toml`, in the project you start in (create the file if it isn't there):
+
+```toml
+[files]
+also = ["~/dev/other-project", "~/dev/site-*"]
+```
+
+It applies at once. `npx -y @rbah31/mamori zones` shows what is open, and what it ignored.
+
+| The agent wants to, in `~/dev/other-project` | Result |
+|---|---|
+| write, move or delete files, commit | passes |
+| delete or move the folder itself, its `.git`, or a repo in it (up to three levels down) | refused |
+| force-push, or throw away uncommitted work | refused |
+| change `.claude/settings.json`, or the contract and guards of a mamori installed there | refused |
+
+- Paths start with `/` or `~/`; `*` stays within one name. Your home folder and its hidden folders (`~/.ssh`, `~/.config`) cannot be opened.
+- The guards that run are those of the project you start in, not those of the other folder.
+- Like the other guards, this catches plain mistakes, not every form ([limits](../templates/harness/claude/LIMITS.md)).
+- Your agent may have its own rule on top. Claude Code asks before writing there in its default mode (`/add-dir` adds the
+  folder); Grok Build refuses if you turned its sandbox on; OpenCode asks only if you set `external_directory` to `ask` or `deny`.
+- On Codex, the sandbox decides: add the folder to `writable_roots` as well. mamori then guards your shell commands there, not
+  Codex's own file edits. Its sandbox also keeps `.git` read-only there: a commit needs your approval.
+- In a shared repo, a committed list applies to everyone who pulls it.
 
 ## Kubernetes clusters
 

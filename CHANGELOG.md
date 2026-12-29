@@ -1,6 +1,50 @@
 # Changelog
 
-What changes for you in each version. Release notes: [0.5.3](docs/RELEASE-NOTES-0.5.3.md), [0.5.2](docs/RELEASE-NOTES-0.5.2.md).
+What changes for you in each version. Release notes: [0.5.4](docs/RELEASE-NOTES-0.5.4.md), [0.5.3](docs/RELEASE-NOTES-0.5.3.md), [0.5.2](docs/RELEASE-NOTES-0.5.2.md).
+
+## 0.5.4 — folders you open, fewer gaps in the guards (2026-12-29)
+
+On every agent, after `mamori update`.
+
+### Added
+
+- **Work in another folder without turning the guards off**: list it in `.mamori/zones.toml`, `[files] also = ["~/dev/other"]`. The agent
+  writes there; deleting the folder or its history, a force-push and losing uncommitted work stay refused. The guards refuse the
+  agent's edits to that list. [How it works](docs/ZONES.md#another-folder).
+
+### Changed
+
+- **Commands hidden in another one are read**: `$(…)`, backquotes, `<(…)`, `eval`, a heredoc given to a shell.
+  `bash <(curl …)`, `bash -c "$(curl …)"` and `curl … | python3` are refused like `curl … | sh`, localhost included.
+- **Files outside the project**: a plain `rm`, `unlink`, `rmdir`, or a `mv` that takes a file away is refused; only `rm -rf` was. To bring
+  a file in, `cp` passes. A symbolic link of the repo that leads outside is followed, except in `node_modules`.
+- **The whole project**: `rm -rf .git`, `rm -rf ./*`, `mv .git`, `rsync --delete` onto it, `shutil.rmtree('.')` and `find . -delete` with nothing to narrow it are refused.
+- **The contract, the guards and `.claude/settings.json`** are also kept from a write after a `cd`, a copy into their folder, a variable and
+  plain inline code.
+- **Git, more losses**: `git worktree remove --force` on a worktree with uncommitted work, `git stash clear`, and `git checkout <file or folder>` or
+  `git restore --staged --worktree` over uncommitted changes are refused. A repo named by a variable or a `for` loop is read.
+- **A copy made by `find -exec cp`, or with `cp -t`**, into the contract or the guards is refused like a plain `cp`.
+- **`.git/hooks`, `.git/config` and `core.hooksPath`** are the human's: that code runs at your next commit, outside the guards.
+- **Private keys**: printing or copying one from `~/.ssh`, `~/.aws` or `~/.gnupg` is refused. `ssh -i`, `scp -i`, `ssh-add`, `aws` pass, and so does `cat` on a `.pub` file.
+- **Claude Code's `Monitor` tool** runs shell commands: it now goes through the same guard.
+
+### Fixed
+
+- **A `<<` that opens no heredoc no longer hides the lines after it.** In every version so far, `git commit -m "fix << operator"` with
+  `rm -rf ~/x` on the next line passed: the shell guard read `<<` as the start of a text and skipped the rest. The same went for `<<<`,
+  a comment and `$((1 << n))`.
+- **A git command on the line after `&&`, `||` or `|` is read.** `npm test &&` and `git push --force` on the next line passed.
+- `D=~/x; cd $D && rm -rf build` is judged in that folder, as `cd ~/x && rm -rf build` was.
+- **Naming AGENTS.md or `.claude/` in another command of the line is no longer taken for a write to it**: `git mv a b && grep x AGENTS.md`
+  was refused, since 0.5.2. On a line with a substitution or a comment, it still is.
+- **Text that is only stored, printed or searched is no longer judged as a command**: a commit message, an `echo`, a `grep` pattern, a
+  script or a note written by heredoc. With a shell or an interpreter on the line, it is judged as before.
+- `cp -p AGENTS.md /tmp/x` was refused: copying a guarded file elsewhere only reads it.
+- A Python one-liner or heredoc that edits a text quoting a path (`see ~/.config/x`) is no longer taken for a write to that path.
+- A very long command (a 100 KB commit message, a base64 blob) no longer slows the shell guard down.
+- The temp folder Claude Code gives a background session (`~/.claude/jobs/<id>/tmp`) counts as a temp folder.
+- `find … -delete` under a temp folder passes, as `rm -rf` there did.
+- A repo opened through a symbolic link: its files named by their absolute path are inside, no longer refused.
 
 ## 0.5.3 — Grok Build (2026-12-24)
 

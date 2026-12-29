@@ -11,7 +11,7 @@ import * as path from 'node:path';
 import * as readline from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 
-const CLI_VERSION = '0.5.3';
+const CLI_VERSION = '0.5.4';
 const NPM_NAME = '@rbah31/mamori'; // the package; the command stays `mamori`
 // How the human runs mamori again (UX test 2026-12-01): after `npx …` there is no
 // `mamori` command, so every hint the CLI prints repeats the exact npx form.
@@ -608,7 +608,7 @@ function excludePlan(root, state) {
     // The setup directive holds the command the agent runs back, an absolute path when
     // the archive is outside $HOME (review of d7fb2f9): never committed.
     const agent = fs.existsSync(path.join(root, SETUP_AGENT)) ? [SETUP_AGENT] : [];
-    lines = [...(state.local ? [STATE_FILE] : []), ...own2, ...[...own2, ...pre].map((d) => d + NEW), ...pre.map((d) => d + BEFORE), ...cache, ...agent]
+    lines = [...(state.local ? [STATE_FILE, ZONES_FILE] : []), ...own2, ...[...own2, ...pre].map((d) => d + NEW), ...pre.map((d) => d + BEFORE), ...cache, ...agent]
       .map((d) => '/' + exclEscape(g.prefix + d));
   }
   plan.lines = lines; plan.drop = [...drop];
@@ -1819,10 +1819,22 @@ function tomlStrings(body) {
   }
   return out;
 }
-function workspaceRepos(root) {
+function filesKey(root, key) {
   const sec = tomlSection(readOr(path.join(root, ZONES_FILE)), 'files');
-  const arr = sec !== null ? /^\s*repos\s*=\s*\[/m.exec(sec) : null;
+  const arr = sec !== null ? new RegExp(`^\\s*${key}\\s*=\\s*\\[`, 'm').exec(sec) : null;
   return arr ? tomlStrings(sec.slice(arr.index + arr[0].length)) : [];
+}
+const workspaceRepos = (root) => filesKey(root, 'repos');
+// Folders outside the project the human opens to the agent (`also`, 0.5.4), as the guard itself reads them:
+// { open, ignored, unread } (unread: the file names `also` but holds something the guard does not read).
+function otherFolders(root) {
+  const text = readOr(path.join(root, ZONES_FILE)).replace(/\r\n?/g, '\n');
+  if (!/^\s*["']?(files\.)?also\b/m.test(noComments(text))) return { open: [], ignored: [], unread: false };
+  const code = 'import sys, json; sys.path.insert(0, sys.argv[1]); import guard_bash as g; e = g.also_entries(sys.stdin.read()); print(json.dumps([[x, bool(g.folder_parts([x]))] for x in e]))';
+  const r = spawnSync('python3', ['-B', '-c', code, path.join(TPL, 'harness/claude/hooks')], { input: text, encoding: 'utf8' });
+  let list = [];
+  try { list = JSON.parse(r.stdout); } catch { /* no python3: doctor says so elsewhere */ }
+  return { open: list.filter(([, ok]) => ok).map(([a]) => a), ignored: list.filter(([, ok]) => !ok).map(([a]) => a), unread: !list.length };
 }
 // The git repos directly under a folder, or one level deeper (services/api); never vendored code.
 const NOT_PRODUCT_DIRS = new Set(['node_modules', 'vendor', 'third_party', 'third-party', 'external', 'deps']);
@@ -1999,6 +2011,11 @@ function zonesReport(root, state) {
   const repos = declaredRepos(root);
   out.push(repos.length ? `perimeter: ${root} — product folder, ${repos.length} repo${repos.length > 1 ? 's' : ''} (${repos.join(', ')})` : `perimeter: ${root}`);
   if (workspaceRepos(root).length) for (const n of reposNotes(root)) out.push(`TO DO ${n}`);
+  const also = otherFolders(root);
+  if (also.open.length) out.push(`also open to the agent: ${also.open.join(', ')}`);
+  for (const f of also.open) if (!/[*?[]/.test(f) && !fs.existsSync(f.replace(/^~(?=\/)/, os.homedir()))) out.push(`TO DO also entry "${f}" in ${ZONES_FILE}: no such folder yet`);
+  for (const f of also.ignored) out.push(`TO DO also entry "${f}" in ${ZONES_FILE} is ignored: it needs an absolute or ~/ path, narrower than your home folder and outside its hidden folders`);
+  if (also.unread) out.push(`TO DO \`also\` in ${ZONES_FILE} is not read, nothing more is open: write it in [files] as also = ["~/path"], and check the rest of the file`);
   for (const f of zonesFilesInEffect(root)) {
     const t = readOr(f);
     const kinds = [tomlSection(t, 'files') !== null && 'files', hasKubeZones(t) && 'kubernetes'].filter(Boolean);
@@ -2018,7 +2035,7 @@ async function cmdZones(args) {
   console.log(c.bold(`mamori zones — ${root}`));
   for (const l of zonesReport(root, state)) console.log(`  ${l}`);
   report(results);
-  console.log(files.length ? `  ${c.green('✓')} recorded: if one of these files disappears, the zone guard refuses cluster changes.` : `  ${c.dim('i')} no zones file: outside this folder the guards apply; Kubernetes zones are off (docs/ZONES.md).`);
+  console.log(files.length ? `  ${c.green('✓')} recorded: if one of these files disappears, the zone guard refuses cluster changes.` : `  ${c.dim('i')} no Kubernetes zones declared: the guards apply as usual to cluster commands (docs/ZONES.md).`);
   return 0;
 }
 const WS_ZONES = (repos) => `# Working zones of this folder (mamori). Yours: the guards refuse your agent any edit to it.
@@ -2312,7 +2329,7 @@ function printNextSteps(root, harness, sel, { setupDone = false, canSetup = true
   let n = 1;
   if (sel.contract !== 'none' && !setupDone)
     console.log(canSetup
-      ? `  ${n++}. ${c.bold(MC('setup'))} — fills AGENTS.md from your repo (three questions, a diff before writing). Or ${c.bold(MC('setup --agent'))}: your own agent does it with you.`
+      ? `  ${n++}. ${c.bold(MC('setup'))} — fills AGENTS.md from your repo (three questions, a diff before writing; \`--yes\` keeps what it finds). Or ${c.bold(MC('setup --agent'))}: your own agent does it with you.`
       : `  ${n++}. Merge what you want from AGENTS.md${NEW} into your AGENTS.md, then delete it.`);
   if (sel.contract === 'none')
     console.log(`  ${n++}. No contract written: the browser and merge guards read "Zones" from your own AGENTS.md, if it has that section.`);

@@ -11,6 +11,7 @@ the merge and browser guards read.
 # .mamori/zones.toml
 [files]
 repos = ["api", "front", "services/*"]   # the repos of this product, paths or globs
+also  = ["~/dev/other"]                  # folders elsewhere the agent may write in (0.5.4)
 
 [kubernetes]
 deny    = ["prod", "prd"]           # no change from the agent
@@ -52,6 +53,13 @@ Three things to know:
   folder can edit that repo's contract and hooks: one install per product is simpler.
 - Everything under the folder is writable, including a worktree a parallel session left there: keep those outside.
 - If the folder is not a git repo itself, `git init` it before a `mamori update`, so that `git diff` shows what changed.
+
+## Other folders
+
+`also` is read from the project's `.mamori/zones.toml` only. An entry is an absolute or `~` path; `*`, `?` and `[…]` match within
+one folder name, case-sensitive. Ignored: a relative path, the home folder or what holds it, its hidden folders, a pattern right
+under it or that covers it, a link to one of those, and the whole list when the file holds something else than comments, sections
+and plain `key = value` lines. A write through a symbolic link that leads out of an opened folder is refused. The dirty-tree check reads the repo the command runs in.
 
 ## Where the zones come from
 

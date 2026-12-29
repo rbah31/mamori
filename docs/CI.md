@@ -8,11 +8,11 @@ to copy is in [Install](../INSTALL.md#in-ci).*
 Pin the version the repo was installed with:
 
 ```sh
-npx -y @rbah31/mamori@0.5.3 doctor --strict
+npx -y @rbah31/mamori@0.5.4 doctor --strict
 # or from GitHub
-npx -y 'github:rbah31/mamori#v0.5.3' doctor --strict
+npx -y 'github:rbah31/mamori#v0.5.4' doctor --strict
 # no network: put the archive where CI can read it
-npx -y --package=./ci/mamori-0.5.3.tgz mamori doctor --strict
+npx -y --package=./ci/mamori-0.5.4.tgz mamori doctor --strict
 ```
 
 ## What `doctor --strict` checks

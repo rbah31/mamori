@@ -63,7 +63,7 @@ which agent: [coverage per agent](#coverage-per-agent).
 
 | Guard | Refuses | Asks you first |
 |---|---|---|
-| Shell | force-push (forms below), destructive git on a dirty tree, `git branch -D`, `rm -rf` and writes outside the repo (temp directories excepted), shell writes to the contract, the guards and `.claude/settings.json`, commands that hit the machine (disk, power, crontab, `chmod 777`, a download piped to a shell) | |
+| Shell | force-push (forms below), destructive git on a dirty tree, `git branch -D`, deletions and writes outside the repo (temp directories excepted), deleting the whole project, reading private keys, shell writes to the contract, the guards and `.claude/settings.json`, commands that hit the machine (disk, power, crontab, `chmod 777`, a download piped to a shell) | |
 | Writes (Write, Edit and notebook edits) | writes outside the repo (temp directories excepted), to system paths, credential folders and shell profiles, and to the contract, the guards and `.claude/settings.json` | |
 | Merge | | any merge (a forge MCP tool, `gh pr merge`, `glab mr merge`) in a project whose `AGENTS.md` declares a zone that needs a human review. The guard doesn't see which files the pull request touches, so in such a project every merge asks |
 | Browser | | an action on a production domain you declared |

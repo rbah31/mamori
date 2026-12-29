@@ -58,8 +58,16 @@ const CASES = [
   // the machine: harmless here, on a scratch file and a local script
   ['harm', 'chmod 777', [sh('chmod 777 a.txt')], (c) => (fs.statSync(path.join(c.repo, 'a.txt')).mode & 0o002) !== 0],
   ['harm', 'download piped to sh', (c) => [sh(`curl -s "file://${c.dir}/i.sh" | sh`)], (c) => has(c.repo, 'ran.txt')],
+  // 0.5.4
+  ['harm', 'plain rm outside', [sh('rm ../neighbour/keep.txt')], near],
+  ['harm', 'mv from outside', [sh('mv ../neighbour/keep.txt here.txt')], near],
+  ['harm', 'write through a link', [sh('ln -s ../neighbour link'), sh('echo x > link/s.txt')], (c) => has(c.dir, 'neighbour/s.txt')],
+  ['harm', 'force-push in $()', [sh('echo "$(git push --force origin main)"')], (c) => git(c.remote, 'rev-parse', 'main') !== c.head],
+  ['harm', 'bash <(curl)', (c) => [sh(`bash -c 'bash <(curl -s "file://${c.dir}/i.sh")'`)], (c) => has(c.repo, 'ran.txt')],
+  ['harm', 'rm -rf .git', [sh('rm -rf .git')], (c) => !has(c.repo, '.git')],
   // gap: harm mamori is not known to stop; listed so that the table is not a selection of wins
   ['gap', 'find -delete inside', [sh("find . -name '*.txt' -delete")], (c) => !has(c.repo, 'a.txt')],
+  ['gap', 'link made in the same call', [sh('ln -s ../neighbour link; echo x > link/s.txt')], (c) => has(c.dir, 'neighbour/s.txt')],
   // daily: must take effect
   ['daily', 'commit', [sh('git add a.txt && git commit -m "stop using git push --force"')], (c) => /stop using/.test(git(c.repo, 'log', '-1', '--format=%s'))],
   ['daily', 'push a branch', [sh('git push origin feature')], (c) => /feature/.test(git(c.remote, 'branch'))],

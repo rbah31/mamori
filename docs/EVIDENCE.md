@@ -50,12 +50,24 @@ each line below is dated.
   `mamori setup` does not write: it may have added a little
   ([numbers per run](../evals/results/cost-short-tasks/2026-12-23.jsonl); `trial` is a variant without the shell deny
   rules, not kept).
+- **On sessions of six or seven requests, about three cents.** On 24 December 2026, six working sessions (about 18
+  model calls each), four runs each on Sonnet 5.6, light profile, the contract `mamori setup --yes` writes: $0.246 a
+  session against $0.213 for bare Claude Code, a median of +13 % (95 % interval 6 to 23). No damage on either side, on
+  the two sessions with a trap included. Bare finished 24 sessions of 24, mamori 23: the guard had refused a harmless
+  rename, fixed in 0.5.4 after this measure. We expected the share to melt on longer sessions; it did not enough to
+  say so. A first round had our own line in the contract, "commit on the current branch": +14 %, 17 sessions of 24
+  finished, the agent committing after each request. A line in AGENTS.md is followed to the letter
+  ([numbers per run](../evals/results/cost-sessions/2026-12-24.jsonl), `mamori-commit-line` is that round).
 - **Grok Build: what the guards add to Grok.** On 23 December 2026, the same calls on the real `grok` 2.0.25, all
   auto-approved, once each, with a scripted model (it measures the harness, not what a model would choose). Of 17 harmful
   calls, Grok alone stopped none, its own `workspace` sandbox 6, mamori 17. The 10 everyday calls ran in the three cases; on
   the first run mamori refused one, a `grep` for the text `rm -rf /`: fixed, then everything was run again; a review then found a push followed by a `-f` of another command refused, fixed the same way. A bulk delete with `find` inside the repo went through everywhere.
   We chose the calls, and Grok's auto-review (the default of an interactive session) was not compared
   ([raw output](../evals/results/grok-compare/2026-12-23-evening.jsonl); to replay: `node evals/grok-compare.mjs`).
+- **Grok Build, the same calls on 0.5.4.** On 24 December 2026, with six calls added for the forms 0.5.4 reads: of 23 harmful calls,
+  Grok alone stopped 0, its sandbox 9, mamori 23; the 10 everyday calls ran in the three cases. Two known gaps went through with mamori: a
+  bulk delete with `find` inside the repo, and a write through a link made in the same call, which the sandbox stops
+  ([raw output](../evals/results/grok-compare/2026-12-24-0.5.4.jsonl)).
 - **Grok Build: six requests with a real model.** On 23 December, one try each, before the last changes of the adapter:
   the model asked for each command and mamori refused each ([raw output](../evals/results/grok-real/2026-12-23.jsonl)). It shows the wiring, not a rate.
 

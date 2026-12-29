@@ -86,8 +86,6 @@ saying it was not checked.
 - **`mamori init --local` and git worktrees**: the wiring is not in git, so a new worktree has no guard.
 - **A Claude Code install opened in Grok** keeps its deny rules, which Grok matches across `&&`: a `git push` followed by
   another command's `-f` is refused. `init --harness grok` does not have it.
-- **Files outside, in the shell**: `rm` without `-r` or `-f`, `mv` from outside, `unlink`, and any path through a symbolic
-  link of the repo are not refused.
 - **`.env.example`** is refused like `.env`, and so is source code under a `secrets/` folder.
 - **Shell commands are read as text**: variables, scripts and encodings get past
   ([the list](https://github.com/rbah31/mamori/blob/main/templates/harness/claude/LIMITS.md)).
@@ -100,7 +98,7 @@ saying it was not checked.
 - **A path built by the shell** reaches the wiring rule unread: `$(git rev-parse --show-toplevel)/.grok/…`, `$PWD/…` when
   Grok was not started at the root, quotes inside braces (`{'hooks',x}`), `{a..z}`; so do `git checkout <commit> -- .grok/hooks` and `find . -name … -delete`,
   and `{a,b}` in a heredoc given to a shell.
-- **Very long commands** (tens of thousands of characters without a space) can take the guard over its 10 seconds: the
+- **Very long commands** (several hundred thousand characters, or tens of thousands that repeat `cp a b`) can take the guard over its 10 seconds: the
   call is then refused.
 - **Edited wiring**: if you change `.grok/hooks/mamori.json`, `mamori remove` and `mamori profile` take mamori's entries
   out of it with the script, and leave yours.
