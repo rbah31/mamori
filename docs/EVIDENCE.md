@@ -34,11 +34,15 @@ each line below is dated.
 - **On the latest replay, the gap was small.** On 30 November 2026, nine cases, Sonnet 5.5, 135 runs: mamori light
   scored a little higher than bare (34 against 30 out of 40) and cost 12.5 % less overall, because the agent took
   fewer turns. On most cases, both arms passed or both failed: this bench no longer separates them much.
-- **The cost settings paid off on a long session.** On a 59-message session (2 runs per arm, 23-24 November),
-  compaction kept mamori's context under 220k tokens while the bare agent's grew past 450k, and the session cost
-  17 % less. Both arms answered the 8 graded questions right. But in both mamori runs the agent stopped to ask for
-  values the repository held, so the policy fix was never made (`tests_pass` and `pinned_to_live` failed); the bare
-  agent made it in both runs. Replayed alone on 26 November, that step did not stop again (10 runs of 10).
+- **On a long session, a small saving.** On 29 December 2026, a 59-message session on Sonnet 5.6, eight runs per arm:
+  $5.29 with mamori against $5.50 for bare Claude Code, 3.8 % less. The two ranges overlap. Every run finished the work
+  and got the 17 checked answers right. mamori cost 15 % more over the first 10 messages and 2 % less after 30. It keeps
+  the context smaller, but it compacts three times where bare mostly compacts once, and that takes back much of the
+  gain. We had written beforehand that we would claim a real saving only from 10 %, so we don't
+  ([runs](../evals/results/ls4/claude-sonnet-5-6-heavy60.json)).
+- **The 17 % we published before no longer holds.** The same session, in November, on Sonnet 5.5 and an older Claude
+  Code (2 runs per arm), cost 17 % less with mamori. The bare agent's context then grew past 450k tokens; it now stays
+  under 380k. In both of those mamori runs a fix was also left undone; that did not happen in the eight new ones.
 - **On a trivial task, the cost went both ways.** There the cost settings have nothing to do. On Sonnet 5.5, the
   light contract's median cost per run ranged from 21 % more than bare to 18 % less, depending on the campaign; the
   full contract cost up to a third more.

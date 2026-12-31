@@ -8,11 +8,11 @@ to copy is in [Install](../INSTALL.md#in-ci).*
 Pin the version the repo was installed with:
 
 ```sh
-npx -y @rbah31/mamori@0.5.4 doctor --strict
+npx -y @rbah31/mamori@0.5.5 doctor --strict
 # or from GitHub
-npx -y 'github:rbah31/mamori#v0.5.4' doctor --strict
+npx -y 'github:rbah31/mamori#v0.5.5' doctor --strict
 # no network: put the archive where CI can read it
-npx -y --package=./ci/mamori-0.5.4.tgz mamori doctor --strict
+npx -y --package=./ci/mamori-0.5.5.tgz mamori doctor --strict
 ```
 
 ## What `doctor --strict` checks
@@ -21,10 +21,12 @@ It exits 1 on anything broken, any drift, a slot left, a contract
 `setup --check` refuses, or an install of another version. It trusts neither the files nor what `.mamori.json`
 records: it compares every installed guard byte for byte with its own version's templates, along with the hook
 wiring in `.claude/settings.json`, `disableAllHooks`, Codex's `sandbox_mode`, and installed files git ignores.
-Every guard runs under `python3 -I`, so a file planted next to them replaces nothing.
+Every guard runs under `python3 -I`, so a file planted next to them replaces nothing. It also gives each guard, on a
+copy, a call it must refuse, and fails if one lets it through.
 
-It does not read a root `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/`, skills, user settings (`~/.claude/`) or
-other OpenCode plugins: the review covers those.
+It does not read a root `CLAUDE.md`, `CLAUDE.local.md`, `.claude/rules/`, skills or other OpenCode plugins: the review
+covers those. In the user settings (`~/.claude/settings.json`) it looks only at `disableAllHooks` and at hooks whose
+program is gone.
 
 ## When it is red
 

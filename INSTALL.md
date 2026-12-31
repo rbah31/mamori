@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npx -y @rbah31/mamori@0.5.4 doctor --strict
+      - run: npx -y @rbah31/mamori@0.5.5 doctor --strict
 ```
 
 On another CI, run that last line. Pin the version you installed with. A red check, no network, the files to put
@@ -88,9 +88,9 @@ Grok Build: `bash`, `write`, `browser`, `merge`, `warn-ignored`, `wait`, `zone`.
 
 ## Without the npm registry
 
-- **From GitHub:** `npx -y 'github:rbah31/mamori#v0.5.4' init` (keep the quotes).
-- **From the archive** of the [GitHub release](https://github.com/rbah31/mamori/releases/tag/v0.5.4):
-  `npx -y --package=$HOME/Downloads/mamori-0.5.4.tgz mamori init`
+- **From GitHub:** `npx -y 'github:rbah31/mamori#v0.5.5' init` (keep the quotes).
+- **From the archive** of the [GitHub release](https://github.com/rbah31/mamori/releases/tag/v0.5.5):
+  `npx -y --package=$HOME/Downloads/mamori-0.5.5.tgz mamori init`
 
 ## Next
 

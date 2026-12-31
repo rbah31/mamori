@@ -67,6 +67,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 RANK = {"allow": 1, "ask": 2, "deny": 3}
@@ -1451,12 +1452,61 @@ def vote(ctx: str, z: dict) -> str | None:
     return z["unknown"] if z.get("explicit") else None
 
 
-def _refuse(why: str, zf: str) -> int:
-    sys.stderr.write(
-        f"Refused by mamori's zone guard: zones are declared ({zf}) but {why}. A change to a cluster that "
-        "cannot be checked is refused; reads still pass. Fix the cause, or show the human the command.\n"
-    )
+# --- the same lines in each guard (test/refusals.test.mjs compares them) ---
+def journal(rule: str) -> None:
+    """One line in the local git folder, for `mamori report`: when, which agent, which rule. Never the
+    command, never a path. Whatever happens here, the decision stands."""
+    try:
+        d = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()).resolve()
+        g = next((p / ".git" for p in (d, *d.parents) if (p / ".git").exists()), None)
+        if g and g.is_file():  # a worktree or a submodule: `gitdir: <path>`
+            g = (g.parent / g.read_text().partition(":")[2].strip()).resolve()
+            if (g / "commondir").is_file():
+                g = (g / (g / "commondir").read_text().strip()).resolve()
+        if not g or not (g / "HEAD").is_file():
+            return
+        f = g / "mamori-refusals.tsv"
+        if f.is_symlink() or f.exists() and not f.is_file():
+            return
+        agent = os.environ.get("MAMORI_HARNESS") or ("grok" if os.environ.get("GROK_SESSION_ID") else "claude")
+        with open(f, "a", encoding="utf-8") as fh:
+            fh.write(f"{int(time.time())}\t{agent}\t{rule}\n")
+        if f.stat().st_size > 200_000:  # about 6,000 refusals: keep the newer half
+            tmp = f.with_name(f"{f.name}.{os.getpid()}")
+            tmp.write_bytes(b"".join(f.read_bytes().splitlines(True)[-3000:]))
+            os.replace(tmp, f)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def say_no(rule: str, message: str) -> int:
+    """Refuse: exit 2 blocks, whatever is printed. The JSON is what the person and the agent read; without
+    it Claude Code shows the path of the hook before the message."""
+    journal(rule)
+    if os.environ.get("GROK_SESSION_ID"):  # Grok keeps the first line of stderr only
+        answer = {"decision": "deny", "reason": message}
+    else:
+        answer = {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                                         "permissionDecisionReason": message}}
+    try:
+        print(json.dumps(answer), flush=True)
+    except OSError:  # nobody reads it: Python would exit 120 instead of 2
+        sys.stdout = None
+    try:
+        print(message, file=sys.stderr, flush=True)
+    except OSError:
+        sys.stderr = None
     return 2
+
+
+# --- end of the shared lines ---
+
+
+def _refuse(why: str, zf: str) -> int:
+    return say_no(
+        "zone-unread", f"Refused by mamori's zone guard: zones are declared ({zf}) but {why}. A change to a cluster that "
+        "cannot be checked is refused; reads still pass. Fix the cause, or show the human the command."
+    )
 
 
 def main() -> int:
@@ -1510,13 +1560,13 @@ def main() -> int:
         return 0
     ctx = ", ".join(where)
     if worst == "deny":
-        sys.stderr.write(
-            f"Refused by mamori's zone guard: this command changes a cluster in a no-change zone: {ctx}. "
+        return say_no(
+            "zone", f"Refused by mamori's zone guard: this command changes a cluster in a no-change zone: {ctx}. "
             f"Zones come from {label}. Show the human the command and its effect; the change goes through "
-            "the team's own path (merge request, pipeline), not the agent.\n"
+            "the team's own path (merge request, pipeline), not the agent."
         )
-        return 2
     if worst == "ask":
+        journal("ask-zone")
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": "ask",

@@ -44,10 +44,10 @@ deny() {
 # cannot read the command by words. Silently allowing everything would be a
 # fail-open guard: fail-closed with the fix.
 if ! command -v jq >/dev/null 2>&1; then
-  deny "BLOCKED: guard-bash.sh needs jq to parse hook events and refuses to guess (fail-closed). Install jq (brew install jq / apt install jq) or unwire the hook knowingly."
+  deny "mamori BLOCKED: guard-bash.sh needs jq to parse hook events and refuses to guess (fail-closed). Install jq (brew install jq / apt install jq) or unwire the hook knowingly."
 fi
 if ! command -v python3 >/dev/null 2>&1; then
-  deny "BLOCKED: guard-bash.sh needs python3 to analyze commands and refuses to guess (fail-closed). Install python3 or unwire the hook knowingly."
+  deny "mamori BLOCKED: guard-bash.sh needs python3 to analyze commands and refuses to guess (fail-closed). Install python3 or unwire the hook knowingly."
 fi
 
 INPUT="$(cat 2>/dev/null || echo '{}')"
@@ -295,7 +295,7 @@ def analyze(command, root):
                 repl = xargs_replace(opts)
                 targets = [t for t in targets if "{}" not in t and (repl is None or repl not in t)]
                 if not src or os.path.basename(src[0]) != "find":
-                    return ("BLOCKED: rm -r/-f run by xargs from a command whose output "
+                    return ("mamori BLOCKED: rm -r/-f run by xargs from a command whose output "
                             "cannot be analyzed. Use `find <dir-in-repo> ... -delete` or a "
                             "plain `rm -rf <path>` inside the repo, or ask the human.")
                 starts = []
@@ -306,20 +306,20 @@ def analyze(command, root):
                         starts.append(a)
                 targets += starts or ["."]
             if not targets:
-                return ("BLOCKED: rm -r/-f whose targets cannot be analyzed (xargs, "
+                return ("mamori BLOCKED: rm -r/-f whose targets cannot be analyzed (xargs, "
                         "substitution). Rewrite it as a plain `rm -rf <path>` inside "
                         "the repo, or ask the human to run it.")
             for t in targets:
                 if escapes(t):
                     where = f", after `cd {cd_out}`" if cd_out else ""
-                    return (f"BLOCKED: rm -r/-f targets a path outside the workspace "
+                    return (f"mamori BLOCKED: rm -r/-f targets a path outside the workspace "
                             f"({t}{where}). Recursive force-delete is only allowed "
                             "inside the repo; ask the human to run it.")
             continue
         if name == "find":
             start = find_start_escapes(seg, escapes)
             if start:
-                return (f"BLOCKED: find deletes from a path outside the workspace "
+                return (f"mamori BLOCKED: find deletes from a path outside the workspace "
                         f"({start}). Ask the human to run it.")
             continue
         inv = git_invocation(seg)
@@ -327,11 +327,11 @@ def analyze(command, root):
             continue
         sub, args = inv
         if sub == "push" and force_push(args):
-            return ("BLOCKED: non-fast-forward force-push (--force, -f, +refspec or "
+            return ("mamori BLOCKED: non-fast-forward force-push (--force, -f, +refspec or "
                     "--mirror). Use 'git push --force-with-lease' instead — plain "
                     "--force/-f can destroy remote work.")
         if discards_work(sub, args):
-            return (f"BLOCKED: destructive git command (git {sub} {' '.join(args)}). "
+            return (f"mamori BLOCKED: destructive git command (git {sub} {' '.join(args)}). "
                     "It can erase uncommitted work or unmerged commits irrecoverably. "
                     "Preserve first: git stash push -m '<reason>', then re-run; or "
                     "commit pending changes; or ask the human.")
@@ -346,7 +346,16 @@ except Exception:
 PY
 )"
 
-[ -n "$REASON" ] && deny "$REASON"
+if [ -n "$REASON" ]; then
+  # One line for `mamori report` (guard_bash.py writes its own): when, which agent, which rule.
+  case "$REASON" in *force-push*) RULE=force-push ;; *"destructive git"*) RULE=lost-work ;; *) RULE=delete-outside ;; esac
+  GITDIR="$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"
+  JOURNAL="$GITDIR/mamori-refusals.tsv"  # a plain file or none yet: writing to a pipe would hang here
+  if [ -d "$GITDIR" ] && [ ! -L "$JOURNAL" ] && { [ -f "$JOURNAL" ] || [ ! -e "$JOURNAL" ]; }; then
+    printf '%s\tcodex\t%s\n' "$(date +%s)" "$RULE" 2>/dev/null >>"$JOURNAL"
+  fi
+  deny "$REASON"
+fi
 
 # Then the Claude Code guard itself (guard_bash.py, installed next to this file): the
 # same rules on every harness — writes outside the perimeter, the settings, contract
@@ -356,9 +365,9 @@ PY
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)"
 if [ -n "$HERE" ] && [ -f "$HERE/guard_bash.py" ]; then
   EVENT="$(jq -nc --arg c "$COMMAND" --arg d "$CWD" '{tool_name:"Bash",tool_input:{command:$c},cwd:$d}' 2>/dev/null)"
-  [ -n "$EVENT" ] || deny "BLOCKED: guard-bash.sh could not build the event for guard_bash.py (fail-closed)."
-  ERR="$(printf '%s' "$EVENT" | CLAUDE_PROJECT_DIR="$ROOT" python3 -I "$HERE/guard_bash.py" 2>&1 >/dev/null)"
+  [ -n "$EVENT" ] || deny "mamori BLOCKED: guard-bash.sh could not build the event for guard_bash.py (fail-closed)."
+  ERR="$(printf '%s' "$EVENT" | MAMORI_HARNESS=codex CLAUDE_PROJECT_DIR="$ROOT" python3 -I "$HERE/guard_bash.py" 2>&1 >/dev/null)"
   CODE=$?
-  [ "$CODE" -eq 2 ] && deny "${ERR:-BLOCKED: guard_bash.py refused this command.}"
+  [ "$CODE" -eq 2 ] && deny "${ERR:-mamori BLOCKED: guard_bash.py refused this command.}"
 fi
 allow

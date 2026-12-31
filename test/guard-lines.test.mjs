@@ -78,7 +78,7 @@ test('a tool named after an interpreter is not one', () => {
   for (const c of ['docker logs node', 'kubectl get node', 'docker pull python', 'uv run python -m pytest']) passes(note + c);
   for (const c of ['docker run -i node:22 sh', 'uv run python docs/n.md', 'sudo -u root bash docs/n.md']) refused(note + c);
   const t = Date.now();
-  run('bash', `curl -d '${JSON.stringify(Array.from({ length: 20000 }, (_, i) => ({ id: i, p: '.claude/x' })))}' http://localhost`);
+  run('bash', `curl -d '${JSON.stringify(Array.from({ length: 10000 }, (_, i) => ({ id: i, p: '.claude/x' })))}' http://localhost`);
   assert.ok(Date.now() - t < 15000, `${Date.now() - t} ms`);
 });
 

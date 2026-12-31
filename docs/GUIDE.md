@@ -31,6 +31,7 @@ Had an `AGENTS.md` or a `CLAUDE.md` before mamori? [Your existing files](EXISTIN
 | Fill the contract | `mamori setup` |
 | Fill it with your agent's help | `mamori setup --agent` |
 | Check that everything is wired | `mamori doctor` |
+| See what the guards stopped here, and why | `mamori report` |
 | See your profile, or change it | `mamori profile`, `mamori profile full` |
 | See the working zones in effect | `mamori zones` |
 | Keep the prompt cache 1 hour (parallel sessions, long breaks) | `mamori update --cache 1h` |

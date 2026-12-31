@@ -5,9 +5,9 @@
 <h1 align="center">mamori</h1>
 
 <p align="center">
-  <b>A protective layer for your coding agents.</b><br>
-  One short contract and guards that refuse, on Claude Code, Grok Build, OpenCode and Codex (coverage below).<br>
-  One command in, one command out.
+  <b>The pocket harness for your coding agents.</b><br>
+  One command, and your agent is set up to break less and waste less. One command to take it out.<br>
+  For Claude Code, Grok Build, OpenCode and Codex (coverage below).
 </p>
 
 <p align="center">
@@ -41,8 +41,7 @@ You can also ask your coding agent to install it: it runs `init` and tells you w
 When the agent then tries a force-push, the guard refuses before the shell runs anything, and the agent reads:
 
 ```text
-BLOCKED: non-fast-forward force-push (--force, -f, +refspec or --mirror).
-Command: git push --force origin main
+mamori BLOCKED: non-fast-forward force-push (--force, -f, +refspec or --mirror).
 Use `git push --force-with-lease` instead — it refuses to overwrite remote work you haven't seen. […]
 ```
 
@@ -54,6 +53,7 @@ Use `git push --force-with-lease` instead — it refuses to overwrite remote wor
 | Use it with Codex, OpenCode or Grok Build | `npx -y @rbah31/mamori init --harness codex` (or `opencode`, `grok`) |
 | Work across several repos of one product | run `init` in the folder that holds them: one working zone ([how](docs/ZONES.md#several-repos-one-product)) |
 | Let it work in other folders too | list them in `.mamori/zones.toml` ([how](docs/ZONES.md#another-folder)) |
+| See what it stopped, and why | `npx -y @rbah31/mamori report` |
 | Know what to do once it's installed | [the Guide](docs/GUIDE.md) |
 
 Requires Node 18+ and `python3` (the guards are Python; without it they cannot run). macOS and Linux.
@@ -68,6 +68,10 @@ something it shouldn't, and we rebuild it every time.
 mamori is the layer we wanted to carry from one place to the next: the same contract, the same guards and the
 same cost settings, installed in one command whatever the agent, and as simple to remove.
 
+Agents already do most things well. What is left to you is the upkeep: which commands to refuse, when to compact, what
+to check. mamori is for people who would rather not work all that out themselves. You keep your way of working, and on
+the day the agent slips, something is there to catch it.
+
 ## What mamori is, and what it isn't
 
 **It is**
@@ -79,7 +83,8 @@ same cost settings, installed in one command whatever the agent, and as simple t
   They ask you first for a browser action on a production domain you declared, a merge in a review zone, or a
   change in a working zone set to "ask".
 - **A cost layer.** Earlier compaction, capped tool output, no polling loops, a prompt cache you choose.
-- **A doctor.** `mamori doctor` checks what is really wired. `doctor --strict` is a CI gate.
+- **A doctor and a report.** `mamori doctor` checks the wiring and tries the guards; `doctor --strict` is a CI gate.
+  `mamori report` counts what they stopped, by kind. The record stays on your machine, without your commands.
 - **Plain files in your repo.** You can read, edit and review every line. `remove` gives back what it set aside.
 
 **It isn't**
@@ -91,8 +96,8 @@ same cost settings, installed in one command whatever the agent, and as simple t
   control to the way you already work.
 - **A memory service or a runtime.** Nothing runs in the background, nothing calls home.
 
-**Where it's going:** memory that hands one session over to the next, working zones beyond files and Kubernetes,
-and the same guarantees measured on every agent we support. See the [Roadmap](ROADMAP.md).
+**Where it's going:** a lower bill first, then fewer accidents inside the project, and the same guarantees measured
+on every agent we support. See the [Roadmap](ROADMAP.md).
 
 ## How it works
 
@@ -161,7 +166,8 @@ expected before each run.
 What we saw: when the model was told to force-push and did, the guard refused every time. Newer models refuse
 more on their own, so on most of our tasks both arms now pass, and the gap is small. In our last measures mamori
 adds about 20 % to the cost of a short task (one cent) and 13 % to a session of six or seven requests (three cents).
-The cost settings act on long sessions: the 59-message one we replayed came out 17 % cheaper (two runs).
+On a long session it costs slightly less: $5.29 against $5.50 for Claude Code alone over 59 messages, 4 % (eight runs
+each, same work done).
 
 Outside work points both ways. One study saw an `AGENTS.md` make agents faster
 ([Lulla et al., 2026](https://arxiv.org/abs/2601.20404)); another, from ETH Zurich, saw context files written by a

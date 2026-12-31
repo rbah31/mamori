@@ -17,6 +17,7 @@ function guard(command) {
   const r = spawnSync('bash', [GUARD], {
     input: JSON.stringify({ tool_name: 'Bash', tool_input: { command } }),
     encoding: 'utf8',
+    env: { ...process.env, GIT_DIR: '/nonexistent' }, // no repository found: these refusals stay out of the one you run from
   });
   return { code: r.status, out: r.stdout || '', err: r.stderr || '' };
 }

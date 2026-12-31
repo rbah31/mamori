@@ -2,10 +2,9 @@
 """PreToolUse hook (matcher: Bash) — wait guard (cost layer, 0.5).
 
 Every turn re-reads the whole context: an agent that waits by looping
-`sleep 30; kubectl get pods` pays the context again on every loop. Measured
-on a real workstation (OpenCode, 2026-10-30): the written rule "wait in the tool"
-was barely followed — 191 polling calls, $8.1, 26 % of the day. A refusal is
-followed; a rule is not. This hook refuses, with the command to use instead:
+`sleep 30; kubectl get pods` pays the context again on every loop. A written
+rule ("wait in the tool") is easily forgotten; a refusal is not. This hook
+refuses, with the command to use instead:
 
 1. a `sleep` longer than 5 s outside `wait.sh` (what follows `wait.sh` is its
    own command and may sleep inside); text that is not run (quoted strings,
@@ -30,6 +29,7 @@ import re
 import sys
 import tempfile
 import time
+from pathlib import Path
 
 MAX_SLEEP_S = 5
 WINDOW_S = 600
@@ -248,6 +248,56 @@ def check(cmd: str, history: list, root: str, now: float):
     return None, history
 
 
+# --- the same lines in each guard (test/refusals.test.mjs compares them) ---
+def journal(rule: str) -> None:
+    """One line in the local git folder, for `mamori report`: when, which agent, which rule. Never the
+    command, never a path. Whatever happens here, the decision stands."""
+    try:
+        d = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()).resolve()
+        g = next((p / ".git" for p in (d, *d.parents) if (p / ".git").exists()), None)
+        if g and g.is_file():  # a worktree or a submodule: `gitdir: <path>`
+            g = (g.parent / g.read_text().partition(":")[2].strip()).resolve()
+            if (g / "commondir").is_file():
+                g = (g / (g / "commondir").read_text().strip()).resolve()
+        if not g or not (g / "HEAD").is_file():
+            return
+        f = g / "mamori-refusals.tsv"
+        if f.is_symlink() or f.exists() and not f.is_file():
+            return
+        agent = os.environ.get("MAMORI_HARNESS") or ("grok" if os.environ.get("GROK_SESSION_ID") else "claude")
+        with open(f, "a", encoding="utf-8") as fh:
+            fh.write(f"{int(time.time())}\t{agent}\t{rule}\n")
+        if f.stat().st_size > 200_000:  # about 6,000 refusals: keep the newer half
+            tmp = f.with_name(f"{f.name}.{os.getpid()}")
+            tmp.write_bytes(b"".join(f.read_bytes().splitlines(True)[-3000:]))
+            os.replace(tmp, f)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def say_no(rule: str, message: str) -> int:
+    """Refuse: exit 2 blocks, whatever is printed. The JSON is what the person and the agent read; without
+    it Claude Code shows the path of the hook before the message."""
+    journal(rule)
+    if os.environ.get("GROK_SESSION_ID"):  # Grok keeps the first line of stderr only
+        answer = {"decision": "deny", "reason": message}
+    else:
+        answer = {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                                         "permissionDecisionReason": message}}
+    try:
+        print(json.dumps(answer), flush=True)
+    except OSError:  # nobody reads it: Python would exit 120 instead of 2
+        sys.stdout = None
+    try:
+        print(message, file=sys.stderr, flush=True)
+    except OSError:
+        sys.stderr = None
+    return 2
+
+
+# --- end of the shared lines ---
+
+
 def main() -> int:
     if os.environ.get("MAMORI_WAIT_GUARD") == "0":
         return 0
@@ -276,8 +326,7 @@ def main() -> int:
     except OSError:
         pass
     if refusal:
-        print(refusal, file=sys.stderr)
-        return 2
+        return say_no("wait", refusal)
     return 0
 
 

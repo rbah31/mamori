@@ -36,6 +36,7 @@ import os
 import re
 import shlex
 import sys
+import time
 from pathlib import Path
 
 FORGE_SERVER = re.compile(r"github|gitlab|gitea|forgejo|bitbucket", re.IGNORECASE)
@@ -239,6 +240,36 @@ def review_zones(agents_md: str) -> list[str]:
 SHELL_TOOLS = ("Bash", "Monitor", "Shell", "run_terminal_command", "run_terminal_cmd")
 
 
+# --- the same lines in each guard (test/refusals.test.mjs compares them) ---
+def journal(rule: str) -> None:
+    """One line in the local git folder, for `mamori report`: when, which agent, which rule. Never the
+    command, never a path. Whatever happens here, the decision stands."""
+    try:
+        d = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()).resolve()
+        g = next((p / ".git" for p in (d, *d.parents) if (p / ".git").exists()), None)
+        if g and g.is_file():  # a worktree or a submodule: `gitdir: <path>`
+            g = (g.parent / g.read_text().partition(":")[2].strip()).resolve()
+            if (g / "commondir").is_file():
+                g = (g / (g / "commondir").read_text().strip()).resolve()
+        if not g or not (g / "HEAD").is_file():
+            return
+        f = g / "mamori-refusals.tsv"
+        if f.is_symlink() or f.exists() and not f.is_file():
+            return
+        agent = os.environ.get("MAMORI_HARNESS") or ("grok" if os.environ.get("GROK_SESSION_ID") else "claude")
+        with open(f, "a", encoding="utf-8") as fh:
+            fh.write(f"{int(time.time())}\t{agent}\t{rule}\n")
+        if f.stat().st_size > 200_000:  # about 6,000 refusals: keep the newer half
+            tmp = f.with_name(f"{f.name}.{os.getpid()}")
+            tmp.write_bytes(b"".join(f.read_bytes().splitlines(True)[-3000:]))
+            os.replace(tmp, f)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+# --- end of the shared lines ---
+
+
 def main() -> int:
     try:
         event = json.load(sys.stdin)
@@ -262,6 +293,7 @@ def main() -> int:
         return 0
     if not zones:
         return 0
+    journal("ask-merge")
     print(json.dumps({"hookSpecificOutput": {
         "hookEventName": "PreToolUse",
         "permissionDecision": "ask",

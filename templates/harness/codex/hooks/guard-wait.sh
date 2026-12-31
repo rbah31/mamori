@@ -13,7 +13,7 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 command -v python3 >/dev/null 2>&1 || exit 0
 [ -f "$here/guard_wait.py" ] || exit 0
-err="$(CLAUDE_PROJECT_DIR="$root" python3 -I "$here/guard_wait.py" 2>&1 >/dev/null)"
+err="$(MAMORI_HARNESS=codex CLAUDE_PROJECT_DIR="$root" python3 -I "$here/guard_wait.py" 2>&1 >/dev/null)"
 code=$?
 [ "$code" -eq 2 ] || exit 0
 printf '%s\n' "$err" >&2

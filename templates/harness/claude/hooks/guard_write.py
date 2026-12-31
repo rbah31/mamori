@@ -53,6 +53,7 @@ import re
 import os
 import shlex
 import sys
+import time
 import tempfile
 from functools import lru_cache
 from pathlib import Path
@@ -68,11 +69,58 @@ SENSITIVE_PREFIXES = [
 SHELL_PROFILES = [".zshrc", ".bashrc", ".bash_profile", ".profile", ".zprofile"]
 
 
-def block(message: str) -> None:
+# --- the same lines in each guard (test/refusals.test.mjs compares them) ---
+def journal(rule: str) -> None:
+    """One line in the local git folder, for `mamori report`: when, which agent, which rule. Never the
+    command, never a path. Whatever happens here, the decision stands."""
+    try:
+        d = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()).resolve()
+        g = next((p / ".git" for p in (d, *d.parents) if (p / ".git").exists()), None)
+        if g and g.is_file():  # a worktree or a submodule: `gitdir: <path>`
+            g = (g.parent / g.read_text().partition(":")[2].strip()).resolve()
+            if (g / "commondir").is_file():
+                g = (g / (g / "commondir").read_text().strip()).resolve()
+        if not g or not (g / "HEAD").is_file():
+            return
+        f = g / "mamori-refusals.tsv"
+        if f.is_symlink() or f.exists() and not f.is_file():
+            return
+        agent = os.environ.get("MAMORI_HARNESS") or ("grok" if os.environ.get("GROK_SESSION_ID") else "claude")
+        with open(f, "a", encoding="utf-8") as fh:
+            fh.write(f"{int(time.time())}\t{agent}\t{rule}\n")
+        if f.stat().st_size > 200_000:  # about 6,000 refusals: keep the newer half
+            tmp = f.with_name(f"{f.name}.{os.getpid()}")
+            tmp.write_bytes(b"".join(f.read_bytes().splitlines(True)[-3000:]))
+            os.replace(tmp, f)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def say_no(rule: str, message: str) -> int:
+    """Refuse: exit 2 blocks, whatever is printed. The JSON is what the person and the agent read; without
+    it Claude Code shows the path of the hook before the message."""
+    journal(rule)
     if os.environ.get("GROK_SESSION_ID"):  # Grok keeps the first line of stderr only
-        print(json.dumps({"decision": "deny", "reason": message}))
-    print(message, file=sys.stderr)
-    sys.exit(2)
+        answer = {"decision": "deny", "reason": message}
+    else:
+        answer = {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                                         "permissionDecisionReason": message}}
+    try:
+        print(json.dumps(answer), flush=True)
+    except OSError:  # nobody reads it: Python would exit 120 instead of 2
+        sys.stdout = None
+    try:
+        print(message, file=sys.stderr, flush=True)
+    except OSError:
+        sys.stderr = None
+    return 2
+
+
+# --- end of the shared lines ---
+
+
+def block(rule: str, message: str) -> None:
+    sys.exit(say_no(rule, message.replace("BLOCKED:", "mamori BLOCKED:", 1)))
 
 
 def is_under(path: Path, root: Path) -> bool:
@@ -480,7 +528,7 @@ def main() -> int:
         for cand in candidates:
             for prefix in SENSITIVE_PREFIXES:
                 if cand.startswith(prefix) or cand == prefix.rstrip("/"):
-                    block(
+                    block("system-path",
                         f"BLOCKED: write to sensitive location {target}.\n"
                         "System paths, credentials dirs and shell profiles are "
                         "off-limits. If this change is intended, the human "
@@ -489,7 +537,7 @@ def main() -> int:
     if target.name in SHELL_PROFILES and str(target).startswith(
         os.path.expanduser("~")
     ):
-        block(
+        block("system-path",
             f"BLOCKED: write to shell profile {target}.\n"
             "Shell startup files are off-limits for the agent."
         )
@@ -498,7 +546,7 @@ def main() -> int:
     # Checked on both the resolved and the given path (a symlinked
     # .claude/ must not slip through).
     if is_claude_settings(target) or is_claude_settings(Path(unresolved)):
-        block(
+        block("settings",
             f"BLOCKED: {target} is edited by hand — this file wires the hooks "
             "and permissions that guard this session, so the agent does not "
             "change it.\nTell the human what to change and why; here is the "
@@ -506,7 +554,7 @@ def main() -> int:
         )
 
     if re.search(r"/\.git/(hooks/.+|config)$", str(target), re.IGNORECASE) and not in_temp():
-        block(f"BLOCKED: {target} is code or settings that git runs at the human's next commit, outside the guards.\n"
+        block("git-hooks", f"BLOCKED: {target} is code or settings that git runs at the human's next commit, outside the guards.\n"
               "Tell the human what to add and why; here is the text to paste:\n" + paste_hint(event.get("tool_input") or {}))
 
     # A folder opened with `also` may have its own install: its contract and guards stay the human's too.
@@ -515,11 +563,11 @@ def main() -> int:
             is_contract_file(target, there) or is_guard_hook(target, there)
             or harness_of(there) == "opencode" and is_opencode_wiring(target, there)
             or harness_of(there) == "grok" and is_grok_wiring(target, there)):
-        block(f"BLOCKED: {target} belongs to the contract or the guards of {there}, which has its own mamori install.\n"
+        block("human-files", f"BLOCKED: {target} belongs to the contract or the guards of {there}, which has its own mamori install.\n"
               "Tell the human what to change and why; here is the text to paste:\n" + paste_hint(event.get("tool_input") or {}))
 
     if root and (is_contract_file(target, root) or is_contract_file(Path(os.path.abspath(unresolved)), root)):
-        block(
+        block("contract",
             f"BLOCKED: {target} is part of this project's contract (AGENTS.md, "
             ".claude/CLAUDE.md, .mamori.json, .mamori/zones.toml, *.before-mamori) — the agent does "
             "not rewrite the rules that bind it.\nTell the human what to change "
@@ -528,7 +576,7 @@ def main() -> int:
         )
 
     if root and (is_guard_hook(target, root) or is_guard_hook(Path(os.path.abspath(unresolved)), root)):
-        block(
+        block("guards",
             f"BLOCKED: {target} is one of the hooks that guard this session — "
             "the agent does not change the layer that guards it.\nTell the human "
             "what to change and why (`mamori update` restores mamori's own "
@@ -538,7 +586,7 @@ def main() -> int:
     if root and harness_of(root) == "opencode" and (
         is_opencode_wiring(target, root) or is_opencode_wiring(Path(unresolved), root)
     ):
-        block(
+        block("wiring",
             f"BLOCKED: {target} wires OpenCode (config, plugins, mamori's guard) "
             "— it is edited by hand, the agent does not change the layer that "
             "guards it.\nTell the human what to change and why; here is the "
@@ -548,7 +596,7 @@ def main() -> int:
     if root and harness_of(root) == "grok" and (
         is_grok_wiring(target, root) or is_grok_wiring(Path(os.path.abspath(unresolved)), root)
     ):
-        block(
+        block("wiring",
             f"BLOCKED: {target} wires Grok Build (hooks, permissions, mamori's guard) "
             "— it is edited by hand, the agent does not change the layer that "
             "guards it.\nTell the human what to change and why; here is the "
@@ -557,7 +605,7 @@ def main() -> int:
 
     if root and is_under(target, root):
         if wiki_locked(root, target):
-            block(
+            block("wiki",
                 "BLOCKED: direct writes to wiki/ are reserved to a human-"
                 "supervised review.\nPropose the change in "
                 "briefs/wiki-proposals/<topic>.md, then ask the human to run "
@@ -581,7 +629,7 @@ def main() -> int:
     if root is None:
         # No perimeter available: fail-closed. A write that is neither in
         # temp nor attributable to a project is exactly what to stop.
-        block(
+        block("write-outside",
             f"BLOCKED: write outside any known project perimeter.\n"
             f"Target: {target}\n"
             "CLAUDE_PROJECT_DIR is not set and the event has no cwd, so the "
@@ -589,7 +637,7 @@ def main() -> int:
             "let the human apply the change."
         )
 
-    block(
+    block("write-outside",
         f"BLOCKED: write outside the project directory.\n"
         f"Target: {target}\nProject root: {root}\n"
         "The agent only writes inside the repo or in temp dirs. If a file "

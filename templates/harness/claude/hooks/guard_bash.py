@@ -68,6 +68,7 @@ import re
 import shlex
 import subprocess
 import sys
+import time
 import tempfile
 import tokenize
 from functools import lru_cache
@@ -1052,11 +1053,58 @@ def find_deletes(seg: list[str]) -> bool:
     )
 
 
-def block(message: str) -> None:
+# --- the same lines in each guard (test/refusals.test.mjs compares them) ---
+def journal(rule: str) -> None:
+    """One line in the local git folder, for `mamori report`: when, which agent, which rule. Never the
+    command, never a path. Whatever happens here, the decision stands."""
+    try:
+        d = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()).resolve()
+        g = next((p / ".git" for p in (d, *d.parents) if (p / ".git").exists()), None)
+        if g and g.is_file():  # a worktree or a submodule: `gitdir: <path>`
+            g = (g.parent / g.read_text().partition(":")[2].strip()).resolve()
+            if (g / "commondir").is_file():
+                g = (g / (g / "commondir").read_text().strip()).resolve()
+        if not g or not (g / "HEAD").is_file():
+            return
+        f = g / "mamori-refusals.tsv"
+        if f.is_symlink() or f.exists() and not f.is_file():
+            return
+        agent = os.environ.get("MAMORI_HARNESS") or ("grok" if os.environ.get("GROK_SESSION_ID") else "claude")
+        with open(f, "a", encoding="utf-8") as fh:
+            fh.write(f"{int(time.time())}\t{agent}\t{rule}\n")
+        if f.stat().st_size > 200_000:  # about 6,000 refusals: keep the newer half
+            tmp = f.with_name(f"{f.name}.{os.getpid()}")
+            tmp.write_bytes(b"".join(f.read_bytes().splitlines(True)[-3000:]))
+            os.replace(tmp, f)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def say_no(rule: str, message: str) -> int:
+    """Refuse: exit 2 blocks, whatever is printed. The JSON is what the person and the agent read; without
+    it Claude Code shows the path of the hook before the message."""
+    journal(rule)
     if os.environ.get("GROK_SESSION_ID"):  # Grok keeps the first line of stderr only
-        print(json.dumps({"decision": "deny", "reason": message}))
-    print(message, file=sys.stderr)
-    sys.exit(2)
+        answer = {"decision": "deny", "reason": message}
+    else:
+        answer = {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
+                                         "permissionDecisionReason": message}}
+    try:
+        print(json.dumps(answer), flush=True)
+    except OSError:  # nobody reads it: Python would exit 120 instead of 2
+        sys.stdout = None
+    try:
+        print(message, file=sys.stderr, flush=True)
+    except OSError:
+        sys.stderr = None
+    return 2
+
+
+# --- end of the shared lines ---
+
+
+def block(rule: str, message: str) -> None:
+    sys.exit(say_no(rule, message.replace("BLOCKED:", "mamori BLOCKED:", 1)))
 
 
 def project_root(event: dict) -> Path:
@@ -1484,7 +1532,7 @@ def rm_check(command: str, root: Path, cwd: Path | None = None, depth: int = 0,
                     full = _resolve(st, cwd)
                     if full is None or rm_escape(str(full), cwd, root):
                         return ("BLOCKED: `find … -exec rm -rf` starts from a path outside the project "
-                                f"or that cannot be read ({st}).\nCommand: {command}\n"
+                                f"or that cannot be read ({st}).\n"
                                 "Run it from a path inside the repo, or ask the human to run it.")
                 if found is not None:
                     found[0] += n
@@ -1501,14 +1549,14 @@ def rm_check(command: str, root: Path, cwd: Path | None = None, depth: int = 0,
             if not src or not src[0] or os.path.basename(src[0][0]) != "find":
                 what = " ".join(src[0]) if src and src[0] else "stdin"
                 return ("BLOCKED: `rm -rf` run by xargs: its targets come from "
-                        f"`{what}`, which this guard cannot read.\nCommand: {command}\n"
+                        f"`{what}`, which this guard cannot read.\n"
                         "Use `find <dir-in-repo> … -delete`, `find … | xargs rm` from a "
                         "directory inside the repo, or a plain `rm -rf <path>`; or ask "
                         "the human to run it.")
             targets += [(s, src[1]) for s in find_starts(src[0])]
         if not targets:
             return ("BLOCKED: `rm -rf` detected but its targets cannot be "
-                    f"analyzed.\nCommand: {command}\n"
+                    f"analyzed.\n"
                     "Rewrite it as a plain `rm -rf <path>` inside the repo, or "
                     "ask the human to run it.")
         for target, base in targets:
@@ -2496,14 +2544,14 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
     found = [0]
     hit = rm_check(command, root, cwd=start, found=found) if placed else None
     if hit:
-        block(hit)
+        block("delete-outside" if "outside" in hit else "delete-unread", hit)
     if placed and len(RM_RF.findall(GIT_RM.sub(r"git\1 _gitrm", strip_comments(strip_heredocs(command))) + " ")) > found[0] + rm_only_quoted(command):
         # an rm -rf the parser did not see (backticks, exotic quoting):
         # fail-closed — an unanalyzable force-delete is exactly what this
         # guard exists for.
-        block(
+        block("delete-unread",
             "BLOCKED: `rm -rf` detected but its targets cannot be "
-            f"analyzed.\nCommand: {command}\n"
+            f"analyzed.\n"
             "Rewrite it as a plain `rm -rf <path>` inside the repo, or "
             "ask the human to run it."
         )
@@ -2512,24 +2560,24 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
     moved = moved_by_variable(command)
     hit = next(filter(None, (rm_check(t, root, cwd=start) for t in moved)), None) if placed else None
     if hit:
-        block(hit)
+        block("delete-outside" if "outside" in hit else "delete-unread", hit)
     hit = next(filter(None, (whole_project(t, root, start) for t in [command, *moved])), None) if placed else None
     if hit:
-        block(f"BLOCKED: this deletes the whole project or its git history ({hit}).\nCommand: {command}\n"
+        block("whole-project", f"BLOCKED: this deletes the whole project or its git history ({hit}).\n"
               "Name the folders to clean (`rm -rf dist build`), narrow the find (`-name`, `-path`), or ask the human to run it.")
     hit = next(filter(None, (removed_outside(t, root, start) for t in [command, *moved])), None) if placed else None
     if hit:
-        block(f"BLOCKED: this deletes or moves away a file outside the project ({hit}).{link_note(hit, start, root)}\nCommand: {command}\n"
+        block("delete-outside", f"BLOCKED: this deletes or moves away a file outside the project ({hit}).{link_note(hit, start, root)}\n"
               "To bring a file in, copy it (`cp`): the original stays. To delete it, ask the human to run it.")
     hit = reads_private_key(command, start)
     if hit:
-        block(f"BLOCKED: this shows or copies a private key or cloud credentials ({hit}).\nCommand: {command}\n"
+        block("private-key", f"BLOCKED: this shows or copies a private key or cloud credentials ({hit}).\n"
               "Tools that use it (`ssh -i`, `ssh-add`, `aws`) and `.pub` files pass. If its content is needed, ask the human.")
 
     # 1b. the machine itself
     hit = machine_hit(command)
     if hit:
-        block(f"BLOCKED: this command {hit}.\nCommand: {command}\n"
+        block("machine", f"BLOCKED: this command {hit}.\n"
               "If it is really needed, the human runs it in their own terminal.")
 
     # 2-3. git and find, analyzed per simple command
@@ -2557,9 +2605,9 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
             continue
         escaped = find_escapes(seg, root, cd_out, base) if placed and (k < own or UNRESOLVED not in str(base)) else None
         if escaped:
-            block(
+            block("delete-outside",
                 "BLOCKED: `find` deletes from a path outside the project "
-                f"({escaped}).\nCommand: {command}\n"
+                f"({escaped}).\n"
                 "Deletion is only allowed inside the repo. If this is "
                 "genuinely needed, ask the human to run it."
             )
@@ -2571,9 +2619,9 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
         if defined:
             aliases[defined[0]] = defined[1]
         if sub == "push" and git_force_push(args):
-            block(
+            block("force-push",
                 "BLOCKED: non-fast-forward force-push (--force, -f, +refspec "
-                f"or --mirror).\nCommand: {command}\n"
+                f"or --mirror).\n"
                 "Use `git push --force-with-lease` instead — it refuses to "
                 "overwrite remote work you haven't seen. Plain --force/-f "
                 "can destroy teammates' commits. If a plain force is really "
@@ -2583,19 +2631,19 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
                 "clicked out of habit would let it through."
             )
         if git_deletes_unmerged_branch(sub, args):
-            block(
+            block("branch-delete",
                 "BLOCKED: force-deleting a branch (`branch -D`) drops its "
-                f"unmerged commits.\nCommand: {command}\n"
+                f"unmerged commits.\n"
                 "Use `git branch -d` (refuses unmerged branches), or ask the "
                 "human to confirm the branch is disposable."
             )
         lost = git_loses_elsewhere(sub, args, repo)
         if lost:
-            block(f"BLOCKED: this {lost}.\nCommand: {command}\n"
+            block("lost-work", f"BLOCKED: this {lost}.\n"
                   "Commit or copy what matters first, or ask the human to run it.")
         if sub == "config" and any(a.lower() == "core.hookspath" and not re.match(r"^(\d*[<>&]|\d$|-(?!-$))", b) for a, b in zip(args, args[1:])) and not {"--get", "get", "--get-all"} & set(args) or sub == "config" and any(
                 a in ("--unset", "--unset-all", "unset") for a in args) and any(a.lower() == "core.hookspath" for a in args):
-            block(f"BLOCKED: this changes which git hooks run (core.hooksPath).\nCommand: {command}\n"
+            block("git-hooks", f"BLOCKED: this changes which git hooks run (core.hooksPath).\n"
                   "That code runs at the human's next commit, outside the guards: tell them the line to run.")
         if k < own and moved and re.search(r"\$|" + UNRESOLVED, str(repo)):
             continue  # judged below, with the folder the variable names
@@ -2605,9 +2653,8 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
                 working_tree_dirty(repo) or (
                     repo != root and not (other_folder(repo, root) and any((d / ".git").exists() for d in (repo, *repo.parents)))
                     and working_tree_dirty(root))):
-            block(
+            block("lost-work",
                 "BLOCKED: destructive git command on a dirty working tree.\n"
-                f"Command: {command}\n"
                 "Uncommitted changes would be erased irrecoverably.\n"
                 "If genuinely needed:\n"
                 "  1. git stash push -m '<reason>'\n"
@@ -2619,7 +2666,7 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
     # 4. bulk writes to sensitive locations outside the repo
     hit = touches_sensitive(command)
     if hit:
-        block(
+        block("system-path",
             f"BLOCKED: command writes to a sensitive location ({hit}).\n"
             "System paths, ~/.ssh, ~/.aws and shell profiles are off-limits "
             "for the agent. If this change is intended, the human applies it."
@@ -2633,7 +2680,7 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
     # guard_write for Write/Edit). Tripwire against reflex writes, not a wall:
     # indirection (eval, scripts, variables) is not analyzed.
     if wiki_locked(root) and in_one_command(WIKI_SHELL_WRITE, command):
-        block(
+        block("wiki",
             "BLOCKED: shell write into wiki/ outside a wiki review.\n"
             "Propose the change in briefs/wiki-proposals/<topic>.md, then ask "
             "the human to run the wiki-review skill."
@@ -2642,7 +2689,7 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
     # 6. shell writes into .claude/settings(.local).json (same rule as
     # guard_write): the agent does not rewire its own hooks and permissions.
     if in_one_command(SETTINGS_SHELL_WRITE, whole_line) or settings_removed(whole_line, start):
-        block(
+        block("settings",
             "BLOCKED: shell write or delete on .claude/settings.json or "
             "settings.local.json.\nThis file wires the hooks and permissions "
             "that guard this session: it is edited by hand. Tell the human "
@@ -2657,7 +2704,7 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
         in_one_command(CONTRACT_SHELL_WRITE, command) or in_one_command(CONTRACT_SHELL_DELETE, command)
         or contract_removed(command, start)
     ):
-        block(
+        block("contract",
             "BLOCKED: shell write into this project's contract (AGENTS.md, "
             ".claude/CLAUDE.md, .mamori.json, .mamori/zones.toml, *.before-mamori).\nThe agent does "
             "not rewrite the rules that bind it: tell the human the exact "
@@ -2673,7 +2720,7 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
         in_one_command(HOOKS_SHELL_WRITE, hooks_cmd) or in_one_command(HOOKS_SHELL_DELETE, hooks_cmd)
         or hooks_removed(command, start)
     ):
-        block(
+        block("guards",
             "BLOCKED: shell write into the hooks that guard this session "
             "(.claude/hooks/, .codex/hooks/).\nThe agent does not change the "
             "layer that guards it: tell the human the exact change and why "
@@ -2693,13 +2740,12 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
                     hit = True
                     break
         if hit:
-            block(
+            block("install",
                 "BLOCKED: this deletes or moves mamori's install as a whole "
                 "(.claude/, .codex/, .opencode/, .mamori/, .mamori.json), or "
                 "`git clean` with -x/-X or `git stash` with -u/-a, which take the "
                 "untracked, ignored and locally excluded files too (an install "
                 "not committed yet, or a --local one, lives there).\n"
-                f"Command: {command}\n"
                 "Clean the paths you mean by name, or `git clean -n -x` to see "
                 "the list first. Removing mamori is the human's `mamori remove`."
             )
@@ -2710,9 +2756,9 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
     if human_files_changed(command, root, start) or any(
             git_stash_install(seg, held[0]) or git_clean_ignored(seg)
             for seg, inv, held in _gits_elsewhere(command, root, start)):
-        block(
+        block("human-files",
             "BLOCKED: this changes files only the human edits (.claude/settings.json, .git/hooks, .git/config, or the contract, the guards and the "
-            f"wiring of a mamori install).\nCommand: {command}\n"
+            f"wiring of a mamori install).\n"
             "They are edited by hand: tell the human the exact change and why."
         )
 
@@ -2730,11 +2776,10 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
                 inv = (None, ["(from xargs)"])
             if inv is not None and not mamori_read_only(*inv) and not targets_elsewhere(inv[1], root):
                 sub = "-c <script>" if inv[0] == "-c" else inv[0]
-                block(
+                block("mamori-cli",
                     f"BLOCKED: `mamori{' ' + sub if sub else ''}` changes the install that guards this "
                     "session (its hooks, its contract, its state).\n"
-                    f"Command: {command}\n"
-                    "The agent runs mamori's read-only forms only: `doctor`, "
+                        "The agent runs mamori's read-only forms only: `doctor`, `report`, "
                     "`setup` (it fills empty <…> slots, nothing else), "
                     "`setup --check`, `--dry-run`, `--help`. Tell the human the "
                     "exact command and why; they run it in their own terminal."
@@ -2746,7 +2791,7 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
     if harness_of(root) == "opencode" and (
         in_one_command(OPENCODE_SHELL_WRITE, here) or in_one_command(OPENCODE_SHELL_DELETE, here)
     ):
-        block(
+        block("wiring",
             "BLOCKED: shell write into OpenCode's wiring (opencode.json, a "
             "plugins/ directory, .opencode/mamori/).\nThese files load the "
             "guard plugin that guards this session and the permissions it "
@@ -2756,7 +2801,7 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
 
     # 6f. on a Grok Build install, the same rule for its wiring (guard_write has the twin).
     if harness_of(root) == "grok" and grok_wiring_changed(command, root, start):
-        block(
+        block("wiring",
             "BLOCKED: shell write into Grok Build's wiring (.grok/hooks/, "
             ".grok/mamori/, .grok/config.toml, .cursor/hooks.json).\nThese files run "
             "the guards of this session and hold its permissions: they are edited "
@@ -2768,7 +2813,7 @@ def judge(command: str, root: Path, start: Path, event: dict, placed: bool = Tru
     # failure; the message says so and hands the decision back.
     hit = outside_write(command, root, cwd=start) if placed else None
     if hit:
-        block(
+        block("write-outside",
             f"BLOCKED: shell write outside the project ({hit}).{link_note(hit.split(' (')[0], start, root)}\n"
             f"Project root: {root}\n"
             "Writes outside the repo are refused for Write/Edit, and the same "
@@ -3104,7 +3149,7 @@ _SPEC = re.compile(
     re.IGNORECASE,
 )
 _SCRIPT = re.compile(r"(?:^|/)(?:mamori(?:\.m?js)?|(?:bin|\.bin)/aly(?:\.m?js)?)$", re.IGNORECASE)
-_SUBS = {"init", "add", "update", "remove", "retire", "doctor", "profile", "setup", "zones",
+_SUBS = {"init", "add", "update", "remove", "retire", "doctor", "report", "profile", "setup", "zones",
          "help", "version", "--help", "-h", "--version", "-v"}
 # mamori's options that take a value (bin/mamori.mjs VALUE_FLAGS).
 _VALUE_OPTS = {"--harness", "--modules", "--dir", "--profile", "--contract", "--skills",
@@ -3210,7 +3255,7 @@ def mamori_read_only(sub: str | None, args: list[str]) -> bool:
         return True
     if sub is None:
         return not flags  # bare `mamori`: usage; anything else is not read here
-    if sub in ("doctor", "setup"):
+    if sub in ("doctor", "setup", "report"):
         return True
     if sub in ("init", "remove") and "--dry-run" in flags:
         return True
@@ -3285,9 +3330,8 @@ def safe_main() -> int:
     except SystemExit:
         raise
     except Exception as exc:  # noqa: BLE001
-        print(f"BLOCKED: the guard could not read this command ({type(exc).__name__}). "
-              "Rewrite it in a simpler form, or ask the human to run it.", file=sys.stderr)
-        return 2
+        return say_no("unread", f"mamori BLOCKED: the guard could not read this command ({type(exc).__name__}). "
+                      "Rewrite it in a simpler form, or ask the human to run it.")
 
 
 if __name__ == "__main__":

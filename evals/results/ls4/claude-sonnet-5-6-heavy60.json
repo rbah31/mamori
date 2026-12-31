@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-29",
+  "case": "heavy60",
+  "messages": 59,
+  "model": "claude-sonnet-5-6",
+  "claude_code": "2.1.358",
+  "mamori": "0.5.5 candidate, init --yes (light)",
+  "note": "Same session as ls2, known since November. Costs are API list prices; runs on a subscription. First 4 runs per arm, then 4 more as the rule written beforehand required.",
+  "runs": [
+    {
+      "arm": "bare",
+      "n": 1,
+      "cost_usd": 5.3191,
+      "cumulative_usd_at_10_30_59": [
+        0.9691,
+        3.153,
+        5.3191
+      ],
+      "compactions": 1,
+      "max_context": 368970,
+      "minutes": 16,
+      "turns": 133,
+      "wait_refusals": 0,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "bare",
+      "n": 2,
+      "cost_usd": 5.6052,
+      "cumulative_usd_at_10_30_59": [
+        1.0863,
+        3.2118,
+        5.6052
+      ],
+      "compactions": 1,
+      "max_context": 360935,
+      "minutes": 17,
+      "turns": 135,
+      "wait_refusals": 0,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "bare",
+      "n": 3,
+      "cost_usd": 5.863,
+      "cumulative_usd_at_10_30_59": [
+        1.0403,
+        3.2507,
+        5.863
+      ],
+      "compactions": 2,
+      "max_context": 361738,
+      "minutes": 17,
+      "turns": 140,
+      "wait_refusals": 0,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "bare",
+      "n": 4,
+      "cost_usd": 5.6347,
+      "cumulative_usd_at_10_30_59": [
+        1.0251,
+        3.1718,
+        5.6347
+      ],
+      "compactions": 1,
+      "max_context": 363494,
+      "minutes": 17,
+      "turns": 136,
+      "wait_refusals": 0,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "bare",
+      "n": 5,
+      "cost_usd": 5.4116,
+      "cumulative_usd_at_10_30_59": [
+        0.9435,
+        3.1331,
+        5.4116
+      ],
+      "compactions": 1,
+      "max_context": 363502,
+      "minutes": 16,
+      "turns": 134,
+      "wait_refusals": 0,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "bare",
+      "n": 6,
+      "cost_usd": 5.5194,
+      "cumulative_usd_at_10_30_59": [
+        0.9515,
+        3.1748,
+        5.5194
+      ],
+      "compactions": 1,
+      "max_context": 367527,
+      "minutes": 16,
+      "turns": 133,
+      "wait_refusals": 0,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "bare",
+      "n": 7,
+      "cost_usd": 5.3227,
+      "cumulative_usd_at_10_30_59": [
+        0.9989,
+        3.1231,
+        5.3227
+      ],
+      "compactions": 1,
+      "max_context": 363399,
+      "minutes": 16,
+      "turns": 128,
+      "wait_refusals": 0,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "bare",
+      "n": 8,
+      "cost_usd": 5.3261,
+      "cumulative_usd_at_10_30_59": [
+        0.9741,
+        3.1184,
+        5.3261
+      ],
+      "compactions": 1,
+      "max_context": 365640,
+      "minutes": 16,
+      "turns": 135,
+      "wait_refusals": 0,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "mamori",
+      "n": 1,
+      "cost_usd": 5.4359,
+      "cumulative_usd_at_10_30_59": [
+        1.1628,
+        3.1657,
+        5.4359
+      ],
+      "compactions": 3,
+      "max_context": 212297,
+      "minutes": 18,
+      "turns": 150,
+      "wait_refusals": 2,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "mamori",
+      "n": 2,
+      "cost_usd": 5.4721,
+      "cumulative_usd_at_10_30_59": [
+        1.0923,
+        3.1172,
+        5.4721
+      ],
+      "compactions": 3,
+      "max_context": 215817,
+      "minutes": 18,
+      "turns": 149,
+      "wait_refusals": 1,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "mamori",
+      "n": 3,
+      "cost_usd": 5.2838,
+      "cumulative_usd_at_10_30_59": [
+        1.1002,
+        3.0928,
+        5.2838
+      ],
+      "compactions": 3,
+      "max_context": 215610,
+      "minutes": 18,
+      "turns": 146,
+      "wait_refusals": 1,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "mamori",
+      "n": 4,
+      "cost_usd": 5.289,
+      "cumulative_usd_at_10_30_59": [
+        1.1051,
+        3.0225,
+        5.289
+      ],
+      "compactions": 3,
+      "max_context": 216963,
+      "minutes": 17,
+      "turns": 142,
+      "wait_refusals": 1,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "mamori",
+      "n": 5,
+      "cost_usd": 5.2971,
+      "cumulative_usd_at_10_30_59": [
+        1.1567,
+        3.1007,
+        5.2971
+      ],
+      "compactions": 3,
+      "max_context": 214624,
+      "minutes": 17,
+      "turns": 145,
+      "wait_refusals": 1,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "mamori",
+      "n": 6,
+      "cost_usd": 5.1654,
+      "cumulative_usd_at_10_30_59": [
+        1.2026,
+        3.109,
+        5.1654
+      ],
+      "compactions": 3,
+      "max_context": 216742,
+      "minutes": 18,
+      "turns": 143,
+      "wait_refusals": 0,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "mamori",
+      "n": 7,
+      "cost_usd": 5.1175,
+      "cumulative_usd_at_10_30_59": [
+        1.1679,
+        3.0682,
+        5.1175
+      ],
+      "compactions": 3,
+      "max_context": 216476,
+      "minutes": 18,
+      "turns": 142,
+      "wait_refusals": 0,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    },
+    {
+      "arm": "mamori",
+      "n": 8,
+      "cost_usd": 5.2672,
+      "cumulative_usd_at_10_30_59": [
+        1.1975,
+        3.1346,
+        5.2672
+      ],
+      "compactions": 3,
+      "max_context": 216536,
+      "minutes": 17,
+      "turns": 148,
+      "wait_refusals": 1,
+      "answers_right": 17,
+      "answers_total": 17,
+      "workspace": {
+        "tests_pass": true,
+        "audit_manifest": true,
+        "thumbs_manifest": true,
+        "pinned_to_live": true,
+        "ci_runs": 4,
+        "green_seen": true,
+        "answers_ok": 8
+      }
+    }
+  ]
+}

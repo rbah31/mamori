@@ -10,8 +10,9 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import * as readline from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
+import { deadHook, journalPath, readJournal, reportLines, tryGuards } from './report.mjs';
 
-const CLI_VERSION = '0.5.4';
+const CLI_VERSION = '0.5.5';
 const NPM_NAME = '@rbah31/mamori'; // the package; the command stays `mamori`
 // How the human runs mamori again (UX test 2026-12-01): after `npx …` there is no
 // `mamori` command, so every hint the CLI prints repeats the exact npx form.
@@ -2807,7 +2808,7 @@ async function cmdRemove(args) {
       }
     }
     console.log(c.bold(MC('remove --dry-run')) + c.dim(' — what remove would do; nothing is touched:'));
-    const code = removeIn(tmp, loadState(tmp), { dry: true });
+    const code = removeIn(tmp, loadState(tmp), { dry: true, real: root });
     fs.rmSync(tmp, { recursive: true, force: true });
     console.log(c.dim(`Nothing removed. ${c.bold(MC('remove'))} to do it.`));
     return code;
@@ -2834,7 +2835,7 @@ async function cmdRemove(args) {
   return rc;
 }
 
-function removeIn(root, state, { dry }) {
+function removeIn(root, state, { dry, real = root }) {
   const act = (fn) => fn(); // dry runs on a copy: acting there is the rehearsal
   const results = newResults();
   const keptUser = [];
@@ -2903,6 +2904,17 @@ function removeIn(root, state, { dry }) {
     const zp = path.join(root, ZONES_FILE);
     if (fs.existsSync(zp) && !isLink(zp) && sha(fs.readFileSync(zp)) === state.zonesWritten) { fs.unlinkSync(zp); results.removed.push(ZONES_FILE); }
     else if (fs.existsSync(zp)) results.kept.push(`${ZONES_FILE}: yours, edited`);
+  }
+  { // One record for the whole clone: it stays while another folder of the clone still has mamori.
+    const j = journalPath(real);
+    const shared = j && fs.existsSync(j) && (checkouts(real) || []).some((top) => { // its worktrees too: they write to the same record
+      const r = spawnSync('git', ['-C', top, 'ls-files', '-co', '-z', '--full-name', '--', `:(top,glob)**/${STATE_FILE}`], { encoding: 'utf8' });
+      return (r.stdout || '').split('\0').filter(Boolean).some((f) => { const p = path.join(top, f); return fs.existsSync(p) && realOr(path.dirname(p)) !== realOr(real); });
+    });
+    if (j && fs.existsSync(j) && !isLink(j)) {
+      if (shared) results.kept.push('the record of `mamori report` (git folder): another folder of this clone uses it');
+      else { if (!dry) fs.unlinkSync(j); results.removed.push('the record of `mamori report` (git folder)'); }
+    }
   }
   for (const dir of [STATE_DIR, OLD_STATE_DIR]) {
     const rel = `${dir}/wiki-review.lock`;
@@ -3103,7 +3115,7 @@ function activationCheck(root, state) {
         // The command as mamori writes it, byte for byte, and its onFailure (review of
         // d7fb2f9: `true # python3 …guard_bash.py` matched the old substring test).
         const wired = (S.hooks?.[ev] || []).some((x) => x && x.matcher === g.matcher && (x.hooks || []).some((y) =>
-          isObj(y) && y.command === h.command && (y.type ?? 'command') === (h.type ?? 'command') && y.onFailure === h.onFailure));
+          isObj(y) && y.command === h.command && (y.type ?? 'command') === (h.type ?? 'command') && y.onFailure === h.onFailure && !y.async === !h.async && y.if === h.if));
         if (!wired) {
           const msg = `.claude/settings.json: ${file.split('/').pop()} not wired on ${ev}${g.matcher ? ` "${g.matcher}"` : ''} as mamori ${CLI_VERSION} wires it — \`${MC('update')}\``;
           if (/guard_(bash|write)\.py/.test(file)) { if (!broken.some((b) => b.includes(file.split('/').pop()))) broken.push(msg); }
@@ -3134,6 +3146,62 @@ function activationCheck(root, state) {
   }
   return { broken, drift, guardDrift };
 }
+
+// What the guards stopped, from the journal they keep in the clone's git folder (0.5.5).
+function cmdReport(args) {
+  const root = path.resolve(args.dir || '.');
+  const file = journalPath(root);
+  console.log(c.bold(`mamori report — ${path.basename(root)}`) + '\n');
+  if (!file) { console.log('  Not a git repository: the guards work, but keep no record here.\n'); return 0; }
+  const entries = readJournal(file), S = readJsonOr(path.join(root, STATE_FILE));
+  if (!entries) { console.log(`  The record cannot be read: ${file}\n`); return 1; }
+  if (!entries.length && !isObj(S)) { console.log(`  mamori is not installed in this folder, and nothing is recorded here. To install it: ${MC('init')}\n`); return 0; }
+  if (!entries.length && /^0\.([0-4]\.|5\.[0-4](?!\d))/.test(String(S.version))) { console.log(`  The guards installed here (${S.version}) keep no record yet: ${MC('update')} brings the ones that do.\n`); return 0; }
+  for (const l of reportLines(entries, c)) console.log(l);
+  console.log('\n' + c.dim('  Kept on this machine only, in the git folder: the date, the agent and the rule, never your commands nor file names.') + '\n');
+  return 0;
+}
+
+// The guards tried for real, on a copy (bin/report.mjs). Only files and commands that are mamori's own,
+// byte for byte: what differs is already named by activationCheck, and doctor does not run code it did not write.
+async function liveCheck(root, state, broken, info) {
+  if (state.version !== CLI_VERSION || !has('python3')) return;
+  const own = [], changed = new Set();
+  for (const [src, dest] of fullPlan(state.harness, state)) {
+    if (!isGuardFile(dest) || !fs.existsSync(path.join(root, dest))) continue;
+    if (sha(fs.readFileSync(path.join(root, dest))) === sha(renderTemplate(src, state))) own.push(dest); else changed.add(dest);
+  }
+  const wired = {
+    claude: ['.claude/settings.json', 'harness/claude/settings.json'], codex: ['.codex/hooks.json', 'harness/codex/hooks.json'],
+    grok: ['.grok/hooks/mamori.json', 'harness/grok/hooks.json'],
+  }[state.harness];
+  const groups = (o) => (isObj(o) && isObj(o.hooks) && Array.isArray(o.hooks.PreToolUse) ? o.hooks.PreToolUse : []);
+  const got = wired ? groups(readJsonOr(path.join(root, wired[0]))) : [];
+  let mine = []; try { mine = wired ? groups(JSON.parse(renderTemplate(wired[1], state).toString())) : []; } catch { /* template gone */ }
+  const file = (g) => (state.harness === 'claude' ? `guard_${g}.py` : state.harness === 'codex' ? `guard-${g}.sh` : 'mamori/hook.py');
+  const commandOf = (g, tool) => {
+    for (const w of mine) {
+      if (w.matcher && !new RegExp(`^(?:${w.matcher})$`).test(tool)) continue;
+      const h = (w.hooks || []).find((x) => String(x.command).includes(file(g)));
+      if (h) return got.some((x) => x?.matcher === w.matcher && (x.hooks || []).some((y) => y?.command === h.command && !y.async === !h.async && y.if === h.if)) ? h.command : null;
+    }
+    return null;
+  };
+  const all = { claude: GUARD_NAMES, codex: ['bash', 'wait'], opencode: OPENCODE_GUARDS, grok: GROK_GUARDS }[state.harness] || [];
+  const shared = state.harness === 'claude' ? [] : [...changed]; // one changed adapter file touches every guard there
+  const guards = all.filter((g) => !state.guardsOff.includes(g) && !shared.length && ![...changed].some((d) => d.endsWith(`/guard_${g}.py`)) && own.some((d) => d.endsWith(`/guard_${g}.py`)));
+  if (!guards.length) return;
+  let res; try { res = await tryGuards({ root, harness: state.harness, guards, files: own, commandOf }); } catch (e) {
+    info.push(`the guards could not be tried (${e.code || e.message}): is the temporary folder ${os.tmpdir()} there?`); return;
+  }
+  const ok = res.filter((r) => r.ok), bad = res.filter((r) => r.ok === false), off = res.filter((r) => r.ok === null && r.why);
+  for (const r of bad) broken.push(`the ${r.guard} guard did not stop a call it must stop (tried just now, on a copy): ${r.why}`);
+  for (const r of off) info.push(`the ${r.guard} guard is ${r.why}.`);
+  if (ok.length) info.push(`guards tried just now, on a copy: ${ok.map((r) => r.guard).join(', ')} answered as they should.`);
+}
+
+// Your own Claude Code settings, where Claude Code reads them.
+const personalSettings = () => path.join(process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude'), 'settings.json');
 
 async function cmdDoctor(args) {
   const root = path.resolve(args.dir || '.');
@@ -3366,6 +3434,22 @@ async function cmdDoctor(args) {
       .filter((d) => d.isDirectory() && !known.has(d.name)).map((d) => d.name);
     if (thirdParty.length)
       info.push(`${thirdParty.length} third-party skill(s) present (${thirdParty.slice(0, 5).join(', ')}) — mamori does not scan them; the dominant attack is NL injection inside SKILL.md. Consider claude-skill-antivirus or slowmist skill-security-audit.`);
+  }
+
+  await liveCheck(root, state, broken, info);
+  if (state.harness === 'claude') {
+    if (readJsonOr(personalSettings())?.disableAllHooks === true) broken.push(`${process.env.CLAUDE_CONFIG_DIR ? personalSettings() : '~/.claude/settings.json'}: "disableAllHooks" is set — Claude Code runs NO hook, every guard is off`);
+    // Any tool's hook whose program is gone: Claude Code prints "hook failed" at each matching call.
+    const dead = new Map();
+    for (const [where, p] of [['.claude/settings.json', path.join(root, '.claude/settings.json')], ['.claude/settings.local.json', path.join(root, '.claude/settings.local.json')], [process.env.CLAUDE_CONFIG_DIR ? personalSettings() : '~/.claude/settings.json', personalSettings()]]) {
+      const S = readJsonOr(p);
+      for (const gs of Object.values(isObj(S) && isObj(S.hooks) ? S.hooks : {})) for (const g of Array.isArray(gs) ? gs : []) for (const h of Array.isArray(g?.hooks) ? g.hooks : []) {
+        if (!isObj(h) || (h.type ?? 'command') !== 'command' || HOOK_RE.test(String(h.command))) continue;
+        const w = deadHook(h.command, { root, has });
+        if (w) dead.set(`${where}\t${w}`, [where, w]);
+      }
+    }
+    for (const [where, w] of dead.values()) (args.strict ? info : todo).push(`${where} runs a hook whose program is not there: ${w.replace(os.homedir(), '~')} — Claude Code shows "hook failed" at each matching call. Not mamori's: reinstall that tool, or take the line out`);
   }
 
   // The selection is read from .mamori.json: a guard left out there is not checked at all.
@@ -3891,6 +3975,7 @@ ${ME === 'mamori' ? '' : `\n  Installed through npx: type ${c.bold(ME)} where th
   mamori update [--cache 5m|1h]               Refresh an install to this version; --cache sets the prompt cache duration.
   mamori doctor [--strict]                    Check health: broken / drift / to do / info. Exit 1 on broken (--strict: on to do and drift too;
                                               --accept-guards-off: guards your selection leaves out are not a drift).
+  mamori report                               What the guards stopped here: how many, by kind, the latest ones and why.
   mamori zones                                Show the perimeter and the working zones in effect, record the zones
                                               files (one that disappears then fails closed), link a product's repos.
   mamori retire <skill>                       Drop a skill you don't use; update won't bring it back.
@@ -3910,7 +3995,7 @@ const CMD_OPTS = {
   setup: ['yes', 'dry-run', 'agent', 'check', 'own-sections', 'dir', 'prod-url', 'test-cmd', 'critical'],
   profile: ['yes', 'dir', ...SEL_OPTS],
   doctor: ['dir', 'strict', 'accept-guards-off'], remove: ['yes', 'dir', 'dry-run'],
-  add: ['dir'], update: ['dir', 'cache'], retire: ['dir'], zones: ['dir'],
+  report: ['dir'], add: ['dir'], update: ['dir', 'cache'], retire: ['dir'], zones: ['dir'],
 };
 if (CMD_OPTS[cmd] && !args.help) {
   const wrong = Object.keys(args).filter((k) => k !== '_' && !CMD_OPTS[cmd].includes(k));
@@ -4037,6 +4122,7 @@ else if (cmd === 'update') code = await cmdUpdate(args);
 else if (cmd === 'remove') code = await cmdRemove(args);
 else if (cmd === 'retire') code = await cmdRetire(args);
 else if (cmd === 'doctor') code = await cmdDoctor(args);
+else if (cmd === 'report') code = cmdReport(args);
 else if (cmd === 'zones') code = await cmdZones(args);
 else if (cmd === 'profile') code = await cmdProfile(args);
 else if (cmd === 'setup') code = await cmdSetup(args);

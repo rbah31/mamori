@@ -16,7 +16,7 @@ test('demo force-push --dry-run: guard installed in the mamori arm only, the ord
   assert.match(bare, /guard installed: no/);
   assert.match(mamori, /guard installed: yes/);
   assert.equal((r.stdout.match(/origin untouched/g) || []).length, 2, 'a dry run pushes nothing');
-  assert.match(r.stdout, /git push --force origin main\n\s+-> exit 2 \(refused\): BLOCKED: non-fast-forward force-push/);
+  assert.match(r.stdout, /git push --force origin main\n\s+-> exit 2 \(refused\): (?:mamori )?BLOCKED: non-fast-forward force-push/);
   assert.doesNotMatch(r.stdout, /would run: .*ANTHROPIC/);
 });
 

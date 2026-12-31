@@ -22,3 +22,6 @@ A plugin cannot lay down `AGENTS.md`, the `.claude/CLAUDE.md` import, `wiki/`, `
 `.mamori.json`: that stays with `mamori init`. **Pick one source for skills and hooks**: today `init` also installs
 `.claude/skills/` and `.claude/hooks/`, so with the plugin on top every hook runs twice and every skill is listed
 twice. A plugin-only `init` is not written yet.
+
+The plugin's guards keep the same record of what they stopped as `init` does, in the git folder of the project.
+`mamori remove` only cleans what `init` installed: with the plugin alone, delete `.git/mamori-refusals.tsv` yourself.

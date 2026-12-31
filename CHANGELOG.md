@@ -1,6 +1,24 @@
 # Changelog
 
-What changes for you in each version. Release notes: [0.5.4](docs/RELEASE-NOTES-0.5.4.md), [0.5.3](docs/RELEASE-NOTES-0.5.3.md), [0.5.2](docs/RELEASE-NOTES-0.5.2.md).
+What changes for you in each version. Release notes: [0.5.5](docs/RELEASE-NOTES-0.5.5.md), [0.5.4](docs/RELEASE-NOTES-0.5.4.md), [0.5.3](docs/RELEASE-NOTES-0.5.3.md), [0.5.2](docs/RELEASE-NOTES-0.5.2.md).
+
+## 0.5.5 — see what the guards do for you (2026-12-31)
+
+On every agent, after `mamori update`. What is refused does not change.
+
+### Added
+
+- **`mamori report`**: how many actions the guards stopped in this project, by kind, the latest ones and why. The record stays in the git
+  folder of your machine: date, agent, rule. Never a command nor a file name; `mamori remove` deletes it.
+- **`mamori doctor` tries the guards**: each one gets a call it must refuse, on a copy. On Claude Code, it also names the hooks of other
+  tools whose program is gone.
+
+### Changed
+
+- **Refusals are easier to read**: mamori named first, the reason, what to do instead. In Claude Code, the path of the hook and the whole
+  command are no longer repeated.
+- **The cost of a long session was measured again**: 4 % less than Claude Code alone (eight runs each), not the 17 % seen in November on
+  two. [Evidence](docs/EVIDENCE.md).
 
 ## 0.5.4 — folders you open, fewer gaps in the guards (2026-12-29)
 

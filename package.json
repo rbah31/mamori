@@ -1,6 +1,6 @@
 {
   "name": "@rbah31/mamori",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "description": "Guardrails and a short contract for coding agents (Claude Code, Codex, OpenCode, Grok Build). Not a dependency: never npm install it. To install it in a repo, run there: npx -y @rbah31/mamori init",
   "type": "module",
   "bin": {
